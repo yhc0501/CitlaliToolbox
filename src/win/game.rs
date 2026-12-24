@@ -2,6 +2,8 @@
 
 use std::collections::HashMap;
 use std::fs;
+use std::fs::File;
+use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 use std::ptr::{null, null_mut};
 use std::sync::{Mutex, OnceLock};
@@ -9,6 +11,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 use anyhow::{anyhow, bail, Context, Result};
+use md5::{Digest, Md5};
 use regex::Regex;
 use windows_sys::core::BOOL;
 use windows_sys::Win32::Foundation::{HANDLE, HWND, LPARAM};
@@ -43,6 +46,8 @@ pub struct Scheme {
     pub is_oversea: bool,
     pub channel: i32,
     pub sub_channel: i32,
+    pub launcher_id: &'static str,
+    pub game_id: &'static str,
 }
 
 /// 与原版非兼容专用方案一致的区服列表。
@@ -53,6 +58,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: false,
         channel: 1,
         sub_channel: 1,
+        launcher_id: "jGHBHlcOq1",
+        game_id: "1Z8W5NHUQb",
     },
     Scheme {
         id: "cn-default",
@@ -60,6 +67,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: false,
         channel: 1,
         sub_channel: 0,
+        launcher_id: "jGHBHlcOq1",
+        game_id: "1Z8W5NHUQb",
     },
     Scheme {
         id: "cn-no-taptap",
@@ -67,6 +76,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: false,
         channel: 1,
         sub_channel: 2,
+        launcher_id: "jGHBHlcOq1",
+        game_id: "1Z8W5NHUQb",
     },
     Scheme {
         id: "cn-bilibili",
@@ -74,6 +85,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: false,
         channel: 14,
         sub_channel: 0,
+        launcher_id: "umfgRO5gh5",
+        game_id: "T2S0Gz4Dr2",
     },
     Scheme {
         id: "os-default",
@@ -81,6 +94,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: true,
         channel: 1,
         sub_channel: 0,
+        launcher_id: "VYTpXlbWo8",
+        game_id: "gopR6Cufr3",
     },
     Scheme {
         id: "os-official",
@@ -88,6 +103,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: true,
         channel: 1,
         sub_channel: 1,
+        launcher_id: "VYTpXlbWo8",
+        game_id: "gopR6Cufr3",
     },
     Scheme {
         id: "os-epic",
@@ -95,6 +112,8 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: true,
         channel: 1,
         sub_channel: 3,
+        launcher_id: "VYTpXlbWo8",
+        game_id: "gopR6Cufr3",
     },
     Scheme {
         id: "os-google",
@@ -102,11 +121,234 @@ pub const SCHEMES: &[Scheme] = &[
         is_oversea: true,
         channel: 1,
         sub_channel: 6,
+        launcher_id: "VYTpXlbWo8",
+        game_id: "gopR6Cufr3",
     },
 ];
 
 pub fn scheme_by_id(id: &str) -> Option<&'static Scheme> {
     SCHEMES.iter().find(|scheme| scheme.id == id)
+}
+
+fn remove_if_exists(path: &Path) {
+    if path.is_file() {
+        let _ = fs::remove_file(path);
+    }
+}
+
+fn md5_file(path: &Path) -> Result<String> {
+    let mut file = File::open(path)?;
+    let mut hasher = Md5::new();
+    let mut buffer = [0u8; 64 * 1024];
+    loop {
+        let read = file.read(&mut buffer)?;
+        if read == 0 {
+            break;
+        }
+        hasher.update(&buffer[..read]);
+    }
+    Ok(hasher
+        .finalize()
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect())
+}
+
+fn http_get_json(url: &str, timeout: Duration) -> Result<serde_json::Value> {
+    let config = ureq::config::Config::builder()
+        .timeout_global(Some(timeout))
+        .tls_config(
+            ureq::tls::TlsConfig::builder()
+                .provider(ureq::tls::TlsProvider::NativeTls)
+                .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+                .build(),
+        )
+        .build();
+    let agent = config.new_agent();
+    let mut response = agent
+        .get(url)
+        .header("User-Agent", "CitlaliToolbox/0.1")
+        .call()
+        .map_err(|error| anyhow!("网络请求失败: {error}"))?;
+    let text = response
+        .body_mut()
+        .read_to_string()
+        .map_err(|error| anyhow!("读取响应失败: {error}"))?;
+    serde_json::from_str(&text).map_err(|error| anyhow!("解析响应失败: {error}"))
+}
+
+fn download_file(url: &str, destination: &Path) -> Result<()> {
+    let config = ureq::config::Config::builder()
+        .timeout_global(Some(Duration::from_secs(600)))
+        .tls_config(
+            ureq::tls::TlsConfig::builder()
+                .provider(ureq::tls::TlsProvider::NativeTls)
+                .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+                .build(),
+        )
+        .build();
+    let agent = config.new_agent();
+    let mut response = agent
+        .get(url)
+        .header("User-Agent", "CitlaliToolbox/0.1")
+        .call()
+        .map_err(|error| anyhow!("网络请求失败: {error}"))?;
+    if let Some(parent) = destination.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let tmp = destination.with_extension("download");
+    {
+        let mut output = File::create(&tmp)?;
+        let mut reader = response.body_mut().as_reader();
+        io::copy(&mut reader, &mut output)?;
+    }
+    if destination.exists() {
+        let _ = fs::remove_file(destination);
+    }
+    fs::rename(&tmp, destination)?;
+    Ok(())
+}
+
+fn extract_zip(zip_path: &Path, target_dir: &Path) -> Result<()> {
+    let file = File::open(zip_path)?;
+    let mut archive =
+        zip::ZipArchive::new(file).with_context(|| format!("无法打开压缩包: {}", zip_path.display()))?;
+    for index in 0..archive.len() {
+        let mut entry = archive.by_index(index)?;
+        let Some(relative) = entry.enclosed_name().map(|path| path.to_path_buf()) else {
+            continue;
+        };
+        let out_path = target_dir.join(relative);
+        if entry.is_dir() {
+            fs::create_dir_all(&out_path)?;
+            continue;
+        }
+        if let Some(parent) = out_path.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let mut output = File::create(&out_path)?;
+        io::copy(&mut entry, &mut output)?;
+    }
+    Ok(())
+}
+
+/// 切换区服前确保游戏目录中的渠道 SDK 与目标区服一致。
+/// 国服官方与 B 站使用相同的游戏资源，但 B 站需要额外的渠道 SDK。
+fn ensure_channel_sdk(data_dir: &Path, game_dir: &Path, scheme: &Scheme) -> Result<()> {
+    if scheme.is_oversea {
+        return Ok(());
+    }
+
+    let delete_sdk_files = |game_dir: &Path| {
+        for data_dir_name in ["YuanShen_Data", "GenshinImpact_Data"] {
+            let plugins = game_dir.join(data_dir_name).join("Plugins");
+            remove_if_exists(&plugins.join("PCGameSDK.dll"));
+            remove_if_exists(&plugins.join("EOSSDK-Win64-Shipping.dll"));
+            remove_if_exists(&plugins.join("PluginEOSSDK.dll"));
+        }
+        remove_if_exists(&game_dir.join("sdk_pkg_version"));
+    };
+
+    if scheme.channel != 14 {
+        // 官方渠道不需要渠道 SDK，清理上一次切换到 B 站时留下的文件。
+        delete_sdk_files(game_dir);
+        return Ok(());
+    }
+
+    let sdk_path = game_dir
+        .join("YuanShen_Data")
+        .join("Plugins")
+        .join("PCGameSDK.dll");
+    if sdk_path.is_file() {
+        return Ok(());
+    }
+
+    set_status(|status| {
+        status.message = "正在准备 B 站区服组件…".to_owned();
+    });
+
+    let url = format!(
+        "https://hyp-api.mihoyo.com/hyp/hyp-connect/api/getGameChannelSDKs?channel={}&game_ids%5B%5D={}&launcher_id={}&sub_channel={}",
+        scheme.channel, scheme.game_id, scheme.launcher_id, scheme.sub_channel
+    );
+    let value = http_get_json(&url, Duration::from_secs(30)).context("获取区服组件信息失败")?;
+    let retcode = value.get("retcode").and_then(serde_json::Value::as_i64).unwrap_or(-1);
+    if retcode != 0 {
+        let message = value
+            .get("message")
+            .and_then(serde_json::Value::as_str)
+            .unwrap_or("未知错误");
+        bail!("获取区服组件信息失败: {message} (retcode={retcode})");
+    }
+    let sdk = value
+        .get("data")
+        .and_then(|data| data.get("game_channel_sdks"))
+        .and_then(serde_json::Value::as_array)
+        .and_then(|list| list.first())
+        .ok_or_else(|| anyhow!("未找到 B 站区服组件信息"))?;
+    let pkg = sdk
+        .get("channel_sdk_pkg")
+        .ok_or_else(|| anyhow!("B 站区服组件信息不完整"))?;
+    let pkg_url = pkg
+        .get("url")
+        .and_then(serde_json::Value::as_str)
+        .ok_or_else(|| anyhow!("B 站区服组件下载地址缺失"))?;
+    let expected_md5 = pkg
+        .get("md5")
+        .and_then(serde_json::Value::as_str)
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    let expected_size = pkg
+        .get("size")
+        .and_then(|size| {
+            size.as_u64()
+                .or_else(|| size.as_str().and_then(|text| text.parse::<u64>().ok()))
+        })
+        .unwrap_or(0);
+
+    let cache_dir = data_dir.join("ServerCache").join("ChannelSDK");
+    fs::create_dir_all(&cache_dir)?;
+    let cache_name = if expected_md5.is_empty() {
+        "bilibili-sdk.zip".to_owned()
+    } else {
+        format!("{expected_md5}.zip")
+    };
+    let zip_path = cache_dir.join(cache_name);
+    let cache_ok = zip_path
+        .metadata()
+        .map(|meta| expected_size == 0 || meta.len() == expected_size)
+        .unwrap_or(false)
+        && (expected_md5.is_empty()
+            || md5_file(&zip_path)
+                .map(|actual| actual.eq_ignore_ascii_case(&expected_md5))
+                .unwrap_or(false));
+    if !cache_ok {
+        download_file(pkg_url, &zip_path).context("下载 B 站区服组件失败")?;
+        if expected_size != 0 {
+            let actual_size = zip_path.metadata().map(|meta| meta.len()).unwrap_or(0);
+            if actual_size != expected_size {
+                let _ = fs::remove_file(&zip_path);
+                bail!("下载的 B 站区服组件大小不正确");
+            }
+        }
+        if !expected_md5.is_empty() {
+            let actual_md5 = md5_file(&zip_path).unwrap_or_default();
+            if !actual_md5.eq_ignore_ascii_case(&expected_md5) {
+                let _ = fs::remove_file(&zip_path);
+                bail!("下载的 B 站区服组件校验失败");
+            }
+        }
+    }
+
+    delete_sdk_files(game_dir);
+    extract_zip(&zip_path, game_dir).context("解压 B 站区服组件失败")?;
+    if !sdk_path.is_file() {
+        bail!("B 站区服组件解压后未找到 PCGameSDK.dll");
+    }
+    set_status(|status| {
+        status.message = "区服组件已就绪".to_owned();
+    });
+    Ok(())
 }
 
 /// 根据目标区服选择对应的游戏可执行文件（仅在同一目录下查找）。
@@ -611,6 +853,7 @@ pub fn launch_game(
     };
     let info = GameInfo::read(&effective_exe)?;
     if let Some(scheme) = scheme {
+        ensure_channel_sdk(data_dir, &info.game_dir, scheme)?;
         apply_scheme_config(&info.game_dir, scheme)?;
     }
     paths::ensure_data_dir(data_dir)?;
