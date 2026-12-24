@@ -4,6 +4,11 @@
 
 > 支持 Windows 10 / 11 x64。游戏增强与内置插件当前仅支持游戏 **7.3** 版本。
 
+<img width="1182" height="781" alt="image" src="https://github.com/user-attachments/assets/1d600441-44df-48cb-b873-671ae17e0461" />
+<img width="1182" height="781" alt="image" src="https://github.com/user-attachments/assets/08486552-53d2-4e3a-98ab-7ae812903bef" />
+<img width="1182" height="781" alt="image" src="https://github.com/user-attachments/assets/386b0988-4018-4389-8cb5-00dc78895ea8" />
+
+
 ## 主要功能
 
 ### 启动游戏
