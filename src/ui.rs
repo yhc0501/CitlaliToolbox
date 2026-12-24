@@ -4612,6 +4612,24 @@ impl AppView {
                             .child(step("2", "在游戏内打开一次「祈愿历史记录」页面，然后点击「从游戏内刷新」。", p))
                             .child(step("3", "也可以复制祈愿历史记录页面的链接，使用「手动填写链接」。", p))
                             .child(step("4", "或者导入其他工具导出的祈愿记录文件。", p)),
+                    )
+                    .child(
+                        h_flex()
+                            .gap(px(8.))
+                            .pt(px(4.))
+                            .child(
+                                Button::new("empty-import")
+                                    .label("导入记录文件")
+                                    .icon(IconName::Download)
+                                    .primary()
+                                    .disabled(self.refreshing)
+                                    .on_click({
+                                        let view = view.clone();
+                                        move |_, _, cx| {
+                                            view.update(cx, |this, cx| this.import_uigf(cx));
+                                        }
+                                    }),
+                            ),
                     ),
             );
             return root.into_any_element();
@@ -4804,6 +4822,8 @@ impl AppView {
         let view_manual_refresh = view.clone();
         let view_webcache = view.clone();
         let view_stoken = view.clone();
+        let view_import = view.clone();
+        let view_export = view.clone();
         let view_agg = view.clone();
         let stoken_ready = self
             .config
@@ -4865,6 +4885,27 @@ impl AppView {
                                     this.show_manual = !this.show_manual;
                                     cx.notify();
                                 });
+                            }),
+                    )
+                    .child(div().w(px(1.)).h(px(22.)).bg(p.border))
+                    .child(
+                        Button::new("gacha-import-bottom")
+                            .label("导入记录")
+                            .icon(IconName::Download)
+                            .outline()
+                            .disabled(self.refreshing)
+                            .on_click(move |_, _, cx| {
+                                view_import.update(cx, |this, cx| this.import_uigf(cx));
+                            }),
+                    )
+                    .child(
+                        Button::new("gacha-export-bottom")
+                            .label("导出记录")
+                            .icon(IconName::Upload)
+                            .outline()
+                            .disabled(self.refreshing || self.archives.is_empty())
+                            .on_click(move |_, _, cx| {
+                                view_export.update(cx, |this, cx| this.export_uigf(cx));
                             }),
                     )
                     .child(div().w(px(1.)).h(px(22.)).bg(p.border))
