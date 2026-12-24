@@ -1,0 +1,28 @@
+# 构建产物
+/target
+/dist
+/bin
+/obj
+*.pdb
+*.log
+*.tmp
+
+# 本地环境与工具链
+/tools/vs_buildtools
+/tools/env.sh
+/tools/rustup-init.exe
+/tools/vs_BuildTools.exe
+
+# 编辑器 / 系统文件
+.vs/
+.idea/
+.vscode/
+*.user
+Thumbs.db
+Desktop.ini
+
+# 本地临时文件
+/-top.png
+
+# 未使用的本地字体资源
+/assets/MiSans-Regular.ttf
