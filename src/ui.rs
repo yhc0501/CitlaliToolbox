@@ -552,7 +552,7 @@ impl AppView {
             |this: &mut Self, _window, cx| {
                 if this.recording_hotkey {
                     this.recording_hotkey = false;
-                    this.notice = "已取消合成快捷键设置".to_owned();
+                    this.notice = "已取消合成台快捷键设置".to_owned();
                     cx.notify();
                 }
             },
@@ -1411,30 +1411,7 @@ impl AppView {
 
         let settings = self.config.launch.clone();
         let scheme = game::scheme_by_id(settings.scheme.trim());
-        let mut info = info;
-        if let Some(scheme) = scheme {
-            match game::exe_for_scheme(&info.exe_path, scheme) {
-                Ok(exe) if exe != info.exe_path => {
-                    self.config.game_path = exe.to_string_lossy().into_owned();
-                    self.save_config();
-                    match GameInfo::read(&exe) {
-                        Ok(updated) => {
-                            self.game_info = Some(updated.clone());
-                            info = updated;
-                        }
-                        Err(error) => {
-                            self.notice = format!("切换区服失败: {error}");
-                            return;
-                        }
-                    }
-                }
-                Ok(_) => {}
-                Err(error) => {
-                    self.notice = format!("无法切换区服: {error}");
-                    return;
-                }
-            }
-        }
+        let game_dir = info.game_dir.clone();
 
         let target_oversea = scheme.map(|s| s.is_oversea).unwrap_or(info.is_oversea);
         let target_bilibili = scheme.map(|s| s.channel == 14).unwrap_or(info.channel == 14);
@@ -1504,11 +1481,21 @@ impl AppView {
                 .await;
             let _ = this.update(cx, |this, cx| {
                 this.launching = false;
+                if let Some(scheme) = scheme {
+                    let candidate = game::target_exe_path(&game_dir, scheme);
+                    if candidate.is_file() {
+                        let candidate = candidate.to_string_lossy().into_owned();
+                        if this.config.game_path != candidate {
+                            this.config.game_path = candidate;
+                            this.save_config();
+                        }
+                    }
+                }
+                this.refresh_game_info();
                 this.game_status = game::status();
                 match result {
                     Ok(_pid) => {
                         this.notice = "游戏已启动".to_owned();
-                        this.refresh_game_info();
                     }
                     Err(error) => {
                         this.notice = format!("启动失败: {error}");
@@ -2960,7 +2947,7 @@ impl AppView {
                             this.notice = if click_id.is_empty() {
                                 "启动时将使用游戏当前区服配置".to_owned()
                             } else {
-                                "启动时将切换为目标区服".to_owned()
+                                "启动时将切换为目标区服（国服/国际服之间会自动转换游戏资源）".to_owned()
                             };
                             cx.notify();
                         });
@@ -2971,7 +2958,7 @@ impl AppView {
         card(p)
             .child(title("区服切换", p))
             .child(muted_text(
-                "选择启动时使用的游戏区服，启动时会将对应区服写入游戏配置（config.ini）。",
+                "选择启动时使用的游戏区服，启动时会将对应区服写入游戏配置；国服与国际服之间切换时会自动转换游戏资源，请保持网络畅通并预留足够磁盘空间。",
                 p,
             ))
             .child(
@@ -3265,7 +3252,7 @@ impl AppView {
                     .child(muted_text("指定平台类型或启用触摸屏相关标记。", p))
                     .child(launch_switch("opt-platform-enabled", "指定平台类型", "-platform_type", s.platform_enabled, view, |s| &mut s.platform_enabled, p))
                     .child(platform_row)
-                    .child(launch_switch("opt-touch", "使用触摸屏", "适合平板或触屏设备使用", s.using_touch_screen, view, |s| &mut s.using_touch_screen, p)),
+                    .child(launch_switch("opt-touch", "使用触摸输入", "适合平板或触屏设备使用", s.using_touch_screen, view, |s| &mut s.using_touch_screen, p)),
             )
             .child(self.render_launch_linkage_card(view, p))
             .into_any_element()
@@ -3579,7 +3566,7 @@ impl AppView {
                         }
                         if key.eq_ignore_ascii_case("escape") {
                             this.recording_hotkey = false;
-                            this.notice = "已取消合成快捷键设置".to_owned();
+                            this.notice = "已取消合成台快捷键设置".to_owned();
                             cx.notify();
                             return;
                         }
@@ -3594,7 +3581,7 @@ impl AppView {
                         this.config.launch.combine_menu_hotkey = vk as i32;
                         this.recording_hotkey = false;
                         this.save_config();
-                        this.notice = format!("合成快捷键已设置为 {}", vk_display_name(vk as i32));
+                        this.notice = format!("合成台快捷键已设置为 {}", vk_display_name(vk as i32));
                         cx.notify();
                     });
                 })
@@ -3644,7 +3631,7 @@ impl AppView {
                 div()
                     .text_size(px(12.))
                     .text_color(p.text)
-                    .child("合成快捷键 (VK)"),
+                    .child("合成台快捷键"),
             )
             .child(
                 h_flex()
@@ -3663,7 +3650,7 @@ impl AppView {
                                         this.config.launch.combine_menu_hotkey = 0;
                                         this.recording_hotkey = false;
                                         this.save_config();
-                                        this.notice = "已清除合成快捷键".to_owned();
+                                        this.notice = "已清除合成台快捷键".to_owned();
                                         cx.notify();
                                     });
                                 }),
@@ -3736,19 +3723,19 @@ impl AppView {
                 card(p)
                     .p(px(14.))
                     .gap(px(8.))
-                    .child(title("视野与渲染", p))
+                    .child(title("渲染", p))
                     .child(
                         v_flex()
                             .w_full()
                             .gap(px(3.))
-                            .child(compact_switch("island-fov", "设置视野", s.fov_enabled, view, |s| &mut s.fov_enabled, p))
-                            .child(compact_stepper("island-fov-value", "视野角度", format!("{:.0}°", s.target_fov), view, step_fov, p))
-                            .child(compact_switch("island-perspective", "禁用角色透视", s.disable_player_perspective, view, |s| &mut s.disable_player_perspective, p))
-                            .child(compact_switch("island-dive", "禁用潜水马赛克", s.disable_player_dive_mosaic, view, |s| &mut s.disable_player_dive_mosaic, p))
-                            .child(compact_switch("island-fog", "禁用雾气", s.disable_fog, view, |s| &mut s.disable_fog, p))
+                            .child(compact_switch("island-fov", "视野", s.fov_enabled, view, |s| &mut s.fov_enabled, p))
+                            .child(compact_stepper("island-fov-value", "调整视野", format!("{:.0}°", s.target_fov), view, step_fov, p))
+                            .child(compact_switch("island-perspective", "反角色虚化", s.disable_player_perspective, view, |s| &mut s.disable_player_perspective, p))
+                            .child(compact_switch("island-dive", "移除水下马赛克", s.disable_player_dive_mosaic, view, |s| &mut s.disable_player_dive_mosaic, p))
+                            .child(compact_switch("island-fog", "移除迷雾", s.disable_fog, view, |s| &mut s.disable_fog, p))
                             .child(compact_switch("island-grass", "隐藏草地", s.hide_grass, view, |s| &mut s.hide_grass, p))
-                            .child(compact_switch("island-damage", "隐藏伤害数字", s.disable_show_damage_text, view, |s| &mut s.disable_show_damage_text, p))
-                            .child(compact_switch("island-camera-move", "禁用活动镜头移动", s.disable_event_camera_move, view, |s| &mut s.disable_event_camera_move, p)),
+                            .child(compact_switch("island-damage", "移除战斗伤害跳字", s.disable_show_damage_text, view, |s| &mut s.disable_show_damage_text, p))
+                            .child(compact_switch("island-camera-move", "移除元素爆发镜头特写", s.disable_event_camera_move, view, |s| &mut s.disable_event_camera_move, p)),
                     ),
             )
             .child(
@@ -3760,10 +3747,10 @@ impl AppView {
                         v_flex()
                             .w_full()
                             .gap(px(3.))
-                            .child(compact_switch("island-fps", "设置目标帧率", s.fps_enabled, view, |s| &mut s.fps_enabled, p))
+                            .child(compact_switch("island-fps", "帧率", s.fps_enabled, view, |s| &mut s.fps_enabled, p))
                             .child(compact_stepper("island-fps-value", "目标帧率", format!("{} FPS", s.target_fps), view, step_fps, p))
-                            .child(compact_switch("island-bg-fps", "后台降低帧率", s.background_fps_enabled, view, |s| &mut s.background_fps_enabled, p))
-                            .child(compact_stepper("island-bg-fps-value", "后台帧率", format!("{} FPS", s.background_fps), view, step_bg_fps, p)),
+                            .child(compact_switch("island-bg-fps", "后台限帧", s.background_fps_enabled, view, |s| &mut s.background_fps_enabled, p))
+                            .child(compact_stepper("island-bg-fps-value", "后台目标帧率", format!("{} FPS", s.background_fps), view, step_bg_fps, p)),
                     ),
             );
 
@@ -3775,22 +3762,22 @@ impl AppView {
                 card(p)
                     .p(px(14.))
                     .gap(px(8.))
-                    .child(title("界面与行为", p))
+                    .child(title("行为", p))
                     .child(
                         v_flex()
                             .w_full()
                             .gap(px(3.))
-                            .child(compact_switch("island-quest", "隐藏任务横幅", s.hide_quest_banner, view, |s| &mut s.hide_quest_banner, p))
+                            .child(compact_switch("island-quest", "关闭地图横幅", s.hide_quest_banner, view, |s| &mut s.hide_quest_banner, p))
                             .child(compact_switch("island-paimon", "显示派蒙", s.display_paimon, view, |s| &mut s.display_paimon, p))
                             .child(compact_switch("island-player-info", "隐藏玩家信息", s.hide_player_info, view, |s| &mut s.hide_player_info, p))
-                            .child(compact_switch("island-fast-skip", "快速跳过对话", s.fast_skip_talk, view, |s| &mut s.fast_skip_talk, p))
-                            .child(compact_switch("island-team-progress", "移除开队进度条", s.remove_open_team_progress, view, |s| &mut s.remove_open_team_progress, p))
-                            .child(compact_switch("island-clock-speed", "关卡内时钟页面加速", s.enable_in_level_clock_page_speed_up, view, |s| &mut s.enable_in_level_clock_page_speed_up, p))
+                            .child(compact_switch("island-fast-skip", "移除对话跳过冷却", s.fast_skip_talk, view, |s| &mut s.fast_skip_talk, p))
+                            .child(compact_switch("island-team-progress", "移除队伍配置进度条", s.remove_open_team_progress, view, |s| &mut s.remove_open_team_progress, p))
+                            .child(compact_switch("island-clock-speed", "移除调整时间动画", s.enable_in_level_clock_page_speed_up, view, |s| &mut s.enable_in_level_clock_page_speed_up, p))
                             .child(compact_switch("island-gamepad", "手柄热切换", s.gamepad_hot_switch_enabled, view, |s| &mut s.gamepad_hot_switch_enabled, p))
-                            .child(compact_switch("island-combine", "重定向合成入口", s.redirect_combine_entry, view, |s| &mut s.redirect_combine_entry, p))
+                            .child(compact_switch("island-combine", "重定向合成", s.redirect_combine_entry, view, |s| &mut s.redirect_combine_entry, p))
                             .child(self.render_hotkey_control(view, s.combine_menu_hotkey, p))
-                            .child(compact_switch("island-catherine", "重定向凯瑟琳", s.redirect_catherine, view, |s| &mut s.redirect_catherine, p))
-                            .child(compact_switch("island-weakmap", "弱网检测", s.weak_map_check, view, |s| &mut s.weak_map_check, p))
+                            .child(compact_switch("island-catherine", "凯瑟琳重定向", s.redirect_catherine, view, |s| &mut s.redirect_catherine, p))
+                            .child(compact_switch("island-weakmap", "允许在秘境中打开地图", s.weak_map_check, view, |s| &mut s.weak_map_check, p))
                             .child(compact_switch("island-legacy-paimon", "旧版派蒙菜单", s.legacy_paimon_menu, view, |s| &mut s.legacy_paimon_menu, p))
                             .child(compact_switch("island-debug", "调试模式", s.debug_mode, view, |s| &mut s.debug_mode, p)),
                     ),
@@ -3845,16 +3832,16 @@ impl AppView {
                 card(p)
                     .p(px(14.))
                     .gap(px(8.))
-                    .child(title("树脂列表显示", p))
+                    .child(title("副本奖励", p))
                     .child(
                         v_flex()
                             .w_full()
                             .gap(px(3.))
-                            .child(compact_switch("island-resin-original", "原粹树脂", s.resin_original, view, |s| &mut s.resin_original, p))
-                            .child(compact_switch("island-resin-primogem", "原石", s.resin_primogem, view, |s| &mut s.resin_primogem, p))
-                            .child(compact_switch("island-resin-fragile", "脆弱树脂", s.resin_fragile, view, |s| &mut s.resin_fragile, p))
-                            .child(compact_switch("island-resin-transient", "须臾树脂", s.resin_transient, view, |s| &mut s.resin_transient, p))
-                            .child(compact_switch("island-resin-condensed", "浓缩树脂", s.resin_condensed, view, |s| &mut s.resin_condensed, p)),
+                            .child(compact_switch("island-resin-original", "使用原粹树脂领取奖励", s.resin_original, view, |s| &mut s.resin_original, p))
+                            .child(compact_switch("island-resin-primogem", "使用原石领取奖励", s.resin_primogem, view, |s| &mut s.resin_primogem, p))
+                            .child(compact_switch("island-resin-fragile", "使用脆弱树脂领取奖励", s.resin_fragile, view, |s| &mut s.resin_fragile, p))
+                            .child(compact_switch("island-resin-transient", "使用须臾树脂领取奖励", s.resin_transient, view, |s| &mut s.resin_transient, p))
+                            .child(compact_switch("island-resin-condensed", "使用浓缩树脂领取奖励", s.resin_condensed, view, |s| &mut s.resin_condensed, p)),
                     ),
             )
             .child(

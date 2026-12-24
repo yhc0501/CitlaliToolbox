@@ -33,6 +33,7 @@ use crate::win::system::{
     close_handle, is_elevated, open_process, process_alive, shell_execute_ex, shell_open,
     terminate_process, to_wide, SendHandle,
 };
+use super::convert;
 
 pub const CONFIG_FILE: &str = "config.ini";
 const YUANSHEN_EXE: &str = "YuanShen.exe";
@@ -136,6 +137,12 @@ fn remove_if_exists(path: &Path) {
     }
 }
 
+fn remove_dir_if_exists(path: &Path) {
+    if path.is_dir() {
+        let _ = fs::remove_dir_all(path);
+    }
+}
+
 fn md5_file(path: &Path) -> Result<String> {
     let mut file = File::open(path)?;
     let mut hasher = Md5::new();
@@ -235,22 +242,20 @@ fn extract_zip(zip_path: &Path, target_dir: &Path) -> Result<()> {
 /// 切换区服前确保游戏目录中的渠道 SDK 与目标区服一致。
 /// 国服官方与 B 站使用相同的游戏资源，但 B 站需要额外的渠道 SDK。
 fn ensure_channel_sdk(data_dir: &Path, game_dir: &Path, scheme: &Scheme) -> Result<()> {
-    if scheme.is_oversea {
-        return Ok(());
-    }
-
     let delete_sdk_files = |game_dir: &Path| {
         for data_dir_name in ["YuanShen_Data", "GenshinImpact_Data"] {
             let plugins = game_dir.join(data_dir_name).join("Plugins");
             remove_if_exists(&plugins.join("PCGameSDK.dll"));
             remove_if_exists(&plugins.join("EOSSDK-Win64-Shipping.dll"));
             remove_if_exists(&plugins.join("PluginEOSSDK.dll"));
+            remove_dir_if_exists(&plugins.join("BLPlatform64"));
         }
         remove_if_exists(&game_dir.join("sdk_pkg_version"));
     };
 
-    if scheme.channel != 14 {
-        // 官方渠道不需要渠道 SDK，清理上一次切换到 B 站时留下的文件。
+    let is_bilibili = !scheme.is_oversea && scheme.channel == 14;
+    if !is_bilibili {
+        // 官方渠道与国际服都不需要渠道 SDK，清理上一次切换到 B 站时留下的文件。
         delete_sdk_files(game_dir);
         return Ok(());
     }
@@ -349,6 +354,15 @@ fn ensure_channel_sdk(data_dir: &Path, game_dir: &Path, scheme: &Scheme) -> Resu
         status.message = "区服组件已就绪".to_owned();
     });
     Ok(())
+}
+
+/// 目标区服在指定游戏目录下对应的可执行文件路径。
+pub fn target_exe_path(game_dir: &Path, scheme: &Scheme) -> PathBuf {
+    game_dir.join(if scheme.is_oversea {
+        GENSHIN_IMPACT_EXE
+    } else {
+        YUANSHEN_EXE
+    })
 }
 
 /// 根据目标区服选择对应的游戏可执行文件（仅在同一目录下查找）。
@@ -847,16 +861,35 @@ pub fn launch_game(
     }
 
     let scheme = scheme_by_id(settings.scheme.trim());
+    paths::ensure_data_dir(data_dir)?;
+    let mut input_exe = game_exe.to_path_buf();
+    if !input_exe.is_file() {
+        if let Some(scheme) = scheme {
+            if let Some(dir) = game_exe.parent() {
+                let candidate = target_exe_path(dir, scheme);
+                if candidate.is_file() {
+                    input_exe = candidate;
+                }
+            }
+        }
+    }
+    let initial_info = GameInfo::read(&input_exe)?;
     let effective_exe = match scheme {
-        Some(scheme) => exe_for_scheme(game_exe, scheme)?,
-        None => game_exe.to_path_buf(),
+        Some(scheme) if initial_info.is_oversea == scheme.is_oversea => {
+            exe_for_scheme(&input_exe, scheme)?
+        }
+        Some(scheme) => {
+            convert::ensure_target_executable(data_dir, &initial_info, scheme, &|message| {
+                set_status(|status| status.message = message);
+            })?
+        }
+        None => input_exe,
     };
     let info = GameInfo::read(&effective_exe)?;
     if let Some(scheme) = scheme {
         ensure_channel_sdk(data_dir, &info.game_dir, scheme)?;
         apply_scheme_config(&info.game_dir, scheme)?;
     }
-    paths::ensure_data_dir(data_dir)?;
     let (fulltrust_path, _, autopickup_path, display_cd_path) =
         paths::deliver_content(data_dir)?;
     backup_config(data_dir, &info.game_dir, info.is_oversea);
