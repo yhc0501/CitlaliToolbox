@@ -984,7 +984,7 @@ dependencies = [
 
 [[package]]
 name = "citlali-toolbox"
-version = "0.2.1"
+version = "0.2.2"
 dependencies = [
  "aes 0.8.4",
  "anyhow",

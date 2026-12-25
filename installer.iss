@@ -5,7 +5,7 @@
 #define MyAppName "茜特拉莉工具箱"
 #define MyAppShortName "CitlaliToolbox"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.2.1"
+  #define MyAppVersion "0.2.2"
 #endif
 #define MyAppPublisher "Citlali Toolbox"
 #define MyAppExeName "CitlaliToolbox.exe"

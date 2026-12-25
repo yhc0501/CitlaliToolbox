@@ -601,6 +601,7 @@ impl AppView {
     }
 
     fn save_config(&mut self) {
+        game::set_live_settings(&self.config.launch);
         if let Err(error) = self.config.save() {
             self.notice = format!("保存配置失败: {error}");
         }

@@ -628,9 +628,29 @@ pub struct GameStatus {
 }
 
 static STATUS: OnceLock<Mutex<GameStatus>> = OnceLock::new();
+static LIVE_SETTINGS: OnceLock<Mutex<Option<LaunchSettings>>> = OnceLock::new();
 
 fn status_cell() -> &'static Mutex<GameStatus> {
     STATUS.get_or_init(|| Mutex::new(GameStatus::default()))
+}
+
+fn live_settings_cell() -> &'static Mutex<Option<LaunchSettings>> {
+    LIVE_SETTINGS.get_or_init(|| Mutex::new(None))
+}
+
+/// 保存界面最新设置，供游戏运行中的注入环境实时读取。
+pub fn set_live_settings(settings: &LaunchSettings) {
+    if let Ok(mut guard) = live_settings_cell().lock() {
+        *guard = Some(settings.clone());
+    }
+}
+
+fn current_live_settings(fallback: &LaunchSettings) -> LaunchSettings {
+    live_settings_cell()
+        .lock()
+        .ok()
+        .and_then(|guard| guard.clone())
+        .unwrap_or_else(|| fallback.clone())
 }
 
 pub fn status() -> GameStatus {
@@ -859,6 +879,7 @@ pub fn launch_game(
     if is_running() {
         bail!("游戏已经在运行中");
     }
+    set_live_settings(settings);
 
     let scheme = scheme_by_id(settings.scheme.trim());
     paths::ensure_data_dir(data_dir)?;
@@ -1198,7 +1219,8 @@ fn spawn_monitor(
             }
 
             if let Some(shared) = &island {
-                shared.update(&settings, pid);
+                let current_settings = current_live_settings(&settings);
+                shared.update(&current_settings, pid);
                 let view = shared.view();
                 set_status(|status| {
                     status.running = true;
