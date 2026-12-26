@@ -1,4 +1,4 @@
-//! 复用原版 `Snap.Hutao.Remastered.FullTrust.exe` 的命名管道协议。
+//! 与提权辅助程序 `CitlaliHelper.exe` 的命名管道通信协议。
 //!
 //! 协议：16 字节头 `[version, type, command, content_type, content_length(i32 LE), checksum(u64 LE)]`，
 //! `checksum = xxh64(content, 0)`，正文为 UTF-8 JSON（PascalCase 字段名）。
@@ -13,7 +13,7 @@ use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 use xxhash_rust::xxh64::xxh64;
 
-pub const PIPE_NAME: &str = r"\\.\pipe\Snap.Hutao.Remastered.PrivateFullTrustNamedPipe";
+pub const PIPE_NAME: &str = r"\\.\pipe\CitlaliToolbox.PrivateLauncher";
 const PROTOCOL_VERSION: u8 = 1;
 
 const TYPE_REQUEST: u8 = 1;
@@ -70,12 +70,12 @@ struct StartProcessResult {
     process_id: u32,
 }
 
-pub struct FullTrustClient {
+pub struct HelperClient {
     pipe: File,
 }
 
-impl FullTrustClient {
-    /// 连接 FullTrust 命名管道；最多等待 `timeout`。
+impl HelperClient {
+    /// 连接辅助程序命名管道；最多等待 `timeout`。
     pub fn connect(timeout: Duration) -> Result<Self> {
         let deadline = Instant::now() + timeout;
         loop {
@@ -251,7 +251,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn json_wire_shape_matches_csharp() {
+    fn json_wire_shape_matches_protocol() {
         let request = CreateRequest {
             application_name: r"C:\Game\YuanShen.exe".to_owned(),
             command_line: "-screen-fullscreen 1".to_owned(),

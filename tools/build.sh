@@ -4,6 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# 先构建辅助程序并同步到内置资产，再编译工具箱以嵌入最新版本。
+cargo build --manifest-path helper/CitlaliHelper/Cargo.toml --release
+cp helper/CitlaliHelper/target/release/CitlaliHelper.exe assets/content_delivery/CitlaliHelper.exe
+
 profile="${1:-debug}"
 case "$profile" in
   debug)

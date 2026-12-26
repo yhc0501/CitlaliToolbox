@@ -1,4 +1,4 @@
-//! 游戏定位、config.ini 读取、启动参数拼装，以及 FullTrust + Island 注入启动链路。
+//! 游戏定位、config.ini 读取、启动参数拼装，以及 Helper + Island 注入启动链路。
 
 use std::collections::HashMap;
 use std::fs;
@@ -27,7 +27,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 use crate::assets;
 use crate::config::{DelayedProgram, LaunchSettings};
 use crate::paths;
-use crate::win::fulltrust::FullTrustClient;
+use crate::win::helper::HelperClient;
 use crate::win::island::{IslandEnvironment, IslandShared};
 use crate::win::system::{
     close_handle, is_elevated, open_process, process_alive, shell_execute_ex, shell_open,
@@ -911,7 +911,7 @@ pub fn launch_game(
         ensure_channel_sdk(data_dir, &info.game_dir, scheme)?;
         apply_scheme_config(&info.game_dir, scheme)?;
     }
-    let (fulltrust_path, _, autopickup_path, display_cd_path) =
+    let (helper_path, _, autopickup_path, display_cd_path) =
         paths::deliver_content(data_dir)?;
     backup_config(data_dir, &info.game_dir, info.is_oversea);
 
@@ -928,10 +928,10 @@ pub fn launch_game(
 
     let run_as = !is_elevated();
     let result: Result<u32> = (|| {
-        let use_fulltrust = settings.island_enabled
+        let use_helper = settings.island_enabled
             || settings.autopickup_enabled
             || settings.skill_cd_enabled;
-        if !use_fulltrust {
+        if !use_helper {
             let handle = shell_execute_ex(&exe, &args, &game_dir, run_as)?
                 .ok_or_else(|| anyhow!("未能获取游戏进程句柄"))?;
             let pid = unsafe { GetProcessId(handle) };
@@ -951,15 +951,15 @@ pub fn launch_game(
             None
         };
 
-        let fulltrust_w = fulltrust_path.to_string_lossy().into_owned();
+        let helper_w = helper_path.to_string_lossy().into_owned();
         let data_dir_w = data_dir.to_string_lossy().into_owned();
-        if let Some(handle) = shell_execute_ex(&fulltrust_w, "", &data_dir_w, run_as)
+        if let Some(handle) = shell_execute_ex(&helper_w, "", &data_dir_w, run_as)
             .context("启动游戏增强组件失败")?
         {
             close_handle(handle);
         }
 
-        let mut client = FullTrustClient::connect(Duration::from_secs(15))?;
+        let mut client = HelperClient::connect(Duration::from_secs(15))?;
         client.create(&exe, &args, &game_dir)?;
         let pid = client.start_process()?;
         let handle = open_process(pid)?;

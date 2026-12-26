@@ -162,15 +162,16 @@ src/
   hoyolab.rs             米游社登录、角色、签到、祈愿凭据
   win/
     game.rs              游戏定位、启动编排、注入与进程监控
-    fulltrust.rs         注入服务通信协议
+    helper.rs            启动辅助程序通信协议
     island.rs            游戏增强共享内存布局
     system.rs            Win32 封装
   gacha/                 祈愿数据库、API、统计、UIGF 导入导出
+helper/CitlaliHelper/    提权启动与 DLL 注入辅助程序（独立 Rust crate）
 tools/                   构建与清单修补脚本
 installer.iss            Inno Setup 安装脚本
 ```
 
-`assets/content_delivery/` 中的注入组件与插件是程序运行必需的第三方二进制资源，随仓库一起提供，构建时会内嵌到可执行文件中。
+`assets/content_delivery/` 中存放程序运行必需的辅助程序与插件，构建时会内嵌到可执行文件中；其中 `CitlaliHelper.exe` 由 `helper/CitlaliHelper` 构建，`tools/build.sh` 会自动同步最新产物。
 
 ## 测试
 

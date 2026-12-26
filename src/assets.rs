@@ -1,9 +1,9 @@
-//! 内置可复用资产（注入器、Island DLL、元数据包、图标）。
+//! 内置可复用资产（启动辅助程序、Island DLL、元数据包、图标）。
 //!
-//! 注入器与第三方游戏插件取自 C# 版 Snap.Hutao.Remastered；
-//! Island DLL 由同级项目 `CitlaliIsland` 独立构建，Rust 侧只负责投递与通信。
+//! 第三方游戏插件取自 C# 版 Snap.Hutao.Remastered；
+//! Island DLL 由同级项目 `CitlaliIsland` 独立构建，启动辅助程序由 `helper/CitlaliHelper` 构建，Rust 侧只负责投递与通信。
 
-pub const FULLTRUST_EXE: &[u8] = include_bytes!("../assets/content_delivery/Snap.Hutao.Remastered.FullTrust.exe");
+pub const HELPER_EXE: &[u8] = include_bytes!("../assets/content_delivery/CitlaliHelper.exe");
 pub const ISLAND_DLL: &[u8] =
     include_bytes!("../assets/content_delivery/CitlaliIsland_7.3.0.dll");
 pub const ISLAND_VERSION: &str = "7.3.0";

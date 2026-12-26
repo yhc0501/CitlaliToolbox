@@ -1,5 +1,6 @@
 # 构建产物
 /target
+/helper/CitlaliHelper/target
 /dist
 /bin
 /obj
@@ -26,3 +27,6 @@ Desktop.ini
 
 # 未使用的本地字体资源
 /assets/MiSans-Regular.ttf
+
+# 本地 Agent 接手文档（不纳入版本控制）
+/Agent.md
