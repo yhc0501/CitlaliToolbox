@@ -12,5 +12,5 @@ pub const AUTOPICKUP_VERSION: &str = "1.0.0";
 pub const DISPLAY_CD_DLL: &[u8] =
     include_bytes!("../assets/content_delivery/DisplayCD.dll");
 pub const DISPLAY_CD_VERSION: &str = "1.1.8";
-pub const METADATA_BUNDLE: &[u8] = include_bytes!("../assets/metadata/GenshinMetadata.CHS.hutaobin");
+pub const METADATA_JSON: &[u8] = include_bytes!("../assets/metadata/genshin_metadata.json");
 pub const APP_LOGO_PNG: &[u8] = include_bytes!("../assets/icons/InAppLogo.png");

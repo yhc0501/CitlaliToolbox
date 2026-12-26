@@ -1,0 +1,7943 @@
+{
+  "version": 1,
+  "avatars": [
+    {
+      "id": 10000002,
+      "name": "神里绫华",
+      "icon": "UI_AvatarIcon_Ayaka",
+      "quality": 5
+    },
+    {
+      "id": 10000003,
+      "name": "琴",
+      "icon": "UI_AvatarIcon_Qin",
+      "quality": 5
+    },
+    {
+      "id": 10000006,
+      "name": "丽莎",
+      "icon": "UI_AvatarIcon_Lisa",
+      "quality": 4
+    },
+    {
+      "id": 10000014,
+      "name": "芭芭拉",
+      "icon": "UI_AvatarIcon_Barbara",
+      "quality": 4
+    },
+    {
+      "id": 10000015,
+      "name": "凯亚",
+      "icon": "UI_AvatarIcon_Kaeya",
+      "quality": 4
+    },
+    {
+      "id": 10000016,
+      "name": "迪卢克",
+      "icon": "UI_AvatarIcon_Diluc",
+      "quality": 5
+    },
+    {
+      "id": 10000020,
+      "name": "雷泽",
+      "icon": "UI_AvatarIcon_Razor",
+      "quality": 4
+    },
+    {
+      "id": 10000021,
+      "name": "安柏",
+      "icon": "UI_AvatarIcon_Ambor",
+      "quality": 4
+    },
+    {
+      "id": 10000022,
+      "name": "温迪",
+      "icon": "UI_AvatarIcon_Venti",
+      "quality": 5
+    },
+    {
+      "id": 10000023,
+      "name": "香菱",
+      "icon": "UI_AvatarIcon_Xiangling",
+      "quality": 4
+    },
+    {
+      "id": 10000024,
+      "name": "北斗",
+      "icon": "UI_AvatarIcon_Beidou",
+      "quality": 4
+    },
+    {
+      "id": 10000025,
+      "name": "行秋",
+      "icon": "UI_AvatarIcon_Xingqiu",
+      "quality": 4
+    },
+    {
+      "id": 10000026,
+      "name": "魈",
+      "icon": "UI_AvatarIcon_Xiao",
+      "quality": 5
+    },
+    {
+      "id": 10000027,
+      "name": "凝光",
+      "icon": "UI_AvatarIcon_Ningguang",
+      "quality": 4
+    },
+    {
+      "id": 10000029,
+      "name": "可莉",
+      "icon": "UI_AvatarIcon_Klee",
+      "quality": 5
+    },
+    {
+      "id": 10000030,
+      "name": "钟离",
+      "icon": "UI_AvatarIcon_Zhongli",
+      "quality": 5
+    },
+    {
+      "id": 10000031,
+      "name": "菲谢尔",
+      "icon": "UI_AvatarIcon_Fischl",
+      "quality": 4
+    },
+    {
+      "id": 10000032,
+      "name": "班尼特",
+      "icon": "UI_AvatarIcon_Bennett",
+      "quality": 4
+    },
+    {
+      "id": 10000033,
+      "name": "达达利亚",
+      "icon": "UI_AvatarIcon_Tartaglia",
+      "quality": 5
+    },
+    {
+      "id": 10000034,
+      "name": "诺艾尔",
+      "icon": "UI_AvatarIcon_Noel",
+      "quality": 4
+    },
+    {
+      "id": 10000035,
+      "name": "七七",
+      "icon": "UI_AvatarIcon_Qiqi",
+      "quality": 5
+    },
+    {
+      "id": 10000036,
+      "name": "重云",
+      "icon": "UI_AvatarIcon_Chongyun",
+      "quality": 4
+    },
+    {
+      "id": 10000037,
+      "name": "甘雨",
+      "icon": "UI_AvatarIcon_Ganyu",
+      "quality": 5
+    },
+    {
+      "id": 10000038,
+      "name": "阿贝多",
+      "icon": "UI_AvatarIcon_Albedo",
+      "quality": 5
+    },
+    {
+      "id": 10000039,
+      "name": "迪奥娜",
+      "icon": "UI_AvatarIcon_Diona",
+      "quality": 4
+    },
+    {
+      "id": 10000041,
+      "name": "莫娜",
+      "icon": "UI_AvatarIcon_Mona",
+      "quality": 5
+    },
+    {
+      "id": 10000042,
+      "name": "刻晴",
+      "icon": "UI_AvatarIcon_Keqing",
+      "quality": 5
+    },
+    {
+      "id": 10000043,
+      "name": "砂糖",
+      "icon": "UI_AvatarIcon_Sucrose",
+      "quality": 4
+    },
+    {
+      "id": 10000044,
+      "name": "辛焱",
+      "icon": "UI_AvatarIcon_Xinyan",
+      "quality": 4
+    },
+    {
+      "id": 10000045,
+      "name": "罗莎莉亚",
+      "icon": "UI_AvatarIcon_Rosaria",
+      "quality": 4
+    },
+    {
+      "id": 10000046,
+      "name": "胡桃",
+      "icon": "UI_AvatarIcon_Hutao",
+      "quality": 5
+    },
+    {
+      "id": 10000047,
+      "name": "枫原万叶",
+      "icon": "UI_AvatarIcon_Kazuha",
+      "quality": 5
+    },
+    {
+      "id": 10000048,
+      "name": "烟绯",
+      "icon": "UI_AvatarIcon_Feiyan",
+      "quality": 4
+    },
+    {
+      "id": 10000049,
+      "name": "宵宫",
+      "icon": "UI_AvatarIcon_Yoimiya",
+      "quality": 5
+    },
+    {
+      "id": 10000050,
+      "name": "托马",
+      "icon": "UI_AvatarIcon_Tohma",
+      "quality": 4
+    },
+    {
+      "id": 10000051,
+      "name": "优菈",
+      "icon": "UI_AvatarIcon_Eula",
+      "quality": 5
+    },
+    {
+      "id": 10000052,
+      "name": "雷电将军",
+      "icon": "UI_AvatarIcon_Shougun",
+      "quality": 5
+    },
+    {
+      "id": 10000053,
+      "name": "早柚",
+      "icon": "UI_AvatarIcon_Sayu",
+      "quality": 4
+    },
+    {
+      "id": 10000054,
+      "name": "珊瑚宫心海",
+      "icon": "UI_AvatarIcon_Kokomi",
+      "quality": 5
+    },
+    {
+      "id": 10000055,
+      "name": "五郎",
+      "icon": "UI_AvatarIcon_Gorou",
+      "quality": 4
+    },
+    {
+      "id": 10000056,
+      "name": "九条裟罗",
+      "icon": "UI_AvatarIcon_Sara",
+      "quality": 4
+    },
+    {
+      "id": 10000057,
+      "name": "荒泷一斗",
+      "icon": "UI_AvatarIcon_Itto",
+      "quality": 5
+    },
+    {
+      "id": 10000058,
+      "name": "八重神子",
+      "icon": "UI_AvatarIcon_Yae",
+      "quality": 5
+    },
+    {
+      "id": 10000059,
+      "name": "鹿野院平藏",
+      "icon": "UI_AvatarIcon_Heizo",
+      "quality": 4
+    },
+    {
+      "id": 10000060,
+      "name": "夜兰",
+      "icon": "UI_AvatarIcon_Yelan",
+      "quality": 5
+    },
+    {
+      "id": 10000061,
+      "name": "绮良良",
+      "icon": "UI_AvatarIcon_Momoka",
+      "quality": 4
+    },
+    {
+      "id": 10000062,
+      "name": "埃洛伊",
+      "icon": "UI_AvatarIcon_Aloy",
+      "quality": 105
+    },
+    {
+      "id": 10000063,
+      "name": "申鹤",
+      "icon": "UI_AvatarIcon_Shenhe",
+      "quality": 5
+    },
+    {
+      "id": 10000064,
+      "name": "云堇",
+      "icon": "UI_AvatarIcon_Yunjin",
+      "quality": 4
+    },
+    {
+      "id": 10000065,
+      "name": "久岐忍",
+      "icon": "UI_AvatarIcon_Shinobu",
+      "quality": 4
+    },
+    {
+      "id": 10000066,
+      "name": "神里绫人",
+      "icon": "UI_AvatarIcon_Ayato",
+      "quality": 5
+    },
+    {
+      "id": 10000067,
+      "name": "柯莱",
+      "icon": "UI_AvatarIcon_Collei",
+      "quality": 4
+    },
+    {
+      "id": 10000068,
+      "name": "多莉",
+      "icon": "UI_AvatarIcon_Dori",
+      "quality": 4
+    },
+    {
+      "id": 10000069,
+      "name": "提纳里",
+      "icon": "UI_AvatarIcon_Tighnari",
+      "quality": 5
+    },
+    {
+      "id": 10000070,
+      "name": "妮露",
+      "icon": "UI_AvatarIcon_Nilou",
+      "quality": 5
+    },
+    {
+      "id": 10000071,
+      "name": "赛诺",
+      "icon": "UI_AvatarIcon_Cyno",
+      "quality": 5
+    },
+    {
+      "id": 10000072,
+      "name": "坎蒂丝",
+      "icon": "UI_AvatarIcon_Candace",
+      "quality": 4
+    },
+    {
+      "id": 10000073,
+      "name": "纳西妲",
+      "icon": "UI_AvatarIcon_Nahida",
+      "quality": 5
+    },
+    {
+      "id": 10000074,
+      "name": "莱依拉",
+      "icon": "UI_AvatarIcon_Layla",
+      "quality": 4
+    },
+    {
+      "id": 10000075,
+      "name": "流浪者",
+      "icon": "UI_AvatarIcon_Wanderer",
+      "quality": 5
+    },
+    {
+      "id": 10000076,
+      "name": "珐露珊",
+      "icon": "UI_AvatarIcon_Faruzan",
+      "quality": 4
+    },
+    {
+      "id": 10000077,
+      "name": "瑶瑶",
+      "icon": "UI_AvatarIcon_Yaoyao",
+      "quality": 4
+    },
+    {
+      "id": 10000078,
+      "name": "艾尔海森",
+      "icon": "UI_AvatarIcon_Alhatham",
+      "quality": 5
+    },
+    {
+      "id": 10000079,
+      "name": "迪希雅",
+      "icon": "UI_AvatarIcon_Dehya",
+      "quality": 5
+    },
+    {
+      "id": 10000080,
+      "name": "米卡",
+      "icon": "UI_AvatarIcon_Mika",
+      "quality": 4
+    },
+    {
+      "id": 10000081,
+      "name": "卡维",
+      "icon": "UI_AvatarIcon_Kaveh",
+      "quality": 4
+    },
+    {
+      "id": 10000082,
+      "name": "白术",
+      "icon": "UI_AvatarIcon_Baizhuer",
+      "quality": 5
+    },
+    {
+      "id": 10000083,
+      "name": "琳妮特",
+      "icon": "UI_AvatarIcon_Linette",
+      "quality": 4
+    },
+    {
+      "id": 10000084,
+      "name": "林尼",
+      "icon": "UI_AvatarIcon_Liney",
+      "quality": 5
+    },
+    {
+      "id": 10000085,
+      "name": "菲米尼",
+      "icon": "UI_AvatarIcon_Freminet",
+      "quality": 4
+    },
+    {
+      "id": 10000086,
+      "name": "莱欧斯利",
+      "icon": "UI_AvatarIcon_Wriothesley",
+      "quality": 5
+    },
+    {
+      "id": 10000087,
+      "name": "那维莱特",
+      "icon": "UI_AvatarIcon_Neuvillette",
+      "quality": 5
+    },
+    {
+      "id": 10000088,
+      "name": "夏洛蒂",
+      "icon": "UI_AvatarIcon_Charlotte",
+      "quality": 4
+    },
+    {
+      "id": 10000089,
+      "name": "芙宁娜",
+      "icon": "UI_AvatarIcon_Furina",
+      "quality": 5
+    },
+    {
+      "id": 10000090,
+      "name": "夏沃蕾",
+      "icon": "UI_AvatarIcon_Chevreuse",
+      "quality": 4
+    },
+    {
+      "id": 10000091,
+      "name": "娜维娅",
+      "icon": "UI_AvatarIcon_Navia",
+      "quality": 5
+    },
+    {
+      "id": 10000092,
+      "name": "嘉明",
+      "icon": "UI_AvatarIcon_Gaming",
+      "quality": 4
+    },
+    {
+      "id": 10000093,
+      "name": "闲云",
+      "icon": "UI_AvatarIcon_Liuyun",
+      "quality": 5
+    },
+    {
+      "id": 10000094,
+      "name": "千织",
+      "icon": "UI_AvatarIcon_Chiori",
+      "quality": 5
+    },
+    {
+      "id": 10000095,
+      "name": "希格雯",
+      "icon": "UI_AvatarIcon_Sigewinne",
+      "quality": 5
+    },
+    {
+      "id": 10000096,
+      "name": "阿蕾奇诺",
+      "icon": "UI_AvatarIcon_Arlecchino",
+      "quality": 5
+    },
+    {
+      "id": 10000097,
+      "name": "赛索斯",
+      "icon": "UI_AvatarIcon_Sethos",
+      "quality": 4
+    },
+    {
+      "id": 10000098,
+      "name": "克洛琳德",
+      "icon": "UI_AvatarIcon_Clorinde",
+      "quality": 5
+    },
+    {
+      "id": 10000099,
+      "name": "艾梅莉埃",
+      "icon": "UI_AvatarIcon_Emilie",
+      "quality": 5
+    },
+    {
+      "id": 10000100,
+      "name": "卡齐娜",
+      "icon": "UI_AvatarIcon_Kachina",
+      "quality": 4
+    },
+    {
+      "id": 10000101,
+      "name": "基尼奇",
+      "icon": "UI_AvatarIcon_Kinich",
+      "quality": 5
+    },
+    {
+      "id": 10000102,
+      "name": "玛拉妮",
+      "icon": "UI_AvatarIcon_Mualani",
+      "quality": 5
+    },
+    {
+      "id": 10000103,
+      "name": "希诺宁",
+      "icon": "UI_AvatarIcon_Xilonen",
+      "quality": 5
+    },
+    {
+      "id": 10000104,
+      "name": "恰斯卡",
+      "icon": "UI_AvatarIcon_Chasca",
+      "quality": 5
+    },
+    {
+      "id": 10000105,
+      "name": "欧洛伦",
+      "icon": "UI_AvatarIcon_Olorun",
+      "quality": 4
+    },
+    {
+      "id": 10000106,
+      "name": "玛薇卡",
+      "icon": "UI_AvatarIcon_Mavuika",
+      "quality": 5
+    },
+    {
+      "id": 10000107,
+      "name": "茜特菈莉",
+      "icon": "UI_AvatarIcon_Citlali",
+      "quality": 5
+    },
+    {
+      "id": 10000108,
+      "name": "蓝砚",
+      "icon": "UI_AvatarIcon_Lanyan",
+      "quality": 4
+    },
+    {
+      "id": 10000109,
+      "name": "梦见月瑞希",
+      "icon": "UI_AvatarIcon_Mizuki",
+      "quality": 5
+    },
+    {
+      "id": 10000110,
+      "name": "伊安珊",
+      "icon": "UI_AvatarIcon_Iansan",
+      "quality": 4
+    },
+    {
+      "id": 10000111,
+      "name": "瓦雷莎",
+      "icon": "UI_AvatarIcon_Varesa",
+      "quality": 5
+    },
+    {
+      "id": 10000112,
+      "name": "爱可菲",
+      "icon": "UI_AvatarIcon_Escoffier",
+      "quality": 5
+    },
+    {
+      "id": 10000113,
+      "name": "伊法",
+      "icon": "UI_AvatarIcon_Ifa",
+      "quality": 4
+    },
+    {
+      "id": 10000114,
+      "name": "丝柯克",
+      "icon": "UI_AvatarIcon_SkirkNew",
+      "quality": 5
+    },
+    {
+      "id": 10000115,
+      "name": "塔利雅",
+      "icon": "UI_AvatarIcon_Dahlia",
+      "quality": 4
+    },
+    {
+      "id": 10000116,
+      "name": "伊涅芙",
+      "icon": "UI_AvatarIcon_Ineffa",
+      "quality": 5
+    },
+    {
+      "id": 10000119,
+      "name": "菈乌玛",
+      "icon": "UI_AvatarIcon_Lauma",
+      "quality": 5
+    },
+    {
+      "id": 10000120,
+      "name": "菲林斯",
+      "icon": "UI_AvatarIcon_Flins",
+      "quality": 5
+    },
+    {
+      "id": 10000121,
+      "name": "爱诺",
+      "icon": "UI_AvatarIcon_Aino",
+      "quality": 4
+    },
+    {
+      "id": 10000122,
+      "name": "奈芙尔",
+      "icon": "UI_AvatarIcon_Nefer",
+      "quality": 5
+    },
+    {
+      "id": 10000123,
+      "name": "杜林",
+      "icon": "UI_AvatarIcon_Durin",
+      "quality": 5
+    },
+    {
+      "id": 10000124,
+      "name": "雅珂达",
+      "icon": "UI_AvatarIcon_Jahoda",
+      "quality": 4
+    },
+    {
+      "id": 10000125,
+      "name": "哥伦比娅",
+      "icon": "UI_AvatarIcon_Columbina",
+      "quality": 5
+    },
+    {
+      "id": 10000126,
+      "name": "兹白",
+      "icon": "UI_AvatarIcon_Zibai",
+      "quality": 5
+    },
+    {
+      "id": 10000127,
+      "name": "叶洛亚",
+      "icon": "UI_AvatarIcon_Illuga",
+      "quality": 4
+    },
+    {
+      "id": 10000128,
+      "name": "法尔伽",
+      "icon": "UI_AvatarIcon_Varka",
+      "quality": 5
+    },
+    {
+      "id": 10000129,
+      "name": "洛恩",
+      "icon": "UI_AvatarIcon_Lohen",
+      "quality": 5
+    },
+    {
+      "id": 10000130,
+      "name": "莉奈娅",
+      "icon": "UI_AvatarIcon_Linnea",
+      "quality": 5
+    },
+    {
+      "id": 10000131,
+      "name": "尼可",
+      "icon": "UI_AvatarIcon_Nicole",
+      "quality": 5
+    },
+    {
+      "id": 10000132,
+      "name": "布伦妮",
+      "icon": "UI_AvatarIcon_Prune",
+      "quality": 4
+    },
+    {
+      "id": 10000133,
+      "name": "桑多涅",
+      "icon": "UI_AvatarIcon_MarionetteNew",
+      "quality": 5
+    },
+    {
+      "id": 10000136,
+      "name": "米提亚",
+      "icon": "UI_AvatarIcon_Mitya",
+      "quality": 5
+    },
+    {
+      "id": 10000137,
+      "name": "瓦列里",
+      "icon": "UI_AvatarIcon_Valeriy",
+      "quality": 4
+    },
+    {
+      "id": 10000140,
+      "name": "沃雅妮莎",
+      "icon": "UI_AvatarIcon_Vodyanitsa",
+      "quality": 5
+    },
+    {
+      "id": 10000143,
+      "name": "薇斯纳",
+      "icon": "UI_AvatarIcon_Vesna",
+      "quality": 5
+    },
+    {
+      "id": 10000147,
+      "name": "达妮卡",
+      "icon": "UI_AvatarIcon_Danica",
+      "quality": 5
+    },
+    {
+      "id": 10000148,
+      "name": "阿罗夏",
+      "icon": "UI_AvatarIcon_Alyosha",
+      "quality": 4
+    },
+    {
+      "id": 10000149,
+      "name": "安娜丝塔夏",
+      "icon": "UI_AvatarIcon_Anastasya",
+      "quality": 5
+    },
+    {
+      "id": 10000150,
+      "name": "奥黛塔",
+      "icon": "UI_AvatarIcon_Odette",
+      "quality": 5
+    }
+  ],
+  "weapons": [
+    {
+      "id": 11101,
+      "name": "无锋剑",
+      "icon": "UI_EquipIcon_Sword_Blunt",
+      "quality": 1
+    },
+    {
+      "id": 11201,
+      "name": "银剑",
+      "icon": "UI_EquipIcon_Sword_Silver",
+      "quality": 2
+    },
+    {
+      "id": 11301,
+      "name": "冷刃",
+      "icon": "UI_EquipIcon_Sword_Steel",
+      "quality": 3
+    },
+    {
+      "id": 11302,
+      "name": "黎明神剑",
+      "icon": "UI_EquipIcon_Sword_Dawn",
+      "quality": 3
+    },
+    {
+      "id": 11303,
+      "name": "旅行剑",
+      "icon": "UI_EquipIcon_Sword_Traveler",
+      "quality": 3
+    },
+    {
+      "id": 11304,
+      "name": "暗铁剑",
+      "icon": "UI_EquipIcon_Sword_Darker",
+      "quality": 3
+    },
+    {
+      "id": 11305,
+      "name": "吃虎鱼刀",
+      "icon": "UI_EquipIcon_Sword_Sashimi",
+      "quality": 3
+    },
+    {
+      "id": 11306,
+      "name": "飞天御剑",
+      "icon": "UI_EquipIcon_Sword_Mitsurugi",
+      "quality": 3
+    },
+    {
+      "id": 11401,
+      "name": "西风剑",
+      "icon": "UI_EquipIcon_Sword_Zephyrus",
+      "quality": 4
+    },
+    {
+      "id": 11402,
+      "name": "笛剑",
+      "icon": "UI_EquipIcon_Sword_Troupe",
+      "quality": 4
+    },
+    {
+      "id": 11403,
+      "name": "祭礼剑",
+      "icon": "UI_EquipIcon_Sword_Fossil",
+      "quality": 4
+    },
+    {
+      "id": 11404,
+      "name": "宗室长剑",
+      "icon": "UI_EquipIcon_Sword_Theocrat",
+      "quality": 4
+    },
+    {
+      "id": 11405,
+      "name": "匣里龙吟",
+      "icon": "UI_EquipIcon_Sword_Rockkiller",
+      "quality": 4
+    },
+    {
+      "id": 11406,
+      "name": "试作斩岩",
+      "icon": "UI_EquipIcon_Sword_Proto",
+      "quality": 4
+    },
+    {
+      "id": 11407,
+      "name": "铁蜂刺",
+      "icon": "UI_EquipIcon_Sword_Exotic",
+      "quality": 4
+    },
+    {
+      "id": 11408,
+      "name": "黑岩长剑",
+      "icon": "UI_EquipIcon_Sword_Blackrock",
+      "quality": 4
+    },
+    {
+      "id": 11409,
+      "name": "黑剑",
+      "icon": "UI_EquipIcon_Sword_Bloodstained",
+      "quality": 4
+    },
+    {
+      "id": 11410,
+      "name": "暗巷闪光",
+      "icon": "UI_EquipIcon_Sword_Outlaw",
+      "quality": 4
+    },
+    {
+      "id": 11412,
+      "name": "降临之剑",
+      "icon": "UI_EquipIcon_Sword_Psalmus",
+      "quality": 4
+    },
+    {
+      "id": 11413,
+      "name": "腐殖之剑",
+      "icon": "UI_EquipIcon_Sword_Magnum",
+      "quality": 4
+    },
+    {
+      "id": 11414,
+      "name": "天目影打刀",
+      "icon": "UI_EquipIcon_Sword_Bakufu",
+      "quality": 4
+    },
+    {
+      "id": 11415,
+      "name": "辰砂之纺锤",
+      "icon": "UI_EquipIcon_Sword_Opus",
+      "quality": 4
+    },
+    {
+      "id": 11416,
+      "name": "笼钓瓶一心",
+      "icon": "UI_EquipIcon_Sword_Youtou",
+      "quality": 4
+    },
+    {
+      "id": 11417,
+      "name": "原木刀",
+      "icon": "UI_EquipIcon_Sword_Arakalari",
+      "quality": 4
+    },
+    {
+      "id": 11418,
+      "name": "西福斯的月光",
+      "icon": "UI_EquipIcon_Sword_Pleroma",
+      "quality": 4
+    },
+    {
+      "id": 11422,
+      "name": "东花坊时雨",
+      "icon": "UI_EquipIcon_Sword_Kasabouzu",
+      "quality": 4
+    },
+    {
+      "id": 11424,
+      "name": "狼牙",
+      "icon": "UI_EquipIcon_Sword_Boreas",
+      "quality": 4
+    },
+    {
+      "id": 11425,
+      "name": "海渊终曲",
+      "icon": "UI_EquipIcon_Sword_Vorpal",
+      "quality": 4
+    },
+    {
+      "id": 11426,
+      "name": "灰河渡手",
+      "icon": "UI_EquipIcon_Sword_Machination",
+      "quality": 4
+    },
+    {
+      "id": 11427,
+      "name": "船坞长剑",
+      "icon": "UI_EquipIcon_Sword_Mechanic",
+      "quality": 4
+    },
+    {
+      "id": 11428,
+      "name": "水仙十字之剑",
+      "icon": "UI_EquipIcon_Sword_Purewill",
+      "quality": 4
+    },
+    {
+      "id": 11430,
+      "name": "弥坚骨",
+      "icon": "UI_EquipIcon_Sword_Umpakati",
+      "quality": 4
+    },
+    {
+      "id": 11431,
+      "name": "息燧之笛",
+      "icon": "UI_EquipIcon_Sword_Isikhulu",
+      "quality": 4
+    },
+    {
+      "id": 11432,
+      "name": "厄水之祸",
+      "icon": "UI_EquipIcon_Sword_SacrificialNgombe",
+      "quality": 4
+    },
+    {
+      "id": 11433,
+      "name": "谧音吹哨",
+      "icon": "UI_EquipIcon_Sword_Ilmarinen",
+      "quality": 4
+    },
+    {
+      "id": 11434,
+      "name": "织月者的曙色",
+      "icon": "UI_EquipIcon_Sword_Miekka",
+      "quality": 4
+    },
+    {
+      "id": 11435,
+      "name": "熔猎异端之刃",
+      "icon": "UI_EquipIcon_Sword_SerpentTooth",
+      "quality": 4
+    },
+    {
+      "id": 11436,
+      "name": "引火之源",
+      "icon": "UI_EquipIcon_Sword_GlintstoneSword",
+      "quality": 4
+    },
+    {
+      "id": 11437,
+      "name": "新枝",
+      "icon": "UI_EquipIcon_Sword_SpikedStake",
+      "quality": 4
+    },
+    {
+      "id": 11438,
+      "name": "银釭",
+      "icon": "UI_EquipIcon_Sword_Fajian",
+      "quality": 4
+    },
+    {
+      "id": 11501,
+      "name": "风鹰剑",
+      "icon": "UI_EquipIcon_Sword_Falcon",
+      "quality": 5
+    },
+    {
+      "id": 11502,
+      "name": "天空之刃",
+      "icon": "UI_EquipIcon_Sword_Dvalin",
+      "quality": 5
+    },
+    {
+      "id": 11503,
+      "name": "苍古自由之誓",
+      "icon": "UI_EquipIcon_Sword_Widsith",
+      "quality": 5
+    },
+    {
+      "id": 11504,
+      "name": "斫峰之刃",
+      "icon": "UI_EquipIcon_Sword_Kunwu",
+      "quality": 5
+    },
+    {
+      "id": 11505,
+      "name": "磐岩结绿",
+      "icon": "UI_EquipIcon_Sword_Morax",
+      "quality": 5
+    },
+    {
+      "id": 11509,
+      "name": "雾切之回光",
+      "icon": "UI_EquipIcon_Sword_Narukami",
+      "quality": 5
+    },
+    {
+      "id": 11510,
+      "name": "波乱月白经津",
+      "icon": "UI_EquipIcon_Sword_Amenoma",
+      "quality": 5
+    },
+    {
+      "id": 11511,
+      "name": "圣显之钥",
+      "icon": "UI_EquipIcon_Sword_Deshret",
+      "quality": 5
+    },
+    {
+      "id": 11512,
+      "name": "裁叶萃光",
+      "icon": "UI_EquipIcon_Sword_Ayus",
+      "quality": 5
+    },
+    {
+      "id": 11513,
+      "name": "静水流涌之辉",
+      "icon": "UI_EquipIcon_Sword_Regalis",
+      "quality": 5
+    },
+    {
+      "id": 11514,
+      "name": "有乐御簾切",
+      "icon": "UI_EquipIcon_Sword_Needle",
+      "quality": 5
+    },
+    {
+      "id": 11515,
+      "name": "赦罪",
+      "icon": "UI_EquipIcon_Sword_Estoc",
+      "quality": 5
+    },
+    {
+      "id": 11516,
+      "name": "岩峰巡歌",
+      "icon": "UI_EquipIcon_Sword_XochitlsTube",
+      "quality": 5
+    },
+    {
+      "id": 11517,
+      "name": "苍耀",
+      "icon": "UI_EquipIcon_Sword_OuterSword",
+      "quality": 5
+    },
+    {
+      "id": 11518,
+      "name": "黑蚀",
+      "icon": "UI_EquipIcon_Sword_Motsognir",
+      "quality": 5
+    },
+    {
+      "id": 11519,
+      "name": "朏魄含光",
+      "icon": "UI_EquipIcon_Sword_SilverwareSaw",
+      "quality": 5
+    },
+    {
+      "id": 11520,
+      "name": "白湖冬羽",
+      "icon": "UI_EquipIcon_Sword_Swanlake",
+      "quality": 5
+    },
+    {
+      "id": 11521,
+      "name": "星锋剑",
+      "icon": "UI_EquipIcon_Sword_WeaponQuestSnezhnaya",
+      "quality": 5
+    },
+    {
+      "id": 11522,
+      "name": "蝶变",
+      "icon": "UI_EquipIcon_Sword_Samosvist",
+      "quality": 5
+    },
+    {
+      "id": 12101,
+      "name": "训练大剑",
+      "icon": "UI_EquipIcon_Claymore_Aniki",
+      "quality": 1
+    },
+    {
+      "id": 12201,
+      "name": "佣兵重剑",
+      "icon": "UI_EquipIcon_Claymore_Oyaji",
+      "quality": 2
+    },
+    {
+      "id": 12301,
+      "name": "铁影阔剑",
+      "icon": "UI_EquipIcon_Claymore_Glaive",
+      "quality": 3
+    },
+    {
+      "id": 12302,
+      "name": "沐浴龙血的剑",
+      "icon": "UI_EquipIcon_Claymore_Siegfry",
+      "quality": 3
+    },
+    {
+      "id": 12303,
+      "name": "白铁大剑",
+      "icon": "UI_EquipIcon_Claymore_Tin",
+      "quality": 3
+    },
+    {
+      "id": 12305,
+      "name": "以理服人",
+      "icon": "UI_EquipIcon_Claymore_Reasoning",
+      "quality": 3
+    },
+    {
+      "id": 12306,
+      "name": "飞天大御剑",
+      "icon": "UI_EquipIcon_Claymore_Mitsurugi",
+      "quality": 3
+    },
+    {
+      "id": 12401,
+      "name": "西风大剑",
+      "icon": "UI_EquipIcon_Claymore_Zephyrus",
+      "quality": 4
+    },
+    {
+      "id": 12402,
+      "name": "钟剑",
+      "icon": "UI_EquipIcon_Claymore_Troupe",
+      "quality": 4
+    },
+    {
+      "id": 12403,
+      "name": "祭礼大剑",
+      "icon": "UI_EquipIcon_Claymore_Fossil",
+      "quality": 4
+    },
+    {
+      "id": 12404,
+      "name": "宗室大剑",
+      "icon": "UI_EquipIcon_Claymore_Theocrat",
+      "quality": 4
+    },
+    {
+      "id": 12405,
+      "name": "雨裁",
+      "icon": "UI_EquipIcon_Claymore_Perdue",
+      "quality": 4
+    },
+    {
+      "id": 12406,
+      "name": "试作古华",
+      "icon": "UI_EquipIcon_Claymore_Proto",
+      "quality": 4
+    },
+    {
+      "id": 12407,
+      "name": "白影剑",
+      "icon": "UI_EquipIcon_Claymore_Exotic",
+      "quality": 4
+    },
+    {
+      "id": 12408,
+      "name": "黑岩斩刀",
+      "icon": "UI_EquipIcon_Claymore_Blackrock",
+      "quality": 4
+    },
+    {
+      "id": 12409,
+      "name": "螭骨剑",
+      "icon": "UI_EquipIcon_Claymore_Kione",
+      "quality": 4
+    },
+    {
+      "id": 12410,
+      "name": "千岩古剑",
+      "icon": "UI_EquipIcon_Claymore_Lapis",
+      "quality": 4
+    },
+    {
+      "id": 12411,
+      "name": "雪葬的星银",
+      "icon": "UI_EquipIcon_Claymore_Dragonfell",
+      "quality": 4
+    },
+    {
+      "id": 12412,
+      "name": "衔珠海皇",
+      "icon": "UI_EquipIcon_Claymore_MillenniaTuna",
+      "quality": 4
+    },
+    {
+      "id": 12414,
+      "name": "桂木斩长正",
+      "icon": "UI_EquipIcon_Claymore_Bakufu",
+      "quality": 4
+    },
+    {
+      "id": 12415,
+      "name": "玛海菈的水色",
+      "icon": "UI_EquipIcon_Claymore_Pleroma",
+      "quality": 4
+    },
+    {
+      "id": 12416,
+      "name": "恶王丸",
+      "icon": "UI_EquipIcon_Claymore_Maria",
+      "quality": 4
+    },
+    {
+      "id": 12417,
+      "name": "森林王器",
+      "icon": "UI_EquipIcon_Claymore_Arakalari",
+      "quality": 4
+    },
+    {
+      "id": 12418,
+      "name": "饰铁之花",
+      "icon": "UI_EquipIcon_Claymore_Fleurfair",
+      "quality": 4
+    },
+    {
+      "id": 12424,
+      "name": "聊聊棒",
+      "icon": "UI_EquipIcon_Claymore_BeastTamer",
+      "quality": 4
+    },
+    {
+      "id": 12425,
+      "name": "浪影阔剑",
+      "icon": "UI_EquipIcon_Claymore_Vorpal",
+      "quality": 4
+    },
+    {
+      "id": 12426,
+      "name": "「究极霸王超级魔剑」",
+      "icon": "UI_EquipIcon_Claymore_Champion",
+      "quality": 4
+    },
+    {
+      "id": 12427,
+      "name": "便携动力锯",
+      "icon": "UI_EquipIcon_Claymore_Mechanic",
+      "quality": 4
+    },
+    {
+      "id": 12430,
+      "name": "硕果钩",
+      "icon": "UI_EquipIcon_Claymore_Umpakati",
+      "quality": 4
+    },
+    {
+      "id": 12431,
+      "name": "撼地者",
+      "icon": "UI_EquipIcon_Claymore_Isikhulu",
+      "quality": 4
+    },
+    {
+      "id": 12432,
+      "name": "拾慧铸熔",
+      "icon": "UI_EquipIcon_Claymore_Polilith",
+      "quality": 4
+    },
+    {
+      "id": 12433,
+      "name": "万能钥匙",
+      "icon": "UI_EquipIcon_Claymore_Ilmarinen",
+      "quality": 4
+    },
+    {
+      "id": 12435,
+      "name": "金律铸影",
+      "icon": "UI_EquipIcon_Claymore_EscapeWheel",
+      "quality": 4
+    },
+    {
+      "id": 12436,
+      "name": "救赎之斩",
+      "icon": "UI_EquipIcon_Claymore_GlintstoneClaymore",
+      "quality": 4
+    },
+    {
+      "id": 12438,
+      "name": "炎烈狮牙",
+      "icon": "UI_EquipIcon_Claymore_NatlanEventVennessa",
+      "quality": 4
+    },
+    {
+      "id": 12501,
+      "name": "天空之傲",
+      "icon": "UI_EquipIcon_Claymore_Dvalin",
+      "quality": 5
+    },
+    {
+      "id": 12502,
+      "name": "狼的末路",
+      "icon": "UI_EquipIcon_Claymore_Wolfmound",
+      "quality": 5
+    },
+    {
+      "id": 12503,
+      "name": "松籁响起之时",
+      "icon": "UI_EquipIcon_Claymore_Widsith",
+      "quality": 5
+    },
+    {
+      "id": 12504,
+      "name": "无工之剑",
+      "icon": "UI_EquipIcon_Claymore_Kunwu",
+      "quality": 5
+    },
+    {
+      "id": 12510,
+      "name": "赤角石溃杵",
+      "icon": "UI_EquipIcon_Claymore_Itadorimaru",
+      "quality": 5
+    },
+    {
+      "id": 12511,
+      "name": "苇海信标",
+      "icon": "UI_EquipIcon_Claymore_Deshret",
+      "quality": 5
+    },
+    {
+      "id": 12512,
+      "name": "裁断",
+      "icon": "UI_EquipIcon_Claymore_GoldenVerdict",
+      "quality": 5
+    },
+    {
+      "id": 12513,
+      "name": "山王长牙",
+      "icon": "UI_EquipIcon_Claymore_EmeraldSword",
+      "quality": 5
+    },
+    {
+      "id": 12514,
+      "name": "焚曜千阳",
+      "icon": "UI_EquipIcon_Claymore_RadianceSword",
+      "quality": 5
+    },
+    {
+      "id": 12515,
+      "name": "狼的武功歌",
+      "icon": "UI_EquipIcon_Claymore_EnsisAquilonis",
+      "quality": 5
+    },
+    {
+      "id": 12516,
+      "name": "超越之匙",
+      "icon": "UI_EquipIcon_Claymore_CrystallineSword",
+      "quality": 5
+    },
+    {
+      "id": 12517,
+      "name": "春潮",
+      "icon": "UI_EquipIcon_Claymore_Anchor",
+      "quality": 5
+    },
+    {
+      "id": 13101,
+      "name": "新手长枪",
+      "icon": "UI_EquipIcon_Pole_Gewalt",
+      "quality": 1
+    },
+    {
+      "id": 13201,
+      "name": "铁尖枪",
+      "icon": "UI_EquipIcon_Pole_Rod",
+      "quality": 2
+    },
+    {
+      "id": 13301,
+      "name": "白缨枪",
+      "icon": "UI_EquipIcon_Pole_Ruby",
+      "quality": 3
+    },
+    {
+      "id": 13302,
+      "name": "钺矛",
+      "icon": "UI_EquipIcon_Pole_Halberd",
+      "quality": 3
+    },
+    {
+      "id": 13303,
+      "name": "黑缨枪",
+      "icon": "UI_EquipIcon_Pole_Noire",
+      "quality": 3
+    },
+    {
+      "id": 13401,
+      "name": "匣里灭辰",
+      "icon": "UI_EquipIcon_Pole_Stardust",
+      "quality": 4
+    },
+    {
+      "id": 13402,
+      "name": "试作星镰",
+      "icon": "UI_EquipIcon_Pole_Proto",
+      "quality": 4
+    },
+    {
+      "id": 13403,
+      "name": "流月针",
+      "icon": "UI_EquipIcon_Pole_Exotic",
+      "quality": 4
+    },
+    {
+      "id": 13404,
+      "name": "黑岩刺枪",
+      "icon": "UI_EquipIcon_Pole_Blackrock",
+      "quality": 4
+    },
+    {
+      "id": 13405,
+      "name": "决斗之枪",
+      "icon": "UI_EquipIcon_Pole_Gladiator",
+      "quality": 4
+    },
+    {
+      "id": 13406,
+      "name": "千岩长枪",
+      "icon": "UI_EquipIcon_Pole_Lapis",
+      "quality": 4
+    },
+    {
+      "id": 13407,
+      "name": "西风长枪",
+      "icon": "UI_EquipIcon_Pole_Zephyrus",
+      "quality": 4
+    },
+    {
+      "id": 13408,
+      "name": "宗室猎枪",
+      "icon": "UI_EquipIcon_Pole_Theocrat",
+      "quality": 4
+    },
+    {
+      "id": 13409,
+      "name": "龙脊长枪",
+      "icon": "UI_EquipIcon_Pole_Everfrost",
+      "quality": 4
+    },
+    {
+      "id": 13414,
+      "name": "喜多院十文字",
+      "icon": "UI_EquipIcon_Pole_Bakufu",
+      "quality": 4
+    },
+    {
+      "id": 13415,
+      "name": "「渔获」",
+      "icon": "UI_EquipIcon_Pole_Mori",
+      "quality": 4
+    },
+    {
+      "id": 13416,
+      "name": "断浪长鳍",
+      "icon": "UI_EquipIcon_Pole_Maria",
+      "quality": 4
+    },
+    {
+      "id": 13417,
+      "name": "贯月矢",
+      "icon": "UI_EquipIcon_Pole_Arakalari",
+      "quality": 4
+    },
+    {
+      "id": 13419,
+      "name": "风信之锋",
+      "icon": "UI_EquipIcon_Pole_Windvane",
+      "quality": 4
+    },
+    {
+      "id": 13424,
+      "name": "峡湾长歌",
+      "icon": "UI_EquipIcon_Pole_Shanty",
+      "quality": 4
+    },
+    {
+      "id": 13425,
+      "name": "公义的酬报",
+      "icon": "UI_EquipIcon_Pole_Vorpal",
+      "quality": 4
+    },
+    {
+      "id": 13426,
+      "name": "沙中伟贤的对答",
+      "icon": "UI_EquipIcon_Pole_Caduceus",
+      "quality": 4
+    },
+    {
+      "id": 13427,
+      "name": "勘探钻机",
+      "icon": "UI_EquipIcon_Pole_Mechanic",
+      "quality": 4
+    },
+    {
+      "id": 13430,
+      "name": "镇山之钉",
+      "icon": "UI_EquipIcon_Pole_Umpakati",
+      "quality": 4
+    },
+    {
+      "id": 13431,
+      "name": "虹的行迹",
+      "icon": "UI_EquipIcon_Pole_Isikhulu",
+      "quality": 4
+    },
+    {
+      "id": 13432,
+      "name": "且住亭御咄",
+      "icon": "UI_EquipIcon_Pole_Aoandon",
+      "quality": 4
+    },
+    {
+      "id": 13433,
+      "name": "掘金之锹",
+      "icon": "UI_EquipIcon_Pole_Ilmarinen",
+      "quality": 4
+    },
+    {
+      "id": 13434,
+      "name": "圣祭者的辉杖",
+      "icon": "UI_EquipIcon_Pole_Krivule",
+      "quality": 4
+    },
+    {
+      "id": 13435,
+      "name": "寒息",
+      "icon": "UI_EquipIcon_Pole_FaesCrystalle",
+      "quality": 4
+    },
+    {
+      "id": 13436,
+      "name": "戍望谣歌",
+      "icon": "UI_EquipIcon_Pole_GlintstonePolearm",
+      "quality": 4
+    },
+    {
+      "id": 13501,
+      "name": "护摩之杖",
+      "icon": "UI_EquipIcon_Pole_Homa",
+      "quality": 5
+    },
+    {
+      "id": 13502,
+      "name": "天空之脊",
+      "icon": "UI_EquipIcon_Pole_Dvalin",
+      "quality": 5
+    },
+    {
+      "id": 13504,
+      "name": "贯虹之槊",
+      "icon": "UI_EquipIcon_Pole_Kunwu",
+      "quality": 5
+    },
+    {
+      "id": 13505,
+      "name": "和璞鸢",
+      "icon": "UI_EquipIcon_Pole_Morax",
+      "quality": 5
+    },
+    {
+      "id": 13507,
+      "name": "息灾",
+      "icon": "UI_EquipIcon_Pole_Santika",
+      "quality": 5
+    },
+    {
+      "id": 13509,
+      "name": "薙草之稻光",
+      "icon": "UI_EquipIcon_Pole_Narukami",
+      "quality": 5
+    },
+    {
+      "id": 13511,
+      "name": "赤沙之杖",
+      "icon": "UI_EquipIcon_Pole_Deshret",
+      "quality": 5
+    },
+    {
+      "id": 13512,
+      "name": "赤月之形",
+      "icon": "UI_EquipIcon_Pole_BloodMoon",
+      "quality": 5
+    },
+    {
+      "id": 13513,
+      "name": "柔灯挽歌",
+      "icon": "UI_EquipIcon_Pole_Muguet",
+      "quality": 5
+    },
+    {
+      "id": 13514,
+      "name": "香韵奏者",
+      "icon": "UI_EquipIcon_Pole_Trident",
+      "quality": 5
+    },
+    {
+      "id": 13515,
+      "name": "支离轮光",
+      "icon": "UI_EquipIcon_Pole_Perdix",
+      "quality": 5
+    },
+    {
+      "id": 13516,
+      "name": "血染荒城",
+      "icon": "UI_EquipIcon_Pole_TummaLyhty",
+      "quality": 5
+    },
+    {
+      "id": 13517,
+      "name": "灾悔",
+      "icon": "UI_EquipIcon_Pole_Carbine",
+      "quality": 5
+    },
+    {
+      "id": 14101,
+      "name": "学徒笔记",
+      "icon": "UI_EquipIcon_Catalyst_Apprentice",
+      "quality": 1
+    },
+    {
+      "id": 14201,
+      "name": "口袋魔导书",
+      "icon": "UI_EquipIcon_Catalyst_Pocket",
+      "quality": 2
+    },
+    {
+      "id": 14301,
+      "name": "魔导绪论",
+      "icon": "UI_EquipIcon_Catalyst_Intro",
+      "quality": 3
+    },
+    {
+      "id": 14302,
+      "name": "讨龙英杰谭",
+      "icon": "UI_EquipIcon_Catalyst_Pulpfic",
+      "quality": 3
+    },
+    {
+      "id": 14303,
+      "name": "异世界行记",
+      "icon": "UI_EquipIcon_Catalyst_Lightnov",
+      "quality": 3
+    },
+    {
+      "id": 14304,
+      "name": "翡玉法球",
+      "icon": "UI_EquipIcon_Catalyst_Jade",
+      "quality": 3
+    },
+    {
+      "id": 14305,
+      "name": "甲级宝珏",
+      "icon": "UI_EquipIcon_Catalyst_Phoney",
+      "quality": 3
+    },
+    {
+      "id": 14401,
+      "name": "西风秘典",
+      "icon": "UI_EquipIcon_Catalyst_Zephyrus",
+      "quality": 4
+    },
+    {
+      "id": 14402,
+      "name": "流浪乐章",
+      "icon": "UI_EquipIcon_Catalyst_Troupe",
+      "quality": 4
+    },
+    {
+      "id": 14403,
+      "name": "祭礼残章",
+      "icon": "UI_EquipIcon_Catalyst_Fossil",
+      "quality": 4
+    },
+    {
+      "id": 14404,
+      "name": "宗室秘法录",
+      "icon": "UI_EquipIcon_Catalyst_Theocrat",
+      "quality": 4
+    },
+    {
+      "id": 14405,
+      "name": "匣里日月",
+      "icon": "UI_EquipIcon_Catalyst_Resurrection",
+      "quality": 4
+    },
+    {
+      "id": 14406,
+      "name": "试作金珀",
+      "icon": "UI_EquipIcon_Catalyst_Proto",
+      "quality": 4
+    },
+    {
+      "id": 14407,
+      "name": "万国诸海图谱",
+      "icon": "UI_EquipIcon_Catalyst_Exotic",
+      "quality": 4
+    },
+    {
+      "id": 14408,
+      "name": "黑岩绯玉",
+      "icon": "UI_EquipIcon_Catalyst_Blackrock",
+      "quality": 4
+    },
+    {
+      "id": 14409,
+      "name": "昭心",
+      "icon": "UI_EquipIcon_Catalyst_Truelens",
+      "quality": 4
+    },
+    {
+      "id": 14410,
+      "name": "暗巷的酒与诗",
+      "icon": "UI_EquipIcon_Catalyst_Outlaw",
+      "quality": 4
+    },
+    {
+      "id": 14412,
+      "name": "忍冬之果",
+      "icon": "UI_EquipIcon_Catalyst_Everfrost",
+      "quality": 4
+    },
+    {
+      "id": 14413,
+      "name": "嘟嘟可故事集",
+      "icon": "UI_EquipIcon_Catalyst_Ludiharpastum",
+      "quality": 4
+    },
+    {
+      "id": 14414,
+      "name": "白辰之环",
+      "icon": "UI_EquipIcon_Catalyst_Bakufu",
+      "quality": 4
+    },
+    {
+      "id": 14415,
+      "name": "证誓之明瞳",
+      "icon": "UI_EquipIcon_Catalyst_Jyanome",
+      "quality": 4
+    },
+    {
+      "id": 14416,
+      "name": "流浪的晚星",
+      "icon": "UI_EquipIcon_Catalyst_Pleroma",
+      "quality": 4
+    },
+    {
+      "id": 14417,
+      "name": "盈满之实",
+      "icon": "UI_EquipIcon_Catalyst_Arakalari",
+      "quality": 4
+    },
+    {
+      "id": 14424,
+      "name": "遗祀玉珑",
+      "icon": "UI_EquipIcon_Catalyst_Yue",
+      "quality": 4
+    },
+    {
+      "id": 14425,
+      "name": "纯水流华",
+      "icon": "UI_EquipIcon_Catalyst_Vorpal",
+      "quality": 4
+    },
+    {
+      "id": 14426,
+      "name": "无垠蔚蓝之歌",
+      "icon": "UI_EquipIcon_Catalyst_DandelionPoem",
+      "quality": 4
+    },
+    {
+      "id": 14427,
+      "name": "苍纹角杯",
+      "icon": "UI_EquipIcon_Catalyst_ConchSprayer",
+      "quality": 4
+    },
+    {
+      "id": 14430,
+      "name": "乘浪的回旋",
+      "icon": "UI_EquipIcon_Catalyst_Umpakati",
+      "quality": 4
+    },
+    {
+      "id": 14431,
+      "name": "木棉之环",
+      "icon": "UI_EquipIcon_Catalyst_Isikhulu",
+      "quality": 4
+    },
+    {
+      "id": 14432,
+      "name": "天光的纺琴",
+      "icon": "UI_EquipIcon_Catalyst_SeeliesLute",
+      "quality": 4
+    },
+    {
+      "id": 14433,
+      "name": "乌髓孑灯",
+      "icon": "UI_EquipIcon_Catalyst_Ilmarinen",
+      "quality": 4
+    },
+    {
+      "id": 14434,
+      "name": "霜辰",
+      "icon": "UI_EquipIcon_Catalyst_Ziedas",
+      "quality": 4
+    },
+    {
+      "id": 14435,
+      "name": "群王局戏",
+      "icon": "UI_EquipIcon_Catalyst_SandMemoria",
+      "quality": 4
+    },
+    {
+      "id": 14436,
+      "name": "寸心余响",
+      "icon": "UI_EquipIcon_Catalyst_GlintstoneCatalyst",
+      "quality": 4
+    },
+    {
+      "id": 14437,
+      "name": "凝雪沉心",
+      "icon": "UI_EquipIcon_Catalyst_FrostScepter",
+      "quality": 4
+    },
+    {
+      "id": 14501,
+      "name": "天空之卷",
+      "icon": "UI_EquipIcon_Catalyst_Dvalin",
+      "quality": 5
+    },
+    {
+      "id": 14502,
+      "name": "四风原典",
+      "icon": "UI_EquipIcon_Catalyst_Fourwinds",
+      "quality": 5
+    },
+    {
+      "id": 14504,
+      "name": "尘世之锁",
+      "icon": "UI_EquipIcon_Catalyst_Kunwu",
+      "quality": 5
+    },
+    {
+      "id": 14505,
+      "name": "碧落之珑",
+      "icon": "UI_EquipIcon_Catalyst_Morax",
+      "quality": 5
+    },
+    {
+      "id": 14506,
+      "name": "不灭月华",
+      "icon": "UI_EquipIcon_Catalyst_Kaleido",
+      "quality": 5
+    },
+    {
+      "id": 14509,
+      "name": "神乐之真意",
+      "icon": "UI_EquipIcon_Catalyst_Narukami",
+      "quality": 5
+    },
+    {
+      "id": 14511,
+      "name": "千夜浮梦",
+      "icon": "UI_EquipIcon_Catalyst_Ayus",
+      "quality": 5
+    },
+    {
+      "id": 14512,
+      "name": "图莱杜拉的回忆",
+      "icon": "UI_EquipIcon_Catalyst_Alaya",
+      "quality": 5
+    },
+    {
+      "id": 14513,
+      "name": "金流监督",
+      "icon": "UI_EquipIcon_Catalyst_Wheatley",
+      "quality": 5
+    },
+    {
+      "id": 14514,
+      "name": "万世流涌大典",
+      "icon": "UI_EquipIcon_Catalyst_Iudex",
+      "quality": 5
+    },
+    {
+      "id": 14515,
+      "name": "鹤鸣余音",
+      "icon": "UI_EquipIcon_Catalyst_MountainGale",
+      "quality": 5
+    },
+    {
+      "id": 14516,
+      "name": "冲浪时光",
+      "icon": "UI_EquipIcon_Catalyst_MechaPufferfish",
+      "quality": 5
+    },
+    {
+      "id": 14517,
+      "name": "祭星者之望",
+      "icon": "UI_EquipIcon_Catalyst_Figurines",
+      "quality": 5
+    },
+    {
+      "id": 14518,
+      "name": "寝正月初晴",
+      "icon": "UI_EquipIcon_Catalyst_SakuraFan",
+      "quality": 5
+    },
+    {
+      "id": 14519,
+      "name": "溢彩心念",
+      "icon": "UI_EquipIcon_Catalyst_VaresaTransformer",
+      "quality": 5
+    },
+    {
+      "id": 14520,
+      "name": "纺夜天镜",
+      "icon": "UI_EquipIcon_Catalyst_MenulisRing",
+      "quality": 5
+    },
+    {
+      "id": 14521,
+      "name": "真语秘匣",
+      "icon": "UI_EquipIcon_Catalyst_Sistrum",
+      "quality": 5
+    },
+    {
+      "id": 14522,
+      "name": "帷间夜曲",
+      "icon": "UI_EquipIcon_Catalyst_Brisingamen",
+      "quality": 5
+    },
+    {
+      "id": 14523,
+      "name": "尘光七谕",
+      "icon": "UI_EquipIcon_Catalyst_FairyGarden",
+      "quality": 5
+    },
+    {
+      "id": 14524,
+      "name": "漩流颂歌",
+      "icon": "UI_EquipIcon_Catalyst_Bludnye",
+      "quality": 5
+    },
+    {
+      "id": 14525,
+      "name": "秘星典谕",
+      "icon": "UI_EquipIcon_Catalyst_Chernaya",
+      "quality": 5
+    },
+    {
+      "id": 15101,
+      "name": "猎弓",
+      "icon": "UI_EquipIcon_Bow_Hunters",
+      "quality": 1
+    },
+    {
+      "id": 15201,
+      "name": "历练的猎弓",
+      "icon": "UI_EquipIcon_Bow_Old",
+      "quality": 2
+    },
+    {
+      "id": 15301,
+      "name": "鸦羽弓",
+      "icon": "UI_EquipIcon_Bow_Crowfeather",
+      "quality": 3
+    },
+    {
+      "id": 15302,
+      "name": "神射手之誓",
+      "icon": "UI_EquipIcon_Bow_Arjuna",
+      "quality": 3
+    },
+    {
+      "id": 15303,
+      "name": "反曲弓",
+      "icon": "UI_EquipIcon_Bow_Curve",
+      "quality": 3
+    },
+    {
+      "id": 15304,
+      "name": "弹弓",
+      "icon": "UI_EquipIcon_Bow_Sling",
+      "quality": 3
+    },
+    {
+      "id": 15305,
+      "name": "信使",
+      "icon": "UI_EquipIcon_Bow_Msg",
+      "quality": 3
+    },
+    {
+      "id": 15401,
+      "name": "西风猎弓",
+      "icon": "UI_EquipIcon_Bow_Zephyrus",
+      "quality": 4
+    },
+    {
+      "id": 15402,
+      "name": "绝弦",
+      "icon": "UI_EquipIcon_Bow_Troupe",
+      "quality": 4
+    },
+    {
+      "id": 15403,
+      "name": "祭礼弓",
+      "icon": "UI_EquipIcon_Bow_Fossil",
+      "quality": 4
+    },
+    {
+      "id": 15404,
+      "name": "宗室长弓",
+      "icon": "UI_EquipIcon_Bow_Theocrat",
+      "quality": 4
+    },
+    {
+      "id": 15405,
+      "name": "弓藏",
+      "icon": "UI_EquipIcon_Bow_Recluse",
+      "quality": 4
+    },
+    {
+      "id": 15406,
+      "name": "试作澹月",
+      "icon": "UI_EquipIcon_Bow_Proto",
+      "quality": 4
+    },
+    {
+      "id": 15407,
+      "name": "钢轮弓",
+      "icon": "UI_EquipIcon_Bow_Exotic",
+      "quality": 4
+    },
+    {
+      "id": 15408,
+      "name": "黑岩战弓",
+      "icon": "UI_EquipIcon_Bow_Blackrock",
+      "quality": 4
+    },
+    {
+      "id": 15409,
+      "name": "苍翠猎弓",
+      "icon": "UI_EquipIcon_Bow_Viridescent",
+      "quality": 4
+    },
+    {
+      "id": 15410,
+      "name": "暗巷猎手",
+      "icon": "UI_EquipIcon_Bow_Outlaw",
+      "quality": 4
+    },
+    {
+      "id": 15411,
+      "name": "落霞",
+      "icon": "UI_EquipIcon_Bow_Fallensun",
+      "quality": 4
+    },
+    {
+      "id": 15412,
+      "name": "幽夜华尔兹",
+      "icon": "UI_EquipIcon_Bow_Nachtblind",
+      "quality": 4
+    },
+    {
+      "id": 15413,
+      "name": "风花之颂",
+      "icon": "UI_EquipIcon_Bow_Fleurfair",
+      "quality": 4
+    },
+    {
+      "id": 15414,
+      "name": "破魔之弓",
+      "icon": "UI_EquipIcon_Bow_Bakufu",
+      "quality": 4
+    },
+    {
+      "id": 15415,
+      "name": "掠食者",
+      "icon": "UI_EquipIcon_Bow_Predator",
+      "quality": 4
+    },
+    {
+      "id": 15416,
+      "name": "曚云之月",
+      "icon": "UI_EquipIcon_Bow_Maria",
+      "quality": 4
+    },
+    {
+      "id": 15417,
+      "name": "王下近侍",
+      "icon": "UI_EquipIcon_Bow_Arakalari",
+      "quality": 4
+    },
+    {
+      "id": 15418,
+      "name": "竭泽",
+      "icon": "UI_EquipIcon_Bow_Fin",
+      "quality": 4
+    },
+    {
+      "id": 15419,
+      "name": "鹮穿之喙",
+      "icon": "UI_EquipIcon_Bow_Ibis",
+      "quality": 4
+    },
+    {
+      "id": 15424,
+      "name": "烈阳之嗣",
+      "icon": "UI_EquipIcon_Bow_Gurabad",
+      "quality": 4
+    },
+    {
+      "id": 15425,
+      "name": "静谧之曲",
+      "icon": "UI_EquipIcon_Bow_Vorpal",
+      "quality": 4
+    },
+    {
+      "id": 15426,
+      "name": "筑云",
+      "icon": "UI_EquipIcon_Bow_Ultimatum",
+      "quality": 4
+    },
+    {
+      "id": 15427,
+      "name": "测距规",
+      "icon": "UI_EquipIcon_Bow_Mechanic",
+      "quality": 4
+    },
+    {
+      "id": 15430,
+      "name": "缀花之翎",
+      "icon": "UI_EquipIcon_Bow_Umpakati",
+      "quality": 4
+    },
+    {
+      "id": 15431,
+      "name": "碎链",
+      "icon": "UI_EquipIcon_Bow_Isikhulu",
+      "quality": 4
+    },
+    {
+      "id": 15432,
+      "name": "冷寂迸音",
+      "icon": "UI_EquipIcon_Bow_Stinger",
+      "quality": 4
+    },
+    {
+      "id": 15433,
+      "name": "罗网勾针",
+      "icon": "UI_EquipIcon_Bow_Ilmarinen",
+      "quality": 4
+    },
+    {
+      "id": 15434,
+      "name": "虹蛇的雨弦",
+      "icon": "UI_EquipIcon_Bow_ElegguaBow",
+      "quality": 4
+    },
+    {
+      "id": 15435,
+      "name": "悬黎千钧",
+      "icon": "UI_EquipIcon_Bow_ShatteredMirror",
+      "quality": 4
+    },
+    {
+      "id": 15436,
+      "name": "霜雪誓约",
+      "icon": "UI_EquipIcon_Bow_GlintstoneBow",
+      "quality": 4
+    },
+    {
+      "id": 15437,
+      "name": "柔风游弦",
+      "icon": "UI_EquipIcon_Bow_Windtalker",
+      "quality": 4
+    },
+    {
+      "id": 15501,
+      "name": "天空之翼",
+      "icon": "UI_EquipIcon_Bow_Dvalin",
+      "quality": 5
+    },
+    {
+      "id": 15502,
+      "name": "阿莫斯之弓",
+      "icon": "UI_EquipIcon_Bow_Amos",
+      "quality": 5
+    },
+    {
+      "id": 15503,
+      "name": "终末嗟叹之诗",
+      "icon": "UI_EquipIcon_Bow_Widsith",
+      "quality": 5
+    },
+    {
+      "id": 15507,
+      "name": "冬极白星",
+      "icon": "UI_EquipIcon_Bow_Worldbane",
+      "quality": 5
+    },
+    {
+      "id": 15508,
+      "name": "若水",
+      "icon": "UI_EquipIcon_Bow_Kirin",
+      "quality": 5
+    },
+    {
+      "id": 15509,
+      "name": "飞雷之弦振",
+      "icon": "UI_EquipIcon_Bow_Narukami",
+      "quality": 5
+    },
+    {
+      "id": 15511,
+      "name": "猎人之径",
+      "icon": "UI_EquipIcon_Bow_Ayus",
+      "quality": 5
+    },
+    {
+      "id": 15512,
+      "name": "最初的大魔术",
+      "icon": "UI_EquipIcon_Bow_Pledge",
+      "quality": 5
+    },
+    {
+      "id": 15513,
+      "name": "白雨心弦",
+      "icon": "UI_EquipIcon_Bow_Arcdange",
+      "quality": 5
+    },
+    {
+      "id": 15514,
+      "name": "星鹫赤羽",
+      "icon": "UI_EquipIcon_Bow_Qoyllorsnova",
+      "quality": 5
+    },
+    {
+      "id": 15515,
+      "name": "黎明破晓之史",
+      "icon": "UI_EquipIcon_Bow_Arianna",
+      "quality": 5
+    },
+    {
+      "id": 15516,
+      "name": "霜结的誓金枝",
+      "icon": "UI_EquipIcon_Bow_Alkonost",
+      "quality": 5
+    },
+    {
+      "id": 15517,
+      "name": "银昼",
+      "icon": "UI_EquipIcon_Bow_Ullr",
+      "quality": 5
+    }
+  ],
+  "gacha_events": [
+    {
+      "name": "杯装之诗",
+      "version": "1.0",
+      "order": 1,
+      "from": "2020-09-27T22:00:00+00:00",
+      "to": "2020-10-18T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000014,
+        10000031,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.0",
+      "order": 1,
+      "from": "2020-09-27T22:00:00+00:00",
+      "to": "2020-10-18T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11501,
+        15502
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12402,
+        15402,
+        13407
+      ]
+    },
+    {
+      "name": "闪焰的驻足",
+      "version": "1.0",
+      "order": 2,
+      "from": "2020-10-20T10:00:00+00:00",
+      "to": "2020-11-10T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000029
+      ],
+      "up_purple": [
+        10000025,
+        10000034,
+        10000043
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.0",
+      "order": 2,
+      "from": "2020-10-20T10:00:00+00:00",
+      "to": "2020-11-10T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14502,
+        12502
+      ],
+      "up_purple": [
+        11403,
+        14403,
+        12403,
+        15403,
+        13401
+      ]
+    },
+    {
+      "name": "暂别冬都",
+      "version": "1.1",
+      "order": 1,
+      "from": "2020-11-10T22:00:00+00:00",
+      "to": "2020-12-01T07:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000033
+      ],
+      "up_purple": [
+        10000039,
+        10000024,
+        10000027
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.1",
+      "order": 1,
+      "from": "2020-11-10T22:00:00+00:00",
+      "to": "2020-12-01T07:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14504,
+        15501
+      ],
+      "up_purple": [
+        11402,
+        14409,
+        12405,
+        15405,
+        13407
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "1.1",
+      "order": 2,
+      "from": "2020-12-01T10:00:00+00:00",
+      "to": "2020-12-22T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000044,
+        10000020,
+        10000036
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.1",
+      "order": 2,
+      "from": "2020-12-01T10:00:00+00:00",
+      "to": "2020-12-22T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12504,
+        13504
+      ],
+      "up_purple": [
+        11405,
+        14401,
+        12402,
+        15401,
+        13401
+      ]
+    },
+    {
+      "name": "深秘之息",
+      "version": "1.2",
+      "order": 1,
+      "from": "2020-12-22T22:00:00+00:00",
+      "to": "2021-01-12T07:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000038
+      ],
+      "up_purple": [
+        10000031,
+        10000043,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.2",
+      "order": 1,
+      "from": "2020-12-22T22:00:00+00:00",
+      "to": "2021-01-12T07:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11504,
+        14501
+      ],
+      "up_purple": [
+        11401,
+        14403,
+        12401,
+        15402,
+        13407
+      ]
+    },
+    {
+      "name": "浮生孰来",
+      "version": "1.2",
+      "order": 2,
+      "from": "2021-01-12T10:00:00+00:00",
+      "to": "2021-02-02T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000037
+      ],
+      "up_purple": [
+        10000023,
+        10000025,
+        10000034
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.2",
+      "order": 2,
+      "from": "2021-01-12T10:00:00+00:00",
+      "to": "2021-02-02T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12501,
+        15502
+      ],
+      "up_purple": [
+        11403,
+        14409,
+        12402,
+        15401,
+        13401
+      ]
+    },
+    {
+      "name": "烟火之邀",
+      "version": "1.3",
+      "order": 1,
+      "from": "2021-02-02T22:00:00+00:00",
+      "to": "2021-02-17T07:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000026
+      ],
+      "up_purple": [
+        10000039,
+        10000024,
+        10000044
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.3",
+      "order": 1,
+      "from": "2021-02-02T22:00:00+00:00",
+      "to": "2021-02-23T07:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11505,
+        13505
+      ],
+      "up_purple": [
+        11402,
+        14409,
+        12403,
+        15405,
+        13407
+      ]
+    },
+    {
+      "name": "鱼龙灯昼",
+      "version": "1.3",
+      "order": 2,
+      "from": "2021-02-17T10:00:00+00:00",
+      "to": "2021-03-02T07:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000042
+      ],
+      "up_purple": [
+        10000027,
+        10000032,
+        10000014
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.3",
+      "order": 3,
+      "from": "2021-02-23T10:00:00+00:00",
+      "to": "2021-03-16T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12502,
+        13501
+      ],
+      "up_purple": [
+        11405,
+        14402,
+        12410,
+        15403,
+        13406
+      ]
+    },
+    {
+      "name": "赤团开时",
+      "version": "1.3",
+      "order": 3,
+      "from": "2021-03-02T10:00:00+00:00",
+      "to": "2021-03-16T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000046
+      ],
+      "up_purple": [
+        10000025,
+        10000023,
+        10000036
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "1.4",
+      "order": 1,
+      "from": "2021-03-16T22:00:00+00:00",
+      "to": "2021-04-06T07:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000043,
+        10000020,
+        10000034
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.4",
+      "order": 1,
+      "from": "2021-03-16T22:00:00+00:00",
+      "to": "2021-04-06T07:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11502,
+        15503
+      ],
+      "up_purple": [
+        11410,
+        14410,
+        12401,
+        15401,
+        13401
+      ]
+    },
+    {
+      "name": "暂别冬都",
+      "version": "1.4",
+      "order": 2,
+      "from": "2021-04-06T10:00:00+00:00",
+      "to": "2021-04-27T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000033
+      ],
+      "up_purple": [
+        10000045,
+        10000014,
+        10000031
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.4",
+      "order": 2,
+      "from": "2021-04-06T10:00:00+00:00",
+      "to": "2021-04-27T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14502,
+        15501
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12403,
+        15410,
+        13407
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "1.5",
+      "order": 1,
+      "from": "2021-04-27T22:00:00+00:00",
+      "to": "2021-05-18T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000048,
+        10000034,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.5",
+      "order": 1,
+      "from": "2021-04-27T22:00:00+00:00",
+      "to": "2021-05-18T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11504,
+        14504
+      ],
+      "up_purple": [
+        11402,
+        14409,
+        12410,
+        15403,
+        13406
+      ]
+    },
+    {
+      "name": "浪涌之瞬",
+      "version": "1.5",
+      "order": 2,
+      "from": "2021-05-18T10:00:00+00:00",
+      "to": "2021-06-08T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000051
+      ],
+      "up_purple": [
+        10000044,
+        10000025,
+        10000024
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.5",
+      "order": 2,
+      "from": "2021-05-18T10:00:00+00:00",
+      "to": "2021-06-08T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11501,
+        12503
+      ],
+      "up_purple": [
+        11403,
+        14403,
+        12405,
+        15405,
+        13401
+      ]
+    },
+    {
+      "name": "闪焰的驻足",
+      "version": "1.6",
+      "order": 1,
+      "from": "2021-06-08T22:00:00+00:00",
+      "to": "2021-06-29T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000029
+      ],
+      "up_purple": [
+        10000014,
+        10000043,
+        10000031
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.6",
+      "order": 1,
+      "from": "2021-06-08T22:00:00+00:00",
+      "to": "2021-06-29T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14502,
+        12501
+      ],
+      "up_purple": [
+        11405,
+        14402,
+        12402,
+        15412,
+        13407
+      ]
+    },
+    {
+      "name": "叶落风随",
+      "version": "1.6",
+      "order": 2,
+      "from": "2021-06-29T10:00:00+00:00",
+      "to": "2021-07-20T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000047
+      ],
+      "up_purple": [
+        10000045,
+        10000032,
+        10000020
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "1.6",
+      "order": 2,
+      "from": "2021-06-29T10:00:00+00:00",
+      "to": "2021-07-20T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11503,
+        14501
+      ],
+      "up_purple": [
+        11410,
+        14410,
+        12401,
+        15410,
+        13401
+      ]
+    },
+    {
+      "name": "白鹭之庭",
+      "version": "2.0",
+      "order": 1,
+      "from": "2021-07-20T22:00:00+00:00",
+      "to": "2021-08-10T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000002
+      ],
+      "up_purple": [
+        10000027,
+        10000036,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.0",
+      "order": 1,
+      "from": "2021-07-20T22:00:00+00:00",
+      "to": "2021-08-10T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11509,
+        13502
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12403,
+        15402,
+        13407
+      ]
+    },
+    {
+      "name": "焰色天河",
+      "version": "2.0",
+      "order": 2,
+      "from": "2021-08-10T10:00:00+00:00",
+      "to": "2021-08-31T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000049
+      ],
+      "up_purple": [
+        10000053,
+        10000039,
+        10000044
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.0",
+      "order": 2,
+      "from": "2021-08-10T10:00:00+00:00",
+      "to": "2021-08-31T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11502,
+        15509
+      ],
+      "up_purple": [
+        11403,
+        14403,
+        12405,
+        15401,
+        13401
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "2.1",
+      "order": 1,
+      "from": "2021-08-31T22:00:00+00:00",
+      "to": "2021-09-21T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000056,
+        10000023,
+        10000043
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.1",
+      "order": 1,
+      "from": "2021-08-31T22:00:00+00:00",
+      "to": "2021-09-21T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12504,
+        13509
+      ],
+      "up_purple": [
+        11405,
+        14402,
+        12402,
+        15403,
+        13407
+      ]
+    },
+    {
+      "name": "浮岳虹珠",
+      "version": "2.1",
+      "order": 2,
+      "from": "2021-09-21T10:00:00+00:00",
+      "to": "2021-10-12T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000054
+      ],
+      "up_purple": [
+        10000045,
+        10000024,
+        10000025
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.1",
+      "order": 2,
+      "from": "2021-09-21T10:00:00+00:00",
+      "to": "2021-10-12T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11505,
+        14506
+      ],
+      "up_purple": [
+        11402,
+        14401,
+        12401,
+        15402,
+        13401
+      ]
+    },
+    {
+      "name": "暂别冬都",
+      "version": "2.2",
+      "order": 1,
+      "from": "2021-10-12T22:00:00+00:00",
+      "to": "2021-11-02T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000033
+      ],
+      "up_purple": [
+        10000027,
+        10000036,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.2",
+      "order": 1,
+      "from": "2021-10-12T22:00:00+00:00",
+      "to": "2021-11-02T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14504,
+        15507
+      ],
+      "up_purple": [
+        11401,
+        14409,
+        12416,
+        15405,
+        13407
+      ]
+    },
+    {
+      "name": "赤团开时",
+      "version": "2.2",
+      "order": 2,
+      "from": "2021-11-02T10:00:00+00:00",
+      "to": "2021-11-23T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000046
+      ],
+      "up_purple": [
+        10000050,
+        10000039,
+        10000053
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.2",
+      "order": 2,
+      "from": "2021-11-02T10:00:00+00:00",
+      "to": "2021-11-23T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15503,
+        13501
+      ],
+      "up_purple": [
+        11403,
+        14402,
+        12405,
+        15416,
+        13416
+      ]
+    },
+    {
+      "name": "深秘之息",
+      "version": "2.3",
+      "order": 1,
+      "from": "2021-11-23T22:00:00+00:00",
+      "to": "2021-12-14T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000038
+      ],
+      "up_purple": [
+        10000032,
+        10000034,
+        10000045
+      ]
+    },
+    {
+      "name": "浪涌之瞬",
+      "version": "2.3",
+      "order": 1,
+      "from": "2021-11-23T22:00:00+00:00",
+      "to": "2021-12-14T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000051
+      ],
+      "up_purple": [
+        10000032,
+        10000034,
+        10000045
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.3",
+      "order": 1,
+      "from": "2021-11-23T22:00:00+00:00",
+      "to": "2021-12-14T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11503,
+        12503
+      ],
+      "up_purple": [
+        11405,
+        14410,
+        12403,
+        15410,
+        13401
+      ]
+    },
+    {
+      "name": "鬼门斗宴",
+      "version": "2.3",
+      "order": 2,
+      "from": "2021-12-14T10:00:00+00:00",
+      "to": "2022-01-04T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000057
+      ],
+      "up_purple": [
+        10000055,
+        10000014,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.3",
+      "order": 2,
+      "from": "2021-12-14T10:00:00+00:00",
+      "to": "2022-01-04T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12510,
+        15501
+      ],
+      "up_purple": [
+        11410,
+        14403,
+        12402,
+        15412,
+        13407
+      ]
+    },
+    {
+      "name": "出尘入世",
+      "version": "2.4",
+      "order": 1,
+      "from": "2022-01-04T22:00:00+00:00",
+      "to": "2022-01-25T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000063
+      ],
+      "up_purple": [
+        10000064,
+        10000027,
+        10000036
+      ]
+    },
+    {
+      "name": "烟火之邀",
+      "version": "2.4",
+      "order": 1,
+      "from": "2022-01-04T22:00:00+00:00",
+      "to": "2022-01-25T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000026
+      ],
+      "up_purple": [
+        10000064,
+        10000027,
+        10000036
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.4",
+      "order": 1,
+      "from": "2022-01-04T22:00:00+00:00",
+      "to": "2022-01-25T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13507,
+        13505
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12401,
+        15401,
+        13406
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "2.4",
+      "order": 2,
+      "from": "2022-01-25T10:00:00+00:00",
+      "to": "2022-02-15T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000025,
+        10000024,
+        10000048
+      ]
+    },
+    {
+      "name": "浮生孰来",
+      "version": "2.4",
+      "order": 2,
+      "from": "2022-01-25T10:00:00+00:00",
+      "to": "2022-02-15T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000037
+      ],
+      "up_purple": [
+        10000025,
+        10000024,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.4",
+      "order": 2,
+      "from": "2022-01-25T10:00:00+00:00",
+      "to": "2022-02-15T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15502,
+        13504
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12410,
+        15403,
+        13401
+      ]
+    },
+    {
+      "name": "华紫樱绯",
+      "version": "2.5",
+      "order": 1,
+      "from": "2022-02-15T22:00:00+00:00",
+      "to": "2022-03-08T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000058
+      ],
+      "up_purple": [
+        10000050,
+        10000031,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.5",
+      "order": 1,
+      "from": "2022-02-15T22:00:00+00:00",
+      "to": "2022-03-08T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11505,
+        14509
+      ],
+      "up_purple": [
+        11403,
+        14409,
+        12405,
+        15402,
+        13416
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "2.5",
+      "order": 2,
+      "from": "2022-03-08T10:00:00+00:00",
+      "to": "2022-03-29T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000032,
+        10000044,
+        10000056
+      ]
+    },
+    {
+      "name": "浮岳虹珠",
+      "version": "2.5",
+      "order": 2,
+      "from": "2022-03-08T10:00:00+00:00",
+      "to": "2022-03-29T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000054
+      ],
+      "up_purple": [
+        10000032,
+        10000044,
+        10000056
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.5",
+      "order": 2,
+      "from": "2022-03-08T10:00:00+00:00",
+      "to": "2022-03-29T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14506,
+        13509
+      ],
+      "up_purple": [
+        11405,
+        12416,
+        14403,
+        15416,
+        13407
+      ]
+    },
+    {
+      "name": "苍流踏花",
+      "version": "2.6",
+      "order": 1,
+      "from": "2022-03-29T22:00:00+00:00",
+      "to": "2022-04-19T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000066
+      ],
+      "up_purple": [
+        10000043,
+        10000023,
+        10000064
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "2.6",
+      "order": 1,
+      "from": "2022-03-29T22:00:00+00:00",
+      "to": "2022-04-19T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000043,
+        10000023,
+        10000064
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.6",
+      "order": 1,
+      "from": "2022-03-29T22:00:00+00:00",
+      "to": "2022-04-19T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11510,
+        15503
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12403,
+        15405,
+        13401
+      ]
+    },
+    {
+      "name": "白鹭之庭",
+      "version": "2.6",
+      "order": 2,
+      "from": "2022-04-19T10:00:00+00:00",
+      "to": "2022-05-30T21:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000002
+      ],
+      "up_purple": [
+        10000053,
+        10000020,
+        10000045
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.6",
+      "order": 2,
+      "from": "2022-04-19T10:00:00+00:00",
+      "to": "2022-05-30T21:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11509,
+        12504
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12402,
+        15401,
+        13407
+      ]
+    },
+    {
+      "name": "素霓伣天",
+      "version": "2.7",
+      "order": 1,
+      "from": "2022-05-30T22:00:00+00:00",
+      "to": "2022-06-21T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000060
+      ],
+      "up_purple": [
+        10000034,
+        10000014,
+        10000048
+      ]
+    },
+    {
+      "name": "烟火之邀",
+      "version": "2.7",
+      "order": 1,
+      "from": "2022-05-30T22:00:00+00:00",
+      "to": "2022-06-21T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000026
+      ],
+      "up_purple": [
+        10000034,
+        10000014,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.7",
+      "order": 1,
+      "from": "2022-05-30T22:00:00+00:00",
+      "to": "2022-06-21T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15508,
+        13505
+      ],
+      "up_purple": [
+        11403,
+        14409,
+        12401,
+        15403,
+        13406
+      ]
+    },
+    {
+      "name": "鬼门斗宴",
+      "version": "2.7",
+      "order": 2,
+      "from": "2022-06-21T10:00:00+00:00",
+      "to": "2022-07-12T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000057
+      ],
+      "up_purple": [
+        10000055,
+        10000065,
+        10000036
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.7",
+      "order": 2,
+      "from": "2022-06-21T10:00:00+00:00",
+      "to": "2022-07-12T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14504,
+        12510
+      ],
+      "up_purple": [
+        11405,
+        14403,
+        12410,
+        15402,
+        13401
+      ]
+    },
+    {
+      "name": "叶落风随",
+      "version": "2.8",
+      "order": 1,
+      "from": "2022-07-12T22:00:00+00:00",
+      "to": "2022-08-02T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000047
+      ],
+      "up_purple": [
+        10000059,
+        10000050,
+        10000027
+      ]
+    },
+    {
+      "name": "闪焰的驻足",
+      "version": "2.8",
+      "order": 1,
+      "from": "2022-07-12T22:00:00+00:00",
+      "to": "2022-08-02T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000029
+      ],
+      "up_purple": [
+        10000059,
+        10000050,
+        10000027
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.8",
+      "order": 1,
+      "from": "2022-07-12T22:00:00+00:00",
+      "to": "2022-08-02T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11503,
+        14502
+      ],
+      "up_purple": [
+        11410,
+        14402,
+        12405,
+        15412,
+        13407
+      ]
+    },
+    {
+      "name": "焰色天河",
+      "version": "2.8",
+      "order": 2,
+      "from": "2022-08-02T10:00:00+00:00",
+      "to": "2022-08-23T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000049
+      ],
+      "up_purple": [
+        10000064,
+        10000044,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "2.8",
+      "order": 2,
+      "from": "2022-08-02T10:00:00+00:00",
+      "to": "2022-08-23T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11504,
+        15509
+      ],
+      "up_purple": [
+        11402,
+        14410,
+        12403,
+        15410,
+        13401
+      ]
+    },
+    {
+      "name": "巡御蘙荟",
+      "version": "3.0",
+      "order": 1,
+      "from": "2022-08-23T22:00:00+00:00",
+      "to": "2022-09-09T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000069
+      ],
+      "up_purple": [
+        10000067,
+        10000039,
+        10000031
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "3.0",
+      "order": 1,
+      "from": "2022-08-23T22:00:00+00:00",
+      "to": "2022-09-09T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000067,
+        10000039,
+        10000031
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.0",
+      "order": 1,
+      "from": "2022-08-23T22:00:00+00:00",
+      "to": "2022-09-09T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15511,
+        13504
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12402,
+        15402,
+        13407
+      ]
+    },
+    {
+      "name": "浮生孰来",
+      "version": "3.0",
+      "order": 2,
+      "from": "2022-09-09T10:00:00+00:00",
+      "to": "2022-09-27T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000037
+      ],
+      "up_purple": [
+        10000068,
+        10000043,
+        10000025
+      ]
+    },
+    {
+      "name": "浮岳虹珠",
+      "version": "3.0",
+      "order": 2,
+      "from": "2022-09-09T10:00:00+00:00",
+      "to": "2022-09-27T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000054
+      ],
+      "up_purple": [
+        10000068,
+        10000043,
+        10000025
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.0",
+      "order": 2,
+      "from": "2022-09-09T10:00:00+00:00",
+      "to": "2022-09-27T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14506,
+        15502
+      ],
+      "up_purple": [
+        11403,
+        14409,
+        12401,
+        15405,
+        13401
+      ]
+    },
+    {
+      "name": "雳裁冥昭",
+      "version": "3.1",
+      "order": 1,
+      "from": "2022-09-27T22:00:00+00:00",
+      "to": "2022-10-14T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000071
+      ],
+      "up_purple": [
+        10000072,
+        10000065,
+        10000053
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "3.1",
+      "order": 1,
+      "from": "2022-09-27T22:00:00+00:00",
+      "to": "2022-10-14T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000072,
+        10000065,
+        10000053
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.1",
+      "order": 1,
+      "from": "2022-09-27T22:00:00+00:00",
+      "to": "2022-10-14T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15503,
+        13511
+      ],
+      "up_purple": [
+        11405,
+        14403,
+        12415,
+        15401,
+        13407
+      ]
+    },
+    {
+      "name": "翩舞歈莲",
+      "version": "3.1",
+      "order": 2,
+      "from": "2022-10-14T10:00:00+00:00",
+      "to": "2022-11-01T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000070
+      ],
+      "up_purple": [
+        10000024,
+        10000014,
+        10000023
+      ]
+    },
+    {
+      "name": "深秘之息",
+      "version": "3.1",
+      "order": 2,
+      "from": "2022-10-14T10:00:00+00:00",
+      "to": "2022-11-01T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000038
+      ],
+      "up_purple": [
+        10000024,
+        10000014,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.1",
+      "order": 2,
+      "from": "2022-10-14T10:00:00+00:00",
+      "to": "2022-11-01T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11511,
+        11505
+      ],
+      "up_purple": [
+        11418,
+        14416,
+        12405,
+        15403,
+        13401
+      ]
+    },
+    {
+      "name": "月草的赐慧",
+      "version": "3.2",
+      "order": 1,
+      "from": "2022-11-01T22:00:00+00:00",
+      "to": "2022-11-18T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000073
+      ],
+      "up_purple": [
+        10000020,
+        10000034,
+        10000032
+      ]
+    },
+    {
+      "name": "焰色天河",
+      "version": "3.2",
+      "order": 1,
+      "from": "2022-11-01T22:00:00+00:00",
+      "to": "2022-11-18T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000049
+      ],
+      "up_purple": [
+        10000020,
+        10000034,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.2",
+      "order": 1,
+      "from": "2022-11-01T22:00:00+00:00",
+      "to": "2022-11-18T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14511,
+        15509
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12403,
+        15405,
+        13407
+      ]
+    },
+    {
+      "name": "华紫樱绯",
+      "version": "3.2",
+      "order": 2,
+      "from": "2022-11-18T10:00:00+00:00",
+      "to": "2022-12-06T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000058
+      ],
+      "up_purple": [
+        10000074,
+        10000050,
+        10000059
+      ]
+    },
+    {
+      "name": "暂别冬都",
+      "version": "3.2",
+      "order": 2,
+      "from": "2022-11-18T10:00:00+00:00",
+      "to": "2022-12-06T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000033
+      ],
+      "up_purple": [
+        10000074,
+        10000050,
+        10000059
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.2",
+      "order": 2,
+      "from": "2022-11-18T10:00:00+00:00",
+      "to": "2022-12-06T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14509,
+        15507
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12402,
+        15402,
+        13401
+      ]
+    },
+    {
+      "name": "余火变相",
+      "version": "3.3",
+      "order": 1,
+      "from": "2022-12-06T22:00:00+00:00",
+      "to": "2022-12-27T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000075
+      ],
+      "up_purple": [
+        10000076,
+        10000055,
+        10000048
+      ]
+    },
+    {
+      "name": "鬼门斗宴",
+      "version": "3.3",
+      "order": 1,
+      "from": "2022-12-06T22:00:00+00:00",
+      "to": "2022-12-27T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000057
+      ],
+      "up_purple": [
+        10000076,
+        10000055,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.3",
+      "order": 1,
+      "from": "2022-12-06T22:00:00+00:00",
+      "to": "2022-12-27T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14512,
+        12510
+      ],
+      "up_purple": [
+        11403,
+        14409,
+        12401,
+        15401,
+        13416
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "3.3",
+      "order": 2,
+      "from": "2022-12-27T10:00:00+00:00",
+      "to": "2023-01-17T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000045,
+        10000053,
+        10000056
+      ]
+    },
+    {
+      "name": "苍流踏花",
+      "version": "3.3",
+      "order": 2,
+      "from": "2022-12-27T10:00:00+00:00",
+      "to": "2023-01-17T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000066
+      ],
+      "up_purple": [
+        10000045,
+        10000053,
+        10000056
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.3",
+      "order": 2,
+      "from": "2022-12-27T10:00:00+00:00",
+      "to": "2023-01-17T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11510,
+        13509
+      ],
+      "up_purple": [
+        11405,
+        14403,
+        12416,
+        15416,
+        13407
+      ]
+    },
+    {
+      "name": "敕诫枢谋",
+      "version": "3.4",
+      "order": 1,
+      "from": "2023-01-17T22:00:00+00:00",
+      "to": "2023-02-07T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000078
+      ],
+      "up_purple": [
+        10000077,
+        10000064,
+        10000044
+      ]
+    },
+    {
+      "name": "烟火之邀",
+      "version": "3.4",
+      "order": 1,
+      "from": "2023-01-17T22:00:00+00:00",
+      "to": "2023-02-07T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000026
+      ],
+      "up_purple": [
+        10000077,
+        10000064,
+        10000044
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.4",
+      "order": 1,
+      "from": "2023-01-17T22:00:00+00:00",
+      "to": "2023-02-07T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11512,
+        13505
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12405,
+        15403,
+        13406
+      ]
+    },
+    {
+      "name": "赤团开时",
+      "version": "3.4",
+      "order": 2,
+      "from": "2023-02-07T10:00:00+00:00",
+      "to": "2023-02-28T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000046
+      ],
+      "up_purple": [
+        10000025,
+        10000027,
+        10000024
+      ]
+    },
+    {
+      "name": "素霓伣天",
+      "version": "3.4",
+      "order": 2,
+      "from": "2023-02-07T10:00:00+00:00",
+      "to": "2023-02-28T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000060
+      ],
+      "up_purple": [
+        10000025,
+        10000027,
+        10000024
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.4",
+      "order": 2,
+      "from": "2023-02-07T10:00:00+00:00",
+      "to": "2023-02-28T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15508,
+        13501
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12410,
+        15405,
+        13401
+      ]
+    },
+    {
+      "name": "烈阳烁金",
+      "version": "3.5",
+      "order": 1,
+      "from": "2023-02-28T22:00:00+00:00",
+      "to": "2023-03-21T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000079
+      ],
+      "up_purple": [
+        10000032,
+        10000014,
+        10000067
+      ]
+    },
+    {
+      "name": "雳裁冥昭",
+      "version": "3.5",
+      "order": 1,
+      "from": "2023-02-28T22:00:00+00:00",
+      "to": "2023-03-21T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000071
+      ],
+      "up_purple": [
+        10000032,
+        10000014,
+        10000067
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.5",
+      "order": 1,
+      "from": "2023-02-28T22:00:00+00:00",
+      "to": "2023-03-21T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12511,
+        13511
+      ],
+      "up_purple": [
+        11410,
+        14409,
+        12403,
+        15410,
+        13401
+      ]
+    },
+    {
+      "name": "出尘入世",
+      "version": "3.5",
+      "order": 2,
+      "from": "2023-03-21T10:00:00+00:00",
+      "to": "2023-04-11T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000063
+      ],
+      "up_purple": [
+        10000080,
+        10000043,
+        10000039
+      ]
+    },
+    {
+      "name": "白鹭之庭",
+      "version": "3.5",
+      "order": 2,
+      "from": "2023-03-21T10:00:00+00:00",
+      "to": "2023-04-11T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000002
+      ],
+      "up_purple": [
+        10000080,
+        10000043,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.5",
+      "order": 2,
+      "from": "2023-03-21T10:00:00+00:00",
+      "to": "2023-04-11T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11509,
+        13507
+      ],
+      "up_purple": [
+        11403,
+        14410,
+        12402,
+        15401,
+        13407
+      ]
+    },
+    {
+      "name": "月草的赐慧",
+      "version": "3.6",
+      "order": 1,
+      "from": "2023-04-11T22:00:00+00:00",
+      "to": "2023-05-02T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000073
+      ],
+      "up_purple": [
+        10000065,
+        10000068,
+        10000074
+      ]
+    },
+    {
+      "name": "翩舞歈莲",
+      "version": "3.6",
+      "order": 1,
+      "from": "2023-04-11T22:00:00+00:00",
+      "to": "2023-05-02T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000070
+      ],
+      "up_purple": [
+        10000065,
+        10000068,
+        10000074
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.6",
+      "order": 1,
+      "from": "2023-04-11T22:00:00+00:00",
+      "to": "2023-05-02T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11511,
+        14511
+      ],
+      "up_purple": [
+        11418,
+        14403,
+        12401,
+        15402,
+        13401
+      ]
+    },
+    {
+      "name": "心珠循琅",
+      "version": "3.6",
+      "order": 2,
+      "from": "2023-05-02T10:00:00+00:00",
+      "to": "2023-05-23T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000082
+      ],
+      "up_purple": [
+        10000081,
+        10000072,
+        10000031
+      ]
+    },
+    {
+      "name": "浮生孰来",
+      "version": "3.6",
+      "order": 2,
+      "from": "2023-05-02T10:00:00+00:00",
+      "to": "2023-05-23T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000037
+      ],
+      "up_purple": [
+        10000081,
+        10000072,
+        10000031
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.6",
+      "order": 2,
+      "from": "2023-05-02T10:00:00+00:00",
+      "to": "2023-05-23T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14505,
+        15502
+      ],
+      "up_purple": [
+        11405,
+        14416,
+        12415,
+        15403,
+        13407
+      ]
+    },
+    {
+      "name": "焰色天河",
+      "version": "3.7",
+      "order": 1,
+      "from": "2023-05-23T22:00:00+00:00",
+      "to": "2023-06-13T09:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000049
+      ],
+      "up_purple": [
+        10000061,
+        10000064,
+        10000036
+      ]
+    },
+    {
+      "name": "华紫樱绯",
+      "version": "3.7",
+      "order": 1,
+      "from": "2023-05-23T22:00:00+00:00",
+      "to": "2023-06-13T09:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000058
+      ],
+      "up_purple": [
+        10000061,
+        10000064,
+        10000036
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.7",
+      "order": 1,
+      "from": "2023-05-23T22:00:00+00:00",
+      "to": "2023-06-13T09:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14509,
+        15509
+      ],
+      "up_purple": [
+        11402,
+        14402,
+        12416,
+        15405,
+        13401
+      ]
+    },
+    {
+      "name": "敕诫枢谋",
+      "version": "3.7",
+      "order": 2,
+      "from": "2023-06-13T10:00:00+00:00",
+      "to": "2023-07-04T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000078
+      ],
+      "up_purple": [
+        10000077,
+        10000059,
+        10000023
+      ]
+    },
+    {
+      "name": "叶落风随",
+      "version": "3.7",
+      "order": 2,
+      "from": "2023-06-13T10:00:00+00:00",
+      "to": "2023-07-04T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000047
+      ],
+      "up_purple": [
+        10000077,
+        10000059,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.7",
+      "order": 2,
+      "from": "2023-06-13T10:00:00+00:00",
+      "to": "2023-07-04T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11512,
+        11503
+      ],
+      "up_purple": [
+        11401,
+        14401,
+        12403,
+        15416,
+        13416
+      ]
+    },
+    {
+      "name": "浪涌之瞬",
+      "version": "3.8",
+      "order": 1,
+      "from": "2023-07-04T22:00:00+00:00",
+      "to": "2023-07-25T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000051
+      ],
+      "up_purple": [
+        10000080,
+        10000020,
+        10000050
+      ]
+    },
+    {
+      "name": "闪焰的驻足",
+      "version": "3.8",
+      "order": 1,
+      "from": "2023-07-04T22:00:00+00:00",
+      "to": "2023-07-25T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000029
+      ],
+      "up_purple": [
+        10000080,
+        10000020,
+        10000050
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.8",
+      "order": 1,
+      "from": "2023-07-04T22:00:00+00:00",
+      "to": "2023-07-25T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12503,
+        14502
+      ],
+      "up_purple": [
+        11410,
+        15410,
+        12405,
+        13407,
+        14409
+      ]
+    },
+    {
+      "name": "浮岳虹珠",
+      "version": "3.8",
+      "order": 2,
+      "from": "2023-07-25T10:00:00+00:00",
+      "to": "2023-08-15T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000054
+      ],
+      "up_purple": [
+        10000076,
+        10000045,
+        10000048
+      ]
+    },
+    {
+      "name": "余火变相",
+      "version": "3.8",
+      "order": 2,
+      "from": "2023-07-25T10:00:00+00:00",
+      "to": "2023-08-15T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000075
+      ],
+      "up_purple": [
+        10000076,
+        10000045,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "3.8",
+      "order": 2,
+      "from": "2023-07-25T10:00:00+00:00",
+      "to": "2023-08-15T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14506,
+        14512
+      ],
+      "up_purple": [
+        11405,
+        14410,
+        12402,
+        15401,
+        13401
+      ]
+    },
+    {
+      "name": "光与影的戏术",
+      "version": "4.0",
+      "order": 1,
+      "from": "2023-08-15T22:00:00+00:00",
+      "to": "2023-09-05T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000084
+      ],
+      "up_purple": [
+        10000083,
+        10000032,
+        10000014
+      ]
+    },
+    {
+      "name": "素霓伣天",
+      "version": "4.0",
+      "order": 1,
+      "from": "2023-08-15T22:00:00+00:00",
+      "to": "2023-09-05T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000060
+      ],
+      "up_purple": [
+        10000083,
+        10000032,
+        10000014
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.0",
+      "order": 1,
+      "from": "2023-08-15T22:00:00+00:00",
+      "to": "2023-09-05T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15512,
+        15508
+      ],
+      "up_purple": [
+        11403,
+        12401,
+        13407,
+        14403,
+        15403
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "4.0",
+      "order": 2,
+      "from": "2023-09-05T10:00:00+00:00",
+      "to": "2023-09-26T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000085,
+        10000053,
+        10000034
+      ]
+    },
+    {
+      "name": "暂别冬都",
+      "version": "4.0",
+      "order": 2,
+      "from": "2023-09-05T10:00:00+00:00",
+      "to": "2023-09-26T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000033
+      ],
+      "up_purple": [
+        10000085,
+        10000053,
+        10000034
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.0",
+      "order": 2,
+      "from": "2023-09-05T10:00:00+00:00",
+      "to": "2023-09-26T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13504,
+        15507
+      ],
+      "up_purple": [
+        11402,
+        12403,
+        13401,
+        14402,
+        15405
+      ]
+    },
+    {
+      "name": "渊海界令",
+      "version": "4.1",
+      "order": 1,
+      "from": "2023-09-26T22:00:00+00:00",
+      "to": "2023-10-17T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000087
+      ],
+      "up_purple": [
+        10000031,
+        10000025,
+        10000039
+      ]
+    },
+    {
+      "name": "赤团开时",
+      "version": "4.1",
+      "order": 1,
+      "from": "2023-09-26T22:00:00+00:00",
+      "to": "2023-10-17T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000046
+      ],
+      "up_purple": [
+        10000031,
+        10000025,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.1",
+      "order": 1,
+      "from": "2023-09-26T22:00:00+00:00",
+      "to": "2023-10-17T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14514,
+        13501
+      ],
+      "up_purple": [
+        11427,
+        12427,
+        15412,
+        13407,
+        14401
+      ]
+    },
+    {
+      "name": "劫中泛滥",
+      "version": "4.1",
+      "order": 2,
+      "from": "2023-10-17T10:00:00+00:00",
+      "to": "2023-11-07T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000086
+      ],
+      "up_purple": [
+        10000036,
+        10000050,
+        10000068
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "4.1",
+      "order": 2,
+      "from": "2023-10-17T10:00:00+00:00",
+      "to": "2023-11-07T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000036,
+        10000050,
+        10000068
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.1",
+      "order": 2,
+      "from": "2023-10-17T10:00:00+00:00",
+      "to": "2023-11-07T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14513,
+        15503
+      ],
+      "up_purple": [
+        13427,
+        15427,
+        11401,
+        12405,
+        14409
+      ]
+    },
+    {
+      "name": "众水的颂诗",
+      "version": "4.2",
+      "order": 1,
+      "from": "2023-11-07T22:00:00+00:00",
+      "to": "2023-11-28T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000089
+      ],
+      "up_purple": [
+        10000088,
+        10000067,
+        10000024
+      ]
+    },
+    {
+      "name": "心珠循琅",
+      "version": "4.2",
+      "order": 1,
+      "from": "2023-11-07T22:00:00+00:00",
+      "to": "2023-11-28T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000082
+      ],
+      "up_purple": [
+        10000088,
+        10000067,
+        10000024
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.2",
+      "order": 1,
+      "from": "2023-11-07T22:00:00+00:00",
+      "to": "2023-11-28T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11513,
+        14505
+      ],
+      "up_purple": [
+        11403,
+        12402,
+        13401,
+        14403,
+        15402
+      ]
+    },
+    {
+      "name": "雳裁冥昭",
+      "version": "4.2",
+      "order": 2,
+      "from": "2023-11-28T10:00:00+00:00",
+      "to": "2023-12-19T06:59:59+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000071
+      ],
+      "up_purple": [
+        10000061,
+        10000065,
+        10000023
+      ]
+    },
+    {
+      "name": "苍流踏花",
+      "version": "4.2",
+      "order": 2,
+      "from": "2023-11-28T10:00:00+00:00",
+      "to": "2023-12-19T06:59:59+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000066
+      ],
+      "up_purple": [
+        10000061,
+        10000065,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.2",
+      "order": 2,
+      "from": "2023-11-28T10:00:00+00:00",
+      "to": "2023-12-19T06:59:59+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13511,
+        11510
+      ],
+      "up_purple": [
+        11405,
+        12401,
+        13407,
+        14402,
+        15401
+      ]
+    },
+    {
+      "name": "刺玫的铭誓",
+      "version": "4.3",
+      "order": 1,
+      "from": "2023-12-19T22:00:00+00:00",
+      "to": "2024-01-09T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000091
+      ],
+      "up_purple": [
+        10000043,
+        10000045,
+        10000072
+      ]
+    },
+    {
+      "name": "白鹭之庭",
+      "version": "4.3",
+      "order": 1,
+      "from": "2023-12-19T22:00:00+00:00",
+      "to": "2024-01-09T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000002
+      ],
+      "up_purple": [
+        10000043,
+        10000045,
+        10000072
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.3",
+      "order": 1,
+      "from": "2023-12-19T22:00:00+00:00",
+      "to": "2024-01-09T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12512,
+        11509
+      ],
+      "up_purple": [
+        12416,
+        15416,
+        11402,
+        13401,
+        14401
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "4.3",
+      "order": 2,
+      "from": "2024-01-09T10:00:00+00:00",
+      "to": "2024-01-30T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000090,
+        10000056,
+        10000032
+      ]
+    },
+    {
+      "name": "焰色天河",
+      "version": "4.3",
+      "order": 2,
+      "from": "2024-01-09T10:00:00+00:00",
+      "to": "2024-01-30T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000049
+      ],
+      "up_purple": [
+        10000090,
+        10000056,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.3",
+      "order": 2,
+      "from": "2024-01-09T10:00:00+00:00",
+      "to": "2024-01-30T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13509,
+        15509
+      ],
+      "up_purple": [
+        13416,
+        11401,
+        12405,
+        14409,
+        15405
+      ]
+    },
+    {
+      "name": "云府鹤行",
+      "version": "4.4",
+      "order": 1,
+      "from": "2024-01-30T22:00:00+00:00",
+      "to": "2024-02-20T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000093
+      ],
+      "up_purple": [
+        10000092,
+        10000076,
+        10000034
+      ]
+    },
+    {
+      "name": "月草的赐慧",
+      "version": "4.4",
+      "order": 1,
+      "from": "2024-01-30T22:00:00+00:00",
+      "to": "2024-02-20T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000073
+      ],
+      "up_purple": [
+        10000092,
+        10000076,
+        10000034
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.4",
+      "order": 1,
+      "from": "2024-01-30T22:00:00+00:00",
+      "to": "2024-02-20T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14515,
+        14511
+      ],
+      "up_purple": [
+        13406,
+        11403,
+        12403,
+        14403,
+        15403
+      ]
+    },
+    {
+      "name": "烟火之邀",
+      "version": "4.4",
+      "order": 2,
+      "from": "2024-02-20T10:00:00+00:00",
+      "to": "2024-03-12T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000026
+      ],
+      "up_purple": [
+        10000077,
+        10000044,
+        10000027
+      ]
+    },
+    {
+      "name": "华紫樱绯",
+      "version": "4.4",
+      "order": 2,
+      "from": "2024-02-20T10:00:00+00:00",
+      "to": "2024-03-12T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000058
+      ],
+      "up_purple": [
+        10000077,
+        10000044,
+        10000027
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.4",
+      "order": 2,
+      "from": "2024-02-20T10:00:00+00:00",
+      "to": "2024-03-12T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14509,
+        13505
+      ],
+      "up_purple": [
+        12410,
+        11405,
+        13407,
+        14402,
+        15402
+      ]
+    },
+    {
+      "name": "千云绘羽织",
+      "version": "4.5",
+      "order": 1,
+      "from": "2024-03-12T22:00:00+00:00",
+      "to": "2024-04-02T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000094
+      ],
+      "up_purple": [
+        10000055,
+        10000064,
+        10000068
+      ]
+    },
+    {
+      "name": "鬼门斗宴",
+      "version": "4.5",
+      "order": 1,
+      "from": "2024-03-12T22:00:00+00:00",
+      "to": "2024-04-02T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000057
+      ],
+      "up_purple": [
+        10000055,
+        10000064,
+        10000068
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.5",
+      "order": 1,
+      "from": "2024-03-12T22:00:00+00:00",
+      "to": "2024-04-02T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11514,
+        12510
+      ],
+      "up_purple": [
+        11410,
+        15410,
+        12402,
+        13401,
+        14401
+      ]
+    },
+    {
+      "name": "晨风之诗",
+      "version": "4.5",
+      "order": 1,
+      "from": "2024-03-12T22:00:00+00:00",
+      "to": "2024-04-02T09:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000051,
+        10000041,
+        10000038,
+        10000029,
+        10000016,
+        10000003,
+        11502,
+        11501,
+        12511,
+        12503,
+        12502,
+        12501,
+        13502,
+        14502,
+        14501,
+        15511,
+        15501
+      ],
+      "up_purple": [
+        10000080,
+        10000045,
+        10000043,
+        10000039,
+        10000034,
+        10000032,
+        10000031,
+        10000021,
+        10000020,
+        10000015,
+        10000014,
+        10000006,
+        11410,
+        11405,
+        11403,
+        11402,
+        11401,
+        12405,
+        12403,
+        12402,
+        12401,
+        13407,
+        13401,
+        14410,
+        14409,
+        14403,
+        14402,
+        14401,
+        15412,
+        15410,
+        15405,
+        15403,
+        15402,
+        15401
+      ]
+    },
+    {
+      "name": "渊海界令",
+      "version": "4.5",
+      "order": 2,
+      "from": "2024-04-02T10:00:00+00:00",
+      "to": "2024-04-23T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000087
+      ],
+      "up_purple": [
+        10000014,
+        10000025,
+        10000048
+      ]
+    },
+    {
+      "name": "叶落风随",
+      "version": "4.5",
+      "order": 2,
+      "from": "2024-04-02T10:00:00+00:00",
+      "to": "2024-04-23T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000047
+      ],
+      "up_purple": [
+        10000014,
+        10000025,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.5",
+      "order": 2,
+      "from": "2024-04-02T10:00:00+00:00",
+      "to": "2024-04-23T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14514,
+        11503
+      ],
+      "up_purple": [
+        14410,
+        15412,
+        11402,
+        12401,
+        13407
+      ]
+    },
+    {
+      "name": "炉边烬影",
+      "version": "4.6",
+      "order": 1,
+      "from": "2024-04-23T22:00:00+00:00",
+      "to": "2024-05-14T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000096
+      ],
+      "up_purple": [
+        10000085,
+        10000083,
+        10000023
+      ]
+    },
+    {
+      "name": "光与影的戏术",
+      "version": "4.6",
+      "order": 1,
+      "from": "2024-04-23T22:00:00+00:00",
+      "to": "2024-05-14T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000084
+      ],
+      "up_purple": [
+        10000085,
+        10000083,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.6",
+      "order": 1,
+      "from": "2024-04-23T22:00:00+00:00",
+      "to": "2024-05-14T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13512,
+        15512
+      ],
+      "up_purple": [
+        11427,
+        12427,
+        13401,
+        14409,
+        15401
+      ]
+    },
+    {
+      "name": "余火变相",
+      "version": "4.6",
+      "order": 2,
+      "from": "2024-05-14T10:00:00+00:00",
+      "to": "2024-06-04T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000075
+      ],
+      "up_purple": [
+        10000074,
+        10000076,
+        10000024
+      ]
+    },
+    {
+      "name": "心珠循琅",
+      "version": "4.6",
+      "order": 2,
+      "from": "2024-05-14T10:00:00+00:00",
+      "to": "2024-06-04T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000082
+      ],
+      "up_purple": [
+        10000074,
+        10000076,
+        10000024
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.6",
+      "order": 2,
+      "from": "2024-05-14T10:00:00+00:00",
+      "to": "2024-06-04T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14512,
+        14505
+      ],
+      "up_purple": [
+        13427,
+        15427,
+        11401,
+        12405,
+        14403
+      ]
+    },
+    {
+      "name": "流霆贯夜",
+      "version": "4.7",
+      "order": 1,
+      "from": "2024-06-04T22:00:00+00:00",
+      "to": "2024-06-25T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000098
+      ],
+      "up_purple": [
+        10000097,
+        10000032,
+        10000050
+      ]
+    },
+    {
+      "name": "敕诫枢谋",
+      "version": "4.7",
+      "order": 1,
+      "from": "2024-06-04T22:00:00+00:00",
+      "to": "2024-06-25T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000078
+      ],
+      "up_purple": [
+        10000097,
+        10000032,
+        10000050
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.7",
+      "order": 1,
+      "from": "2024-06-04T22:00:00+00:00",
+      "to": "2024-06-25T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11515,
+        11512
+      ],
+      "up_purple": [
+        13406,
+        11403,
+        12403,
+        14402,
+        15402
+      ]
+    },
+    {
+      "name": "柔柔海露心",
+      "version": "4.7",
+      "order": 2,
+      "from": "2024-06-25T10:00:00+00:00",
+      "to": "2024-07-16T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000095
+      ],
+      "up_purple": [
+        10000034,
+        10000092,
+        10000045
+      ]
+    },
+    {
+      "name": "众水的颂诗",
+      "version": "4.7",
+      "order": 2,
+      "from": "2024-06-25T10:00:00+00:00",
+      "to": "2024-07-16T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000089
+      ],
+      "up_purple": [
+        10000034,
+        10000092,
+        10000045
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.7",
+      "order": 2,
+      "from": "2024-06-25T10:00:00+00:00",
+      "to": "2024-07-16T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15513,
+        11513
+      ],
+      "up_purple": [
+        12410,
+        11405,
+        13407,
+        14401,
+        15403
+      ]
+    },
+    {
+      "name": "刺玫的铭誓",
+      "version": "4.8",
+      "order": 1,
+      "from": "2024-07-16T22:00:00+00:00",
+      "to": "2024-08-06T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000091
+      ],
+      "up_purple": [
+        10000061,
+        10000081,
+        10000027
+      ]
+    },
+    {
+      "name": "翩舞歈莲",
+      "version": "4.8",
+      "order": 1,
+      "from": "2024-07-16T22:00:00+00:00",
+      "to": "2024-08-06T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000070
+      ],
+      "up_purple": [
+        10000061,
+        10000081,
+        10000027
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.8",
+      "order": 1,
+      "from": "2024-07-16T22:00:00+00:00",
+      "to": "2024-08-06T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12512,
+        11511
+      ],
+      "up_purple": [
+        11418,
+        12402,
+        13401,
+        14409,
+        15405
+      ]
+    },
+    {
+      "name": "凝露轻芳",
+      "version": "4.8",
+      "order": 2,
+      "from": "2024-08-06T10:00:00+00:00",
+      "to": "2024-08-27T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000099
+      ],
+      "up_purple": [
+        10000048,
+        10000023,
+        10000020
+      ]
+    },
+    {
+      "name": "素霓伣天",
+      "version": "4.8",
+      "order": 2,
+      "from": "2024-08-06T10:00:00+00:00",
+      "to": "2024-08-27T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000060
+      ],
+      "up_purple": [
+        10000048,
+        10000023,
+        10000020
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "4.8",
+      "order": 2,
+      "from": "2024-08-06T10:00:00+00:00",
+      "to": "2024-08-27T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13513,
+        15508
+      ],
+      "up_purple": [
+        12415,
+        14416,
+        11402,
+        13407,
+        15401
+      ]
+    },
+    {
+      "name": "鲨鲨逐浪游",
+      "version": "5.0",
+      "order": 1,
+      "from": "2024-08-27T22:00:00+00:00",
+      "to": "2024-09-17T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000102
+      ],
+      "up_purple": [
+        10000100,
+        10000044,
+        10000032
+      ]
+    },
+    {
+      "name": "叶落风随",
+      "version": "5.0",
+      "order": 1,
+      "from": "2024-08-27T22:00:00+00:00",
+      "to": "2024-09-17T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000047
+      ],
+      "up_purple": [
+        10000100,
+        10000044,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.0",
+      "order": 1,
+      "from": "2024-08-27T22:00:00+00:00",
+      "to": "2024-09-17T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14516,
+        11503
+      ],
+      "up_purple": [
+        11401,
+        12401,
+        13401,
+        14403,
+        15402
+      ]
+    },
+    {
+      "name": "巡火猎秘",
+      "version": "5.0",
+      "order": 2,
+      "from": "2024-09-17T10:00:00+00:00",
+      "to": "2024-10-08T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000101
+      ],
+      "up_purple": [
+        10000050,
+        10000056,
+        10000090
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "5.0",
+      "order": 2,
+      "from": "2024-09-17T10:00:00+00:00",
+      "to": "2024-10-08T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000050,
+        10000056,
+        10000090
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.0",
+      "order": 2,
+      "from": "2024-09-17T10:00:00+00:00",
+      "to": "2024-10-08T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12513,
+        13509
+      ],
+      "up_purple": [
+        11403,
+        12405,
+        13407,
+        14402,
+        15403
+      ]
+    },
+    {
+      "name": "煅火的祝赐",
+      "version": "5.1",
+      "order": 1,
+      "from": "2024-10-08T22:00:00+00:00",
+      "to": "2024-10-29T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000103
+      ],
+      "up_purple": [
+        10000068,
+        10000072,
+        10000067
+      ]
+    },
+    {
+      "name": "千云绘羽织",
+      "version": "5.1",
+      "order": 1,
+      "from": "2024-10-08T22:00:00+00:00",
+      "to": "2024-10-29T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000094
+      ],
+      "up_purple": [
+        10000068,
+        10000072,
+        10000067
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.1",
+      "order": 1,
+      "from": "2024-10-08T22:00:00+00:00",
+      "to": "2024-10-29T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11516,
+        11514
+      ],
+      "up_purple": [
+        11430,
+        12403,
+        13430,
+        14401,
+        15405
+      ]
+    },
+    {
+      "name": "月草的赐慧",
+      "version": "5.1",
+      "order": 2,
+      "from": "2024-10-29T10:00:00+00:00",
+      "to": "2024-11-19T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000073
+      ],
+      "up_purple": [
+        10000097,
+        10000025,
+        10000065
+      ]
+    },
+    {
+      "name": "赤团开时",
+      "version": "5.1",
+      "order": 2,
+      "from": "2024-10-29T10:00:00+00:00",
+      "to": "2024-11-19T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000046
+      ],
+      "up_purple": [
+        10000097,
+        10000025,
+        10000065
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.1",
+      "order": 2,
+      "from": "2024-10-29T10:00:00+00:00",
+      "to": "2024-11-19T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14511,
+        13501
+      ],
+      "up_purple": [
+        11405,
+        12430,
+        13401,
+        14409,
+        15401
+      ]
+    },
+    {
+      "name": "饮羽散红",
+      "version": "5.2",
+      "order": 1,
+      "from": "2024-11-19T22:00:00+00:00",
+      "to": "2024-12-10T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000104
+      ],
+      "up_purple": [
+        10000105,
+        10000043,
+        10000014
+      ]
+    },
+    {
+      "name": "光与影的戏术",
+      "version": "5.2",
+      "order": 1,
+      "from": "2024-11-19T22:00:00+00:00",
+      "to": "2024-12-10T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000084
+      ],
+      "up_purple": [
+        10000105,
+        10000043,
+        10000014
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.2",
+      "order": 1,
+      "from": "2024-11-19T22:00:00+00:00",
+      "to": "2024-12-10T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15514,
+        15512
+      ],
+      "up_purple": [
+        14430,
+        15430,
+        11402,
+        12402,
+        13407
+      ]
+    },
+    {
+      "name": "渊海界令",
+      "version": "5.2",
+      "order": 2,
+      "from": "2024-12-10T10:00:00+00:00",
+      "to": "2024-12-31T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000087
+      ],
+      "up_purple": [
+        10000059,
+        10000031,
+        10000077
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "5.2",
+      "order": 2,
+      "from": "2024-12-10T10:00:00+00:00",
+      "to": "2024-12-31T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000059,
+        10000031,
+        10000077
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.2",
+      "order": 2,
+      "from": "2024-12-10T10:00:00+00:00",
+      "to": "2024-12-31T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14514,
+        13504
+      ],
+      "up_purple": [
+        15412,
+        11401,
+        12401,
+        13401,
+        14403
+      ]
+    },
+    {
+      "name": "宿古的赫炎",
+      "version": "5.3",
+      "order": 1,
+      "from": "2024-12-31T22:00:00+00:00",
+      "to": "2025-01-21T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000106
+      ],
+      "up_purple": [
+        10000100,
+        10000032,
+        10000039
+      ]
+    },
+    {
+      "name": "星边夜语",
+      "version": "5.3",
+      "order": 1,
+      "from": "2024-12-31T22:00:00+00:00",
+      "to": "2025-01-21T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000107
+      ],
+      "up_purple": [
+        10000100,
+        10000032,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.3",
+      "order": 1,
+      "from": "2024-12-31T22:00:00+00:00",
+      "to": "2025-01-21T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12514,
+        14517
+      ],
+      "up_purple": [
+        12410,
+        11403,
+        13407,
+        14401,
+        15402
+      ]
+    },
+    {
+      "name": "炉边烬影",
+      "version": "5.3",
+      "order": 2,
+      "from": "2025-01-21T10:00:00+00:00",
+      "to": "2025-02-11T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000096
+      ],
+      "up_purple": [
+        10000108,
+        10000090,
+        10000045
+      ]
+    },
+    {
+      "name": "流霆贯夜",
+      "version": "5.3",
+      "order": 2,
+      "from": "2025-01-21T10:00:00+00:00",
+      "to": "2025-02-11T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000098
+      ],
+      "up_purple": [
+        10000108,
+        10000090,
+        10000045
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.3",
+      "order": 2,
+      "from": "2025-01-21T10:00:00+00:00",
+      "to": "2025-02-11T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13512,
+        11515
+      ],
+      "up_purple": [
+        13406,
+        11405,
+        12405,
+        14402,
+        15403
+      ]
+    },
+    {
+      "name": "玉岩之忆",
+      "version": "5.3",
+      "order": 2,
+      "from": "2025-01-21T10:00:00+00:00",
+      "to": "2025-02-11T06:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000082,
+        10000063,
+        10000042,
+        10000037,
+        10000035,
+        10000033,
+        10000026,
+        11505,
+        11504,
+        12504,
+        13507,
+        13505,
+        14505,
+        14504,
+        15507,
+        15502
+      ],
+      "up_purple": [
+        10000092,
+        10000077,
+        10000064,
+        10000048,
+        10000044,
+        10000036,
+        10000027,
+        10000025,
+        10000024,
+        10000023,
+        11405,
+        11403,
+        11402,
+        11401,
+        12410,
+        12405,
+        12403,
+        12402,
+        12401,
+        13407,
+        13406,
+        13401,
+        14409,
+        14403,
+        14402,
+        14401,
+        15405,
+        15403,
+        15402,
+        15401
+      ]
+    },
+    {
+      "name": "浮枕朝颜",
+      "version": "5.4",
+      "order": 1,
+      "from": "2025-02-11T22:00:00+00:00",
+      "to": "2025-03-04T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000109
+      ],
+      "up_purple": [
+        10000055,
+        10000053,
+        10000023
+      ]
+    },
+    {
+      "name": "柔柔海露心",
+      "version": "5.4",
+      "order": 1,
+      "from": "2025-02-11T22:00:00+00:00",
+      "to": "2025-03-04T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000095
+      ],
+      "up_purple": [
+        10000055,
+        10000053,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.4",
+      "order": 1,
+      "from": "2025-02-11T22:00:00+00:00",
+      "to": "2025-03-04T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14518,
+        15513
+      ],
+      "up_purple": [
+        12416,
+        13416,
+        15416,
+        11402,
+        14409
+      ]
+    },
+    {
+      "name": "众水的颂诗",
+      "version": "5.4",
+      "order": 2,
+      "from": "2025-03-04T10:00:00+00:00",
+      "to": "2025-03-25T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000089
+      ],
+      "up_purple": [
+        10000088,
+        10000036,
+        10000080
+      ]
+    },
+    {
+      "name": "劫中泛滥",
+      "version": "5.4",
+      "order": 2,
+      "from": "2025-03-04T10:00:00+00:00",
+      "to": "2025-03-25T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000086
+      ],
+      "up_purple": [
+        10000088,
+        10000036,
+        10000080
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.4",
+      "order": 2,
+      "from": "2025-03-04T10:00:00+00:00",
+      "to": "2025-03-25T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11513,
+        14513
+      ],
+      "up_purple": [
+        11401,
+        12403,
+        13401,
+        14403,
+        15405
+      ]
+    },
+    {
+      "name": "饫宴角戏",
+      "version": "5.5",
+      "order": 1,
+      "from": "2025-03-25T22:00:00+00:00",
+      "to": "2025-04-15T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000111
+      ],
+      "up_purple": [
+        10000110,
+        10000090,
+        10000092
+      ]
+    },
+    {
+      "name": "云府鹤行",
+      "version": "5.5",
+      "order": 1,
+      "from": "2025-03-25T22:00:00+00:00",
+      "to": "2025-04-15T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000093
+      ],
+      "up_purple": [
+        10000110,
+        10000090,
+        10000092
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.5",
+      "order": 1,
+      "from": "2025-03-25T22:00:00+00:00",
+      "to": "2025-04-15T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14519,
+        14515
+      ],
+      "up_purple": [
+        11430,
+        12430,
+        13430,
+        14430,
+        15430
+      ]
+    },
+    {
+      "name": "煅火的祝赐",
+      "version": "5.5",
+      "order": 2,
+      "from": "2025-04-15T10:00:00+00:00",
+      "to": "2025-05-06T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000103
+      ],
+      "up_purple": [
+        10000076,
+        10000024,
+        10000048
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "5.5",
+      "order": 2,
+      "from": "2025-04-15T10:00:00+00:00",
+      "to": "2025-05-06T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000076,
+        10000024,
+        10000048
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.5",
+      "order": 2,
+      "from": "2025-04-15T10:00:00+00:00",
+      "to": "2025-05-06T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11516,
+        15503
+      ],
+      "up_purple": [
+        11403,
+        12402,
+        13407,
+        14401,
+        15401
+      ]
+    },
+    {
+      "name": "莓色香颂",
+      "version": "5.6",
+      "order": 1,
+      "from": "2025-05-06T22:00:00+00:00",
+      "to": "2025-05-27T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000112
+      ],
+      "up_purple": [
+        10000113,
+        10000105,
+        10000074
+      ]
+    },
+    {
+      "name": "刺玫的铭誓",
+      "version": "5.6",
+      "order": 1,
+      "from": "2025-05-06T22:00:00+00:00",
+      "to": "2025-05-27T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000091
+      ],
+      "up_purple": [
+        10000113,
+        10000105,
+        10000074
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.6",
+      "order": 1,
+      "from": "2025-05-06T22:00:00+00:00",
+      "to": "2025-05-27T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13514,
+        12512
+      ],
+      "up_purple": [
+        11427,
+        12427,
+        13427,
+        15427,
+        14402
+      ]
+    },
+    {
+      "name": "巡火猎秘",
+      "version": "5.6",
+      "order": 2,
+      "from": "2025-05-27T10:00:00+00:00",
+      "to": "2025-06-17T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000101
+      ],
+      "up_purple": [
+        10000050,
+        10000056,
+        10000083
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "5.6",
+      "order": 2,
+      "from": "2025-05-27T10:00:00+00:00",
+      "to": "2025-06-17T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000050,
+        10000056,
+        10000083
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.6",
+      "order": 2,
+      "from": "2025-05-27T10:00:00+00:00",
+      "to": "2025-06-17T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12513,
+        13509
+      ],
+      "up_purple": [
+        11405,
+        12401,
+        13401,
+        14409,
+        15402
+      ]
+    },
+    {
+      "name": "鸣雷贯天原",
+      "version": "5.6",
+      "order": 2,
+      "from": "2025-05-27T10:00:00+00:00",
+      "to": "2025-06-17T06:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000002,
+        10000066,
+        10000049,
+        10000094,
+        10000058,
+        10000057,
+        10000054,
+        10000047,
+        11514,
+        11510,
+        11509,
+        11503,
+        12510,
+        14509,
+        14506,
+        15509
+      ],
+      "up_purple": [
+        10000065,
+        10000061,
+        10000059,
+        10000056,
+        10000055,
+        10000053,
+        10000050,
+        11405,
+        11403,
+        11402,
+        11401,
+        12416,
+        12405,
+        12403,
+        12402,
+        12401,
+        13416,
+        13407,
+        13401,
+        14409,
+        14403,
+        14402,
+        14401,
+        15416,
+        15405,
+        15403,
+        15402,
+        15401
+      ]
+    },
+    {
+      "name": "虚星临渡",
+      "version": "5.7",
+      "order": 1,
+      "from": "2025-06-17T22:00:00+00:00",
+      "to": "2025-07-08T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000114
+      ],
+      "up_purple": [
+        10000115,
+        10000072,
+        10000039
+      ]
+    },
+    {
+      "name": "出尘入世",
+      "version": "5.7",
+      "order": 1,
+      "from": "2025-06-17T22:00:00+00:00",
+      "to": "2025-07-08T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000063
+      ],
+      "up_purple": [
+        10000115,
+        10000072,
+        10000039
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.7",
+      "order": 1,
+      "from": "2025-06-17T22:00:00+00:00",
+      "to": "2025-07-08T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11517,
+        13507
+      ],
+      "up_purple": [
+        11418,
+        12415,
+        14416,
+        13407,
+        15403
+      ]
+    },
+    {
+      "name": "宿古的赫炎",
+      "version": "5.7",
+      "order": 2,
+      "from": "2025-07-08T10:00:00+00:00",
+      "to": "2025-07-29T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000106
+      ],
+      "up_purple": [
+        10000110,
+        10000077,
+        10000023
+      ]
+    },
+    {
+      "name": "凝露轻芳",
+      "version": "5.7",
+      "order": 2,
+      "from": "2025-07-08T10:00:00+00:00",
+      "to": "2025-07-29T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000099
+      ],
+      "up_purple": [
+        10000110,
+        10000077,
+        10000023
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.7",
+      "order": 2,
+      "from": "2025-07-08T10:00:00+00:00",
+      "to": "2025-07-29T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12514,
+        13513
+      ],
+      "up_purple": [
+        11402,
+        12405,
+        13401,
+        14403,
+        15405
+      ]
+    },
+    {
+      "name": "聚星源动",
+      "version": "5.8",
+      "order": 1,
+      "from": "2025-07-29T22:00:00+00:00",
+      "to": "2025-08-19T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000116
+      ],
+      "up_purple": [
+        10000097,
+        10000025,
+        10000031
+      ]
+    },
+    {
+      "name": "星边夜语",
+      "version": "5.8",
+      "order": 1,
+      "from": "2025-07-29T22:00:00+00:00",
+      "to": "2025-08-19T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000107
+      ],
+      "up_purple": [
+        10000097,
+        10000025,
+        10000031
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.8",
+      "order": 1,
+      "from": "2025-07-29T22:00:00+00:00",
+      "to": "2025-08-19T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13515,
+        14517
+      ],
+      "up_purple": [
+        11430,
+        13430,
+        12403,
+        14401,
+        15401
+      ]
+    },
+    {
+      "name": "鲨鲨逐浪游",
+      "version": "5.8",
+      "order": 2,
+      "from": "2025-08-19T10:00:00+00:00",
+      "to": "2025-09-09T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000102
+      ],
+      "up_purple": [
+        10000113,
+        10000105,
+        10000032
+      ]
+    },
+    {
+      "name": "饮羽散红",
+      "version": "5.8",
+      "order": 2,
+      "from": "2025-08-19T10:00:00+00:00",
+      "to": "2025-09-09T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000104
+      ],
+      "up_purple": [
+        10000113,
+        10000105,
+        10000032
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "5.8",
+      "order": 2,
+      "from": "2025-08-19T10:00:00+00:00",
+      "to": "2025-09-09T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14516,
+        15514
+      ],
+      "up_purple": [
+        12430,
+        14430,
+        15430,
+        11401,
+        13407
+      ]
+    },
+    {
+      "name": "苍林月祷",
+      "version": "6.0",
+      "order": 1,
+      "from": "2025-09-09T22:00:00+00:00",
+      "to": "2025-09-30T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000119
+      ],
+      "up_purple": [
+        10000014,
+        10000065,
+        10000081
+      ]
+    },
+    {
+      "name": "月草的赐慧",
+      "version": "6.0",
+      "order": 1,
+      "from": "2025-09-09T22:00:00+00:00",
+      "to": "2025-09-30T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000073
+      ],
+      "up_purple": [
+        10000014,
+        10000065,
+        10000081
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.0",
+      "order": 1,
+      "from": "2025-09-09T22:00:00+00:00",
+      "to": "2025-09-30T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14520,
+        14511
+      ],
+      "up_purple": [
+        11402,
+        12403,
+        13401,
+        14403,
+        15402
+      ]
+    },
+    {
+      "name": "露草的行盏",
+      "version": "6.0",
+      "order": 1,
+      "from": "2025-09-09T22:00:00+00:00",
+      "to": "2025-09-30T09:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000079,
+        10000078,
+        10000075,
+        10000071,
+        10000070,
+        10000069,
+        11512,
+        11511,
+        12511,
+        13511,
+        14512,
+        15511
+      ],
+      "up_purple": [
+        10000097,
+        10000081,
+        10000076,
+        10000074,
+        10000072,
+        10000068,
+        10000067,
+        11418,
+        11405,
+        11403,
+        11402,
+        11401,
+        12415,
+        12405,
+        12403,
+        12402,
+        12401,
+        13407,
+        13401,
+        14416,
+        14409,
+        14403,
+        14402,
+        14401,
+        15405,
+        15403,
+        15402,
+        15401
+      ]
+    },
+    {
+      "name": "孤灯夜访",
+      "version": "6.0",
+      "order": 2,
+      "from": "2025-09-30T10:00:00+00:00",
+      "to": "2025-10-21T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000120
+      ],
+      "up_purple": [
+        10000121,
+        10000043,
+        10000068
+      ]
+    },
+    {
+      "name": "素霓伣天",
+      "version": "6.0",
+      "order": 2,
+      "from": "2025-09-30T10:00:00+00:00",
+      "to": "2025-10-21T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000060
+      ],
+      "up_purple": [
+        10000121,
+        10000043,
+        10000068
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.0",
+      "order": 2,
+      "from": "2025-09-30T10:00:00+00:00",
+      "to": "2025-10-21T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13516,
+        15508
+      ],
+      "up_purple": [
+        11405,
+        12401,
+        13407,
+        14401,
+        15403
+      ]
+    },
+    {
+      "name": "赤砂的诱言",
+      "version": "6.1",
+      "order": 1,
+      "from": "2025-10-21T22:00:00+00:00",
+      "to": "2025-11-11T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000122
+      ],
+      "up_purple": [
+        10000025,
+        10000067,
+        10000077
+      ]
+    },
+    {
+      "name": "众水的颂诗",
+      "version": "6.1",
+      "order": 1,
+      "from": "2025-10-21T22:00:00+00:00",
+      "to": "2025-11-11T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000089
+      ],
+      "up_purple": [
+        10000025,
+        10000067,
+        10000077
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.1",
+      "order": 1,
+      "from": "2025-10-21T22:00:00+00:00",
+      "to": "2025-11-11T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14521,
+        11513
+      ],
+      "up_purple": [
+        11434,
+        13434,
+        14434,
+        12402,
+        15401
+      ]
+    },
+    {
+      "name": "炉边烬影",
+      "version": "6.1",
+      "order": 2,
+      "from": "2025-11-11T10:00:00+00:00",
+      "to": "2025-12-02T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000096
+      ],
+      "up_purple": [
+        10000108,
+        10000045,
+        10000064
+      ]
+    },
+    {
+      "name": "陵薮市朝",
+      "version": "6.1",
+      "order": 2,
+      "from": "2025-11-11T10:00:00+00:00",
+      "to": "2025-12-02T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000030
+      ],
+      "up_purple": [
+        10000108,
+        10000045,
+        10000064
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.1",
+      "order": 2,
+      "from": "2025-11-11T10:00:00+00:00",
+      "to": "2025-12-02T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13512,
+        13504
+      ],
+      "up_purple": [
+        11427,
+        12427,
+        15427,
+        13401,
+        14403
+      ]
+    },
+    {
+      "name": "白礜赤成",
+      "version": "6.2",
+      "order": 1,
+      "from": "2025-12-02T22:00:00+00:00",
+      "to": "2025-12-23T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000123
+      ],
+      "up_purple": [
+        10000124,
+        10000032,
+        10000076
+      ]
+    },
+    {
+      "name": "杯装之诗",
+      "version": "6.2",
+      "order": 1,
+      "from": "2025-12-02T22:00:00+00:00",
+      "to": "2025-12-23T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000022
+      ],
+      "up_purple": [
+        10000124,
+        10000032,
+        10000076
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.2",
+      "order": 1,
+      "from": "2025-12-02T22:00:00+00:00",
+      "to": "2025-12-23T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11518,
+        15515
+      ],
+      "up_purple": [
+        11410,
+        13427,
+        14410,
+        12405,
+        15402
+      ]
+    },
+    {
+      "name": "饫宴角戏",
+      "version": "6.2",
+      "order": 2,
+      "from": "2025-12-23T10:00:00+00:00",
+      "to": "2026-01-13T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000111
+      ],
+      "up_purple": [
+        10000110,
+        10000090,
+        10000092
+      ]
+    },
+    {
+      "name": "煅火的祝赐",
+      "version": "6.2",
+      "order": 2,
+      "from": "2025-12-23T10:00:00+00:00",
+      "to": "2026-01-13T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000103
+      ],
+      "up_purple": [
+        10000110,
+        10000090,
+        10000092
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.2",
+      "order": 2,
+      "from": "2025-12-23T10:00:00+00:00",
+      "to": "2026-01-13T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14519,
+        11516
+      ],
+      "up_purple": [
+        12430,
+        15410,
+        11401,
+        13407,
+        14402
+      ]
+    },
+    {
+      "name": "伴月同眠",
+      "version": "6.3",
+      "order": 1,
+      "from": "2026-01-13T22:00:00+00:00",
+      "to": "2026-02-03T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000125
+      ],
+      "up_purple": [
+        10000097,
+        10000031,
+        10000113
+      ]
+    },
+    {
+      "name": "聚星源动",
+      "version": "6.3",
+      "order": 1,
+      "from": "2026-01-13T22:00:00+00:00",
+      "to": "2026-02-03T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000116
+      ],
+      "up_purple": [
+        10000097,
+        10000031,
+        10000113
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.3",
+      "order": 1,
+      "from": "2026-01-13T22:00:00+00:00",
+      "to": "2026-02-03T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14522,
+        13515
+      ],
+      "up_purple": [
+        13430,
+        14430,
+        15412,
+        11402,
+        12403
+      ]
+    },
+    {
+      "name": "华黍由仪",
+      "version": "6.3",
+      "order": 2,
+      "from": "2026-02-03T10:00:00+00:00",
+      "to": "2026-02-24T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000126
+      ],
+      "up_purple": [
+        10000127,
+        10000121,
+        10000055
+      ]
+    },
+    {
+      "name": "渊海界令",
+      "version": "6.3",
+      "order": 2,
+      "from": "2026-02-03T10:00:00+00:00",
+      "to": "2026-02-24T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000087
+      ],
+      "up_purple": [
+        10000127,
+        10000121,
+        10000055
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.3",
+      "order": 2,
+      "from": "2026-02-03T10:00:00+00:00",
+      "to": "2026-02-24T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11519,
+        14514
+      ],
+      "up_purple": [
+        11418,
+        12401,
+        13401,
+        14409,
+        15401
+      ]
+    },
+    {
+      "name": "北风的凯旋歌",
+      "version": "6.4",
+      "order": 1,
+      "from": "2026-02-24T22:00:00+00:00",
+      "to": "2026-03-17T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000128
+      ],
+      "up_purple": [
+        10000032,
+        10000023,
+        10000043
+      ]
+    },
+    {
+      "name": "孤灯夜访",
+      "version": "6.4",
+      "order": 1,
+      "from": "2026-02-24T22:00:00+00:00",
+      "to": "2026-03-17T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000120
+      ],
+      "up_purple": [
+        10000032,
+        10000023,
+        10000043
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.4",
+      "order": 1,
+      "from": "2026-02-24T22:00:00+00:00",
+      "to": "2026-03-17T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12515,
+        13516
+      ],
+      "up_purple": [
+        13434,
+        11401,
+        12401,
+        14403,
+        15403
+      ]
+    },
+    {
+      "name": "晨风之诗",
+      "version": "6.4",
+      "order": 1,
+      "from": "2026-02-24T22:00:00+00:00",
+      "to": "2026-03-17T09:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000051,
+        10000041,
+        10000038,
+        10000029,
+        10000016,
+        10000003,
+        11502,
+        11501,
+        12503,
+        12502,
+        12501,
+        13502,
+        14502,
+        14501,
+        15503,
+        15501
+      ],
+      "up_purple": [
+        10000115,
+        10000080,
+        10000045,
+        10000043,
+        10000039,
+        10000034,
+        10000032,
+        10000031,
+        10000021,
+        10000020,
+        10000015,
+        10000014,
+        10000006,
+        11410,
+        11405,
+        11403,
+        11402,
+        11401,
+        12405,
+        12403,
+        12402,
+        12401,
+        13407,
+        13401,
+        14410,
+        14409,
+        14403,
+        14402,
+        14401,
+        15412,
+        15410,
+        15405,
+        15403,
+        15402,
+        15401
+      ]
+    },
+    {
+      "name": "虚星临渡",
+      "version": "6.4",
+      "order": 2,
+      "from": "2026-03-17T10:00:00+00:00",
+      "to": "2026-04-07T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000114
+      ],
+      "up_purple": [
+        10000115,
+        10000072,
+        10000088
+      ]
+    },
+    {
+      "name": "莓色香颂",
+      "version": "6.4",
+      "order": 2,
+      "from": "2026-03-17T10:00:00+00:00",
+      "to": "2026-04-07T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000112
+      ],
+      "up_purple": [
+        10000115,
+        10000072,
+        10000088
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.4",
+      "order": 2,
+      "from": "2026-03-17T10:00:00+00:00",
+      "to": "2026-04-07T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11517,
+        13514
+      ],
+      "up_purple": [
+        11402,
+        12402,
+        13407,
+        14401,
+        15405
+      ]
+    },
+    {
+      "name": "呀吼吼博物志",
+      "version": "6.5",
+      "order": 1,
+      "from": "2026-04-07T22:00:00+00:00",
+      "to": "2026-04-28T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000130
+      ],
+      "up_purple": [
+        10000034,
+        10000121,
+        10000127
+      ]
+    },
+    {
+      "name": "饮羽散红",
+      "version": "6.5",
+      "order": 1,
+      "from": "2026-04-07T22:00:00+00:00",
+      "to": "2026-04-28T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000104
+      ],
+      "up_purple": [
+        10000034,
+        10000121,
+        10000127
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.5",
+      "order": 1,
+      "from": "2026-04-07T22:00:00+00:00",
+      "to": "2026-04-28T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        15514,
+        15516
+      ],
+      "up_purple": [
+        11405,
+        12403,
+        13401,
+        14409,
+        15430
+      ]
+    },
+    {
+      "name": "苍林月祷",
+      "version": "6.5",
+      "order": 2,
+      "from": "2026-04-28T10:00:00+00:00",
+      "to": "2026-05-19T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000119
+      ],
+      "up_purple": [
+        10000025,
+        10000061,
+        10000124
+      ]
+    },
+    {
+      "name": "赤砂的诱言",
+      "version": "6.5",
+      "order": 2,
+      "from": "2026-04-28T10:00:00+00:00",
+      "to": "2026-05-19T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000122
+      ],
+      "up_purple": [
+        10000025,
+        10000061,
+        10000124
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.5",
+      "order": 2,
+      "from": "2026-04-28T10:00:00+00:00",
+      "to": "2026-05-19T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        14520,
+        14521
+      ],
+      "up_purple": [
+        11403,
+        12405,
+        13407,
+        14434,
+        15401
+      ]
+    },
+    {
+      "name": "露景涓然",
+      "version": "6.5",
+      "order": 2,
+      "from": "2026-04-28T10:00:00+00:00",
+      "to": "2026-05-19T06:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000084,
+        10000091,
+        10000095,
+        10000098,
+        10000099,
+        11515,
+        12512,
+        13513,
+        15512,
+        15513
+      ],
+      "up_purple": [
+        10000083,
+        10000085,
+        10000088,
+        10000090,
+        11401,
+        11402,
+        11403,
+        11405,
+        11427,
+        12401,
+        12402,
+        12403,
+        12405,
+        12427,
+        13401,
+        13407,
+        13427,
+        14401,
+        14402,
+        14403,
+        14409,
+        15401,
+        15402,
+        15403,
+        15405,
+        15427
+      ]
+    },
+    {
+      "name": "炽天的默想曲",
+      "version": "6.6",
+      "order": 1,
+      "from": "2026-05-19T22:00:00+00:00",
+      "to": "2026-06-09T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000131
+      ],
+      "up_purple": [
+        10000020,
+        10000031,
+        10000132
+      ]
+    },
+    {
+      "name": "白礜赤成",
+      "version": "6.6",
+      "order": 1,
+      "from": "2026-05-19T22:00:00+00:00",
+      "to": "2026-06-09T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000123
+      ],
+      "up_purple": [
+        10000020,
+        10000031,
+        10000132
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.6",
+      "order": 1,
+      "from": "2026-05-19T22:00:00+00:00",
+      "to": "2026-06-09T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11518,
+        14523
+      ],
+      "up_purple": [
+        11434,
+        12402,
+        13401,
+        14402,
+        15412
+      ]
+    },
+    {
+      "name": "霜锋夜白",
+      "version": "6.6",
+      "order": 2,
+      "from": "2026-06-09T10:00:00+00:00",
+      "to": "2026-06-30T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000129
+      ],
+      "up_purple": [
+        10000023,
+        10000032,
+        10000080
+      ]
+    },
+    {
+      "name": "宿古的赫炎",
+      "version": "6.6",
+      "order": 2,
+      "from": "2026-06-09T10:00:00+00:00",
+      "to": "2026-06-30T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000106
+      ],
+      "up_purple": [
+        10000023,
+        10000032,
+        10000080
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.6",
+      "order": 2,
+      "from": "2026-06-09T10:00:00+00:00",
+      "to": "2026-06-30T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12514,
+        13517
+      ],
+      "up_purple": [
+        11410,
+        12405,
+        13407,
+        14410,
+        15410
+      ]
+    },
+    {
+      "name": "镜中的茶宴",
+      "version": "6.7",
+      "order": 1,
+      "from": "2026-06-30T22:00:00+00:00",
+      "to": "2026-07-21T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000133
+      ],
+      "up_purple": [
+        10000024,
+        10000039,
+        10000085
+      ]
+    },
+    {
+      "name": "星边夜语",
+      "version": "6.7",
+      "order": 1,
+      "from": "2026-06-30T22:00:00+00:00",
+      "to": "2026-07-21T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000107
+      ],
+      "up_purple": [
+        10000024,
+        10000039,
+        10000085
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.7",
+      "order": 1,
+      "from": "2026-06-30T22:00:00+00:00",
+      "to": "2026-07-21T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12516,
+        14517
+      ],
+      "up_purple": [
+        11401,
+        12405,
+        13401,
+        14403,
+        15403
+      ]
+    },
+    {
+      "name": "辉天的星告",
+      "version": "6.7",
+      "order": 1,
+      "from": "2026-06-30T22:00:00+00:00",
+      "to": "2026-07-21T09:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000035,
+        10000058,
+        10000071,
+        10000086,
+        10000109,
+        11502,
+        13511,
+        14509,
+        14513,
+        14518
+      ],
+      "up_purple": [
+        10000006,
+        10000014,
+        10000015,
+        10000020,
+        10000021,
+        10000023,
+        10000024,
+        10000025,
+        10000027,
+        10000031,
+        10000032,
+        10000034,
+        10000036,
+        10000039,
+        10000043,
+        10000044,
+        10000045,
+        10000048,
+        10000050,
+        10000053,
+        10000055,
+        10000056,
+        10000059,
+        10000061,
+        10000064,
+        10000065,
+        10000067,
+        10000068,
+        10000072,
+        10000074,
+        10000076,
+        10000077,
+        10000080,
+        10000081,
+        10000083,
+        10000085,
+        10000088,
+        10000090,
+        10000092,
+        10000097,
+        10000100,
+        10000105,
+        10000108,
+        10000110,
+        10000113,
+        10000115,
+        10000121,
+        10000124,
+        10000127,
+        10000132,
+        11401,
+        11402,
+        11403,
+        11405,
+        12401,
+        12402,
+        12403,
+        12405,
+        13401,
+        13407,
+        14401,
+        14402,
+        14403,
+        14409,
+        15401,
+        15402,
+        15403,
+        15405
+      ]
+    },
+    {
+      "name": "伴月同眠",
+      "version": "6.7",
+      "order": 2,
+      "from": "2026-07-21T10:00:00+00:00",
+      "to": "2026-08-11T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000125
+      ],
+      "up_purple": [
+        10000097,
+        10000105,
+        10000124
+      ]
+    },
+    {
+      "name": "影寂天下人",
+      "version": "6.7",
+      "order": 2,
+      "from": "2026-07-21T10:00:00+00:00",
+      "to": "2026-08-11T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000052
+      ],
+      "up_purple": [
+        10000097,
+        10000105,
+        10000124
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "6.7",
+      "order": 2,
+      "from": "2026-07-21T10:00:00+00:00",
+      "to": "2026-08-11T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13509,
+        14522
+      ],
+      "up_purple": [
+        11403,
+        12402,
+        13407,
+        14430,
+        15401
+      ]
+    },
+    {
+      "name": "冰绡鹄影",
+      "version": "7.0",
+      "order": 1,
+      "from": "2026-08-11T22:00:00+00:00",
+      "to": "2026-09-01T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000150
+      ],
+      "up_purple": [
+        10000043,
+        10000083,
+        10000148
+      ]
+    },
+    {
+      "name": "炉边烬影",
+      "version": "7.0",
+      "order": 1,
+      "from": "2026-08-11T22:00:00+00:00",
+      "to": "2026-09-01T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000096
+      ],
+      "up_purple": [
+        10000043,
+        10000083,
+        10000148
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.0",
+      "order": 1,
+      "from": "2026-08-11T22:00:00+00:00",
+      "to": "2026-09-01T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11520,
+        13512
+      ],
+      "up_purple": [
+        11401,
+        12402,
+        13401,
+        14403,
+        15405
+      ]
+    },
+    {
+      "name": "孤灯夜访",
+      "version": "7.0",
+      "order": 2,
+      "from": "2026-09-01T10:00:00+00:00",
+      "to": "2026-09-22T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000120
+      ],
+      "up_purple": [
+        10000108,
+        10000110,
+        10000121
+      ]
+    },
+    {
+      "name": "聚星源动",
+      "version": "7.0",
+      "order": 2,
+      "from": "2026-09-01T10:00:00+00:00",
+      "to": "2026-09-22T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000116
+      ],
+      "up_purple": [
+        10000108,
+        10000110,
+        10000121
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.0",
+      "order": 2,
+      "from": "2026-09-01T10:00:00+00:00",
+      "to": "2026-09-22T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        13515,
+        13516
+      ],
+      "up_purple": [
+        11402,
+        12401,
+        13407,
+        14409,
+        15402
+      ]
+    },
+    {
+      "name": "煦风欢舞时",
+      "version": "7.1",
+      "order": 1,
+      "from": "2026-09-22T22:00:00+00:00",
+      "to": "2026-10-13T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000143
+      ],
+      "up_purple": [
+        10000036,
+        10000039,
+        10000076
+      ]
+    },
+    {
+      "name": "涌浪叙歌",
+      "version": "7.1",
+      "order": 1,
+      "from": "2026-09-22T22:00:00+00:00",
+      "to": "2026-10-13T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000140
+      ],
+      "up_purple": [
+        10000036,
+        10000039,
+        10000076
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.1",
+      "order": 1,
+      "from": "2026-09-22T22:00:00+00:00",
+      "to": "2026-10-13T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11522,
+        14524
+      ],
+      "up_purple": [
+        11437,
+        12401,
+        13401,
+        14437,
+        15437
+      ]
+    },
+    {
+      "name": "虚星临渡",
+      "version": "7.1",
+      "order": 2,
+      "from": "2026-10-13T10:00:00+00:00",
+      "to": "2026-11-03T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000114
+      ],
+      "up_purple": [
+        10000072,
+        10000080,
+        10000115
+      ]
+    },
+    {
+      "name": "莓色香颂",
+      "version": "7.1",
+      "order": 2,
+      "from": "2026-10-13T10:00:00+00:00",
+      "to": "2026-11-03T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000112
+      ],
+      "up_purple": [
+        10000072,
+        10000080,
+        10000115
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.1",
+      "order": 2,
+      "from": "2026-10-13T10:00:00+00:00",
+      "to": "2026-11-03T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11517,
+        13514
+      ],
+      "up_purple": [
+        11430,
+        12403,
+        13407,
+        14402,
+        15403
+      ]
+    },
+    {
+      "name": "万序衍盈",
+      "version": "7.2",
+      "order": 1,
+      "from": "2026-11-03T22:00:00+00:00",
+      "to": "2026-11-24T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000136
+      ],
+      "up_purple": [
+        10000045,
+        10000088,
+        10000137
+      ]
+    },
+    {
+      "name": "众水的颂诗",
+      "version": "7.2",
+      "order": 1,
+      "from": "2026-11-03T22:00:00+00:00",
+      "to": "2026-11-24T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000089
+      ],
+      "up_purple": [
+        10000045,
+        10000088,
+        10000137
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.2",
+      "order": 1,
+      "from": "2026-11-03T22:00:00+00:00",
+      "to": "2026-11-24T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11513,
+        14525
+      ],
+      "up_purple": [
+        11427,
+        12405,
+        13427,
+        14434,
+        15405
+      ]
+    },
+    {
+      "name": "华黍由仪",
+      "version": "7.2",
+      "order": 2,
+      "from": "2026-11-24T10:00:00+00:00",
+      "to": "2026-12-15T06:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000126
+      ],
+      "up_purple": [
+        10000027,
+        10000121,
+        10000127
+      ]
+    },
+    {
+      "name": "呀吼吼博物志",
+      "version": "7.2",
+      "order": 2,
+      "from": "2026-11-24T10:00:00+00:00",
+      "to": "2026-12-15T06:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000130
+      ],
+      "up_purple": [
+        10000027,
+        10000121,
+        10000127
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.2",
+      "order": 2,
+      "from": "2026-11-24T10:00:00+00:00",
+      "to": "2026-12-15T06:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        11519,
+        15516
+      ],
+      "up_purple": [
+        11403,
+        12427,
+        13407,
+        14409,
+        15427
+      ]
+    },
+    {
+      "name": "炎天铸名",
+      "version": "7.2",
+      "order": 2,
+      "from": "2026-11-24T10:00:00+00:00",
+      "to": "2026-12-15T06:59:00+00:00",
+      "gacha_type": 500,
+      "up_orange": [
+        10000101,
+        10000102,
+        10000103,
+        10000104,
+        10000111,
+        11516,
+        12513,
+        14516,
+        14519,
+        15514
+      ],
+      "up_purple": [
+        10000100,
+        10000105,
+        10000110,
+        10000113,
+        11401,
+        11402,
+        11403,
+        11405,
+        11430,
+        12401,
+        12402,
+        12403,
+        12405,
+        12430,
+        13401,
+        13407,
+        13430,
+        14401,
+        14402,
+        14403,
+        14409,
+        14430,
+        15401,
+        15402,
+        15403,
+        15405,
+        15430
+      ]
+    },
+    {
+      "name": "极夜初晓时",
+      "version": "7.3",
+      "order": 1,
+      "from": "2026-12-15T22:00:00+00:00",
+      "to": "2027-01-05T09:59:00+00:00",
+      "gacha_type": 301,
+      "up_orange": [
+        10000149
+      ],
+      "up_purple": [
+        10000043,
+        10000074,
+        10000148
+      ]
+    },
+    {
+      "name": "奉星执仪",
+      "version": "7.3",
+      "order": 1,
+      "from": "2026-12-15T22:00:00+00:00",
+      "to": "2027-01-05T09:59:00+00:00",
+      "gacha_type": 400,
+      "up_orange": [
+        10000147
+      ],
+      "up_purple": [
+        10000043,
+        10000074,
+        10000148
+      ]
+    },
+    {
+      "name": "神铸赋形",
+      "version": "7.3",
+      "order": 1,
+      "from": "2026-12-15T22:00:00+00:00",
+      "to": "2027-01-05T09:59:00+00:00",
+      "gacha_type": 302,
+      "up_orange": [
+        12517,
+        15517
+      ],
+      "up_purple": [
+        11405,
+        12405,
+        13407,
+        14403,
+        15437
+      ]
+    }
+  ]
+}

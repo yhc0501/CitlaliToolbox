@@ -1,19 +1,12 @@
-//! 解析 C# 版内置的 `GenshinMetadata.CHS.hutaobin`：
-//! 16 字节 IV + AES-256-CBC 加密 + zlib 压缩 + protobuf。
+//! 解析内置的 `genshin_metadata.json`：角色、武器与祈愿卡池事件。
 
 use std::collections::HashMap;
-use std::io::Read;
 
-use anyhow::{anyhow, Context, Result};
+use anyhow::{Context, Result};
 use chrono::{DateTime, FixedOffset, NaiveDateTime, TimeZone, Utc};
-use cbc::cipher::block_padding::Pkcs7;
-use cbc::cipher::{BlockDecryptMut, KeyIvInit};
-use prost::Message;
+use serde::Deserialize;
 
 use crate::assets;
-
-const AES_KEY_HEX: &str = "f2ca5fcad3cffec1bf94a817366ddf076a88b40f324cebd71e4c2d58ef5786e1";
-const AES_IV_LEN: usize = 16;
 
 #[derive(Clone, Debug)]
 pub struct ItemInfo {
@@ -47,21 +40,15 @@ pub struct Metadata {
 
 impl Metadata {
     pub fn load_bundled() -> Result<Self> {
-        Self::parse_bundle(assets::METADATA_BUNDLE)
+        Self::parse_json(assets::METADATA_JSON)
     }
 
-    pub fn parse_bundle(bytes: &[u8]) -> Result<Self> {
-        let plain = decode_bundle(bytes).context("解码元数据包失败")?;
-        let bundle = MetadataBundle::decode(plain.as_slice()).context("解析元数据 protobuf 失败")?;
-        let language = bundle
-            .languages
-            .into_iter()
-            .next()
-            .ok_or_else(|| anyhow!("元数据包没有语言数据"))?;
+    pub fn parse_json(bytes: &[u8]) -> Result<Self> {
+        let data: MetadataFile = serde_json::from_slice(bytes).context("解析元数据 JSON 失败")?;
 
         let mut meta = Metadata::default();
 
-        for avatar in language.avatars {
+        for avatar in data.avatars {
             if avatar.id == 0 || avatar.name.is_empty() {
                 continue;
             }
@@ -76,7 +63,7 @@ impl Metadata {
             meta.items.insert(item.id, item);
         }
 
-        for weapon in language.weapons {
+        for weapon in data.weapons {
             if weapon.id == 0 || weapon.name.is_empty() {
                 continue;
             }
@@ -84,25 +71,25 @@ impl Metadata {
                 id: weapon.id,
                 name: weapon.name,
                 icon: weapon.icon,
-                quality: weapon.rank_level as u8,
+                quality: weapon.quality as u8,
                 is_avatar: false,
             };
             meta.weapon_names.insert(item.name.clone(), item.clone());
             meta.items.insert(item.id, item);
         }
 
-        for event in language.gacha_events {
-            let from = parse_event_time(&event.from_wire);
-            let to = parse_event_time(&event.to_wire);
+        for event in data.gacha_events {
+            let from = parse_event_time(&event.from);
+            let to = parse_event_time(&event.to);
             meta.gacha_events.push(GachaEvent {
                 name: event.name,
                 version: event.version,
                 order: event.order,
                 from,
                 to,
-                gacha_type: event.event_type as u32,
-                up_orange: event.up_orange_list,
-                up_purple: event.up_purple_list,
+                gacha_type: event.gacha_type,
+                up_orange: event.up_orange,
+                up_purple: event.up_purple,
             });
         }
 
@@ -150,133 +137,56 @@ fn parse_event_time(wire: &str) -> DateTime<Utc> {
         })
 }
 
-fn decode_bundle(bytes: &[u8]) -> Result<Vec<u8>> {
-    if bytes.len() < AES_IV_LEN {
-        return Err(anyhow!("元数据文件过短"));
-    }
-
-    let key = hex_decode(AES_KEY_HEX)?;
-    let iv = &bytes[..AES_IV_LEN];
-    let mut encrypted = bytes[AES_IV_LEN..].to_vec();
-
-    let decryptor = cbc::Decryptor::<aes::Aes256>::new_from_slices(&key, iv)
-        .map_err(|_| anyhow!("AES 参数无效"))?;
-    let decrypted = decryptor
-        .decrypt_padded_mut::<Pkcs7>(&mut encrypted)
-        .map_err(|_| anyhow!("AES 解密失败"))?;
-
-    let mut decoder = flate2::read::ZlibDecoder::new(decrypted);
-    let mut output = Vec::with_capacity(decrypted.len() * 4);
-    decoder
-        .read_to_end(&mut output)
-        .context("zlib 解压元数据失败")?;
-    Ok(output)
-}
-
-fn hex_decode(hex: &str) -> Result<Vec<u8>> {
-    if hex.len() % 2 != 0 {
-        return Err(anyhow!("无效的十六进制字符串"));
-    }
-    (0..hex.len())
-        .step_by(2)
-        .map(|index| u8::from_str_radix(&hex[index..index + 2], 16).map_err(Into::into))
-        .collect()
-}
-
-#[derive(Clone, PartialEq, Message)]
-struct MetadataBundle {
-    #[prost(message, optional, tag = "1")]
-    version: Option<GameVersion>,
-    #[prost(message, optional, tag = "2")]
-    info: Option<MetadataInfo>,
-    #[prost(message, repeated, tag = "3")]
-    languages: Vec<LanguageMetadata>,
-}
-
-#[derive(Clone, PartialEq, Message)]
-struct GameVersion {
-    #[prost(int32, tag = "1")]
-    major: i32,
-    #[prost(int32, tag = "2")]
-    minor: i32,
-    #[prost(int32, tag = "3")]
-    patch: i32,
-}
-
-#[derive(Clone, PartialEq, Message)]
-struct MetadataInfo {
-    #[prost(string, tag = "1")]
-    publisher: String,
-    #[prost(string, tag = "2")]
-    generated_at: String,
-}
-
-#[derive(Clone, PartialEq, Message)]
-struct LanguageMetadata {
-    #[prost(string, tag = "1")]
-    language: String,
-    #[prost(message, repeated, tag = "4")]
+#[derive(Deserialize)]
+struct MetadataFile {
     avatars: Vec<AvatarWire>,
-    #[prost(message, repeated, tag = "7")]
-    byd_materials: Vec<BydMaterialWire>,
-    #[prost(message, repeated, tag = "16")]
-    gacha_events: Vec<GachaEventWire>,
-    #[prost(message, repeated, tag = "34")]
     weapons: Vec<WeaponWire>,
+    #[serde(default)]
+    gacha_events: Vec<GachaEventWire>,
 }
 
-#[derive(Clone, PartialEq, Message)]
+#[derive(Deserialize)]
 struct AvatarWire {
-    #[prost(uint32, tag = "1")]
+    #[serde(default)]
     id: u32,
-    #[prost(string, tag = "5")]
-    icon: String,
-    #[prost(string, tag = "7")]
+    #[serde(default)]
     name: String,
-    #[prost(int32, tag = "10")]
+    #[serde(default)]
+    icon: String,
+    #[serde(default)]
     quality: i32,
 }
 
-#[derive(Clone, PartialEq, Message)]
+#[derive(Deserialize)]
 struct WeaponWire {
-    #[prost(uint32, tag = "1")]
+    #[serde(default)]
     id: u32,
-    #[prost(int32, tag = "5")]
-    rank_level: i32,
-    #[prost(string, tag = "6")]
+    #[serde(default)]
     name: String,
-    #[prost(string, tag = "8")]
+    #[serde(default)]
     icon: String,
+    #[serde(default)]
+    quality: i32,
 }
 
-#[derive(Clone, PartialEq, Message)]
-struct BydMaterialWire {
-    #[prost(uint32, tag = "1")]
-    id: u32,
-    #[prost(string, tag = "2")]
-    name: String,
-    #[prost(int32, tag = "6")]
-    rank_level: i32,
-}
-
-#[derive(Clone, PartialEq, Message)]
+#[derive(Deserialize)]
 struct GachaEventWire {
-    #[prost(string, tag = "1")]
+    #[serde(default)]
     name: String,
-    #[prost(string, tag = "2")]
+    #[serde(default)]
     version: String,
-    #[prost(uint32, tag = "3")]
+    #[serde(default)]
     order: u32,
-    #[prost(string, tag = "6")]
-    from_wire: String,
-    #[prost(string, tag = "7")]
-    to_wire: String,
-    #[prost(int32, tag = "8")]
-    event_type: i32,
-    #[prost(uint32, repeated, tag = "9")]
-    up_orange_list: Vec<u32>,
-    #[prost(uint32, repeated, tag = "10")]
-    up_purple_list: Vec<u32>,
+    #[serde(default)]
+    from: String,
+    #[serde(default)]
+    to: String,
+    #[serde(default)]
+    gacha_type: u32,
+    #[serde(default)]
+    up_orange: Vec<u32>,
+    #[serde(default)]
+    up_purple: Vec<u32>,
 }
 
 /// 将区域时间偏移转换为固定时区。

@@ -16,8 +16,8 @@ fn temp_db_path(name: &str) -> std::path::PathBuf {
 }
 
 #[test]
-fn metadata_decodes_bundled_bundle() {
-    let metadata = Metadata::load_bundled().expect("内置元数据包应能解码");
+fn metadata_loads_bundled_json() {
+    let metadata = Metadata::load_bundled().expect("内置元数据应能加载");
     assert!(metadata.items.len() > 100, "角色/武器数量过少: {}", metadata.items.len());
     assert!(!metadata.gacha_events.is_empty(), "卡池事件为空");
     assert!(metadata.avatar_names.len() > 50);
@@ -184,3 +184,4 @@ fn uigf_v3_legacy_import() {
     assert_eq!(value["list"].as_array().unwrap().len(), 2);
     let _ = std::fs::remove_file(&path);
 }
+
