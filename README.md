@@ -33,7 +33,7 @@
   - 从游戏内祈愿历史缓存刷新。
   - 手动粘贴祈愿历史页面链接刷新。
   - 使用米游社账号直接刷新（国服）。
-- **导入 / 导出**：支持 UIGF 导入与导出，兼容旧版胡桃工具箱的 `Userdata.db`。
+- **导入 / 导出**：支持 UIGF 导入与导出，并可读取现有的 `Userdata.db` 数据库。
 - **统计**：总览、历史卡池、物品统计、保底 / UP / 平均抽数等。
 
 ### 设置
@@ -111,8 +111,8 @@
 **祈愿记录刷新失败？**
 通常是因为游戏内记录链接过期，重新打开一次游戏内「祈愿历史记录」页面即可；也可以使用米游社账号刷新或 UIGF 文件导入。
 
-**旧版胡桃工具箱的数据能继续用吗？**
-将旧版的 `Userdata.db` 放在当前数据目录即可继续使用祈愿记录，程序会直接读取。
+**已有的 `Userdata.db` 数据能继续用吗？**
+将已有的 `Userdata.db` 放在当前数据目录即可继续使用祈愿记录，程序会直接读取。
 
 ## 构建说明
 
@@ -152,7 +152,7 @@ ISCC.exe installer.iss
 ### 项目结构
 
 ```text
-assets/                  运行时资源（第三方注入组件、插件、元数据、图标、应用清单）
+assets/                  运行时资源（辅助程序、插件、元数据、图标、应用清单）
 src/
   main.rs                应用入口与窗口初始化
   ui.rs                  GPUI 界面（启动游戏 / 祈愿记录 / 设置）
@@ -183,7 +183,6 @@ cargo test
 
 ## 致谢与第三方声明
 
-- 注入组件与游戏增强基础方案来自 [Snap.Hutao.Remastered](https://github.com/SnapHutaoRemasteringProject/Snap.Hutao.Remastered)（MIT），祈愿元数据来自 Snap.Metadata。
 - **自动拾取插件**：作者“花生”，来自芙芙启动器插件商店，仓库仅收录原样二进制。
 - **显示全队技能 CD 插件**：作者风间千雪 / FufuLauncher Dev Team，AGPL-3.0，源码见 [Skill-CD-Display-Plugin-for-FufuLauncher](https://github.com/ChiyukiKazama/Skill-CD-Display-Plugin-for-FufuLauncher)。
 - 界面基于 [GPUI](https://gpui.rs/) 与 gpui-kit / gpui-component。
