@@ -844,17 +844,17 @@ fn resolve_island_dll(data_dir: &Path, info: &GameInfo) -> Result<PathBuf> {
     let wanted_version = info
         .installed_version
         .clone()
-        .unwrap_or_else(|| assets::UNLOCKER_ISLAND_VERSION.to_owned());
+        .unwrap_or_else(|| assets::ISLAND_VERSION.to_owned());
     let wanted = repo.join(format!(
-        "Snap.Hutao.Remastered.UnlockerIsland_{wanted_version}.dll"
+        "CitlaliIsland_{wanted_version}.dll"
     ));
     if wanted.is_file() {
         return Ok(wanted);
     }
 
     let fallback = repo.join(format!(
-        "Snap.Hutao.Remastered.UnlockerIsland_{}.dll",
-        assets::UNLOCKER_ISLAND_VERSION
+        "CitlaliIsland_{}.dll",
+        assets::ISLAND_VERSION
     ));
     if fallback.is_file() && info.installed_version.is_none() {
         return Ok(fallback);
@@ -862,7 +862,7 @@ fn resolve_island_dll(data_dir: &Path, info: &GameInfo) -> Result<PathBuf> {
 
     bail!(
         "当前游戏版本（{wanted_version}）暂不支持增强功能（内置支持 {built} 版本）。\n请更新工具箱以匹配游戏版本。",
-        built = assets::UNLOCKER_ISLAND_VERSION
+        built = assets::ISLAND_VERSION
     );
 }
 

@@ -1,4 +1,4 @@
-//! UnlockerIsland 的共享内存环境结构，字段布局与 C# 版 `IslandEnvironment` 保持一致。
+//! CitlaliIsland（同级独立项目）的共享内存环境结构，字段布局与插件侧 `IslandEnvironment` 保持一致。
 
 use crate::config::LaunchSettings;
 use crate::win::system::{foreground_process_id, SharedMapping};

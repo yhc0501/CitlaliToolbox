@@ -59,14 +59,14 @@ pub fn database_path(data_dir: &Path) -> PathBuf {
     data_dir.join(DB_FILE_NAME)
 }
 
-/// 把内置的 FullTrust.exe、UnlockerIsland DLL 与第三方游戏插件投递到数据目录。
+/// 把内置的 FullTrust.exe、Island DLL 与第三方游戏插件投递到数据目录。
 /// 每个插件放在独立子目录，避免不同插件都读取同目录的 config.ini 时互相覆盖。
 pub fn deliver_content(data_dir: &Path) -> Result<(PathBuf, PathBuf, PathBuf, PathBuf)> {
     let dir = data_dir.join("Repository").join("Snap.ContentDelivery");
     fs::create_dir_all(&dir)?;
 
     let fulltrust = dir.join("Snap.Hutao.Remastered.FullTrust.exe");
-    let island = dir.join(format!("Snap.Hutao.Remastered.UnlockerIsland_{}.dll", assets::UNLOCKER_ISLAND_VERSION));
+    let island = dir.join(format!("CitlaliIsland_{}.dll", assets::ISLAND_VERSION));
 
     let autopickup_dir = dir.join("Autopickup");
     fs::create_dir_all(&autopickup_dir)?;
@@ -77,7 +77,7 @@ pub fn deliver_content(data_dir: &Path) -> Result<(PathBuf, PathBuf, PathBuf, Pa
     let display_cd = display_cd_dir.join("DisplayCD.dll");
 
     write_if_changed(&fulltrust, assets::FULLTRUST_EXE)?;
-    write_if_changed(&island, assets::UNLOCKER_ISLAND_DLL)?;
+    write_if_changed(&island, assets::ISLAND_DLL)?;
     write_if_changed(&autopickup, assets::AUTOPICKUP_DLL)?;
     write_if_changed(&display_cd, assets::DISPLAY_CD_DLL)?;
 
