@@ -1376,7 +1376,7 @@ mod tests {
 
     #[test]
     fn island_environment_layout_and_values() {
-        assert_eq!(std::mem::size_of::<IslandEnvironment>(), 140);
+        assert_eq!(std::mem::size_of::<IslandEnvironment>(), 144);
         let mut settings = LaunchSettings::default();
         settings.island_enabled = true;
         settings.target_fov = 60.0;

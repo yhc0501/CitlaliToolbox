@@ -25,6 +25,28 @@ use crate::paths;
 use crate::win::game::{self, GameInfo};
 use crate::win::system;
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum HotkeyTarget {
+    Combine,
+    ArtifactLock,
+}
+
+impl HotkeyTarget {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Combine => "合成台快捷键",
+            Self::ArtifactLock => "圣遗物锁定快捷键",
+        }
+    }
+
+    fn id(self) -> &'static str {
+        match self {
+            Self::Combine => "combine",
+            Self::ArtifactLock => "artifact-lock",
+        }
+    }
+}
+
 #[derive(Clone, Copy)]
 struct Palette {
     bg: Rgba,
@@ -394,7 +416,7 @@ pub struct AppView {
     autopickup_input2: Entity<InputState>,
     autopickup_input3: Entity<InputState>,
     hotkey_focus: FocusHandle,
-    recording_hotkey: bool,
+    recording_hotkey: Option<HotkeyTarget>,
     sign_info: Option<SignInfoUi>,
     sign_info_key: String,
     sign_status: String,
@@ -481,7 +503,7 @@ impl AppView {
             autopickup_input2,
             autopickup_input3,
             hotkey_focus,
-            recording_hotkey: false,
+            recording_hotkey: None,
             sign_info: None,
             sign_info_key: String::new(),
             sign_status: String::new(),
@@ -550,9 +572,8 @@ impl AppView {
             &this.hotkey_focus,
             window,
             |this: &mut Self, _window, cx| {
-                if this.recording_hotkey {
-                    this.recording_hotkey = false;
-                    this.notice = "已取消合成台快捷键设置".to_owned();
+                if let Some(target) = this.recording_hotkey.take() {
+                    this.notice = format!("已取消{}设置", target.label());
                     cx.notify();
                 }
             },
@@ -3534,16 +3555,25 @@ impl AppView {
         root.into_any_element()
     }
 
-    fn render_hotkey_control(&self, view: &Entity<AppView>, value: i32, p: Palette) -> AnyElement {
-        let recording = self.recording_hotkey;
+    fn render_hotkey_control(
+        &self,
+        view: &Entity<AppView>,
+        target: HotkeyTarget,
+        value: i32,
+        p: Palette,
+    ) -> AnyElement {
+        let recording = self.recording_hotkey == Some(target);
         let label = vk_display_name(value);
         let view_start = view.clone();
         let view_clear = view.clone();
         let view_capture = view.clone();
+        let capture_id = format!("island-{}-key-capture", target.id());
+        let key_id = format!("island-{}-key", target.id());
+        let clear_id = format!("island-{}-key-clear", target.id());
 
         let control = if recording {
             h_flex()
-                .id("island-combine-key-capture")
+                .id(capture_id)
                 .track_focus(&self.hotkey_focus)
                 .items_center()
                 .justify_center()
@@ -3562,12 +3592,12 @@ impl AppView {
                     let key = event.keystroke.key.clone();
                     let key_char = event.keystroke.key_char.clone();
                     view_capture.update(cx, |this, cx| {
-                        if !this.recording_hotkey {
+                        if this.recording_hotkey != Some(target) {
                             return;
                         }
                         if key.eq_ignore_ascii_case("escape") {
-                            this.recording_hotkey = false;
-                            this.notice = "已取消合成台快捷键设置".to_owned();
+                            this.recording_hotkey = None;
+                            this.notice = format!("已取消{}设置", target.label());
                             cx.notify();
                             return;
                         }
@@ -3579,17 +3609,28 @@ impl AppView {
                             cx.notify();
                             return;
                         };
-                        this.config.launch.combine_menu_hotkey = vk as i32;
-                        this.recording_hotkey = false;
+                        match target {
+                            HotkeyTarget::Combine => {
+                                this.config.launch.combine_menu_hotkey = vk as i32;
+                            }
+                            HotkeyTarget::ArtifactLock => {
+                                this.config.launch.artifact_lock_hotkey = vk as i32;
+                            }
+                        }
+                        this.recording_hotkey = None;
                         this.save_config();
-                        this.notice = format!("合成台快捷键已设置为 {}", vk_display_name(vk as i32));
+                        this.notice = format!(
+                            "{}已设置为 {}",
+                            target.label(),
+                            vk_display_name(vk as i32)
+                        );
                         cx.notify();
                     });
                 })
                 .into_any_element()
         } else {
             h_flex()
-                .id("island-combine-key")
+                .id(key_id)
                 .items_center()
                 .justify_center()
                 .min_w(px(72.))
@@ -3607,7 +3648,7 @@ impl AppView {
                 .child(label)
                 .on_click(move |_, window, cx| {
                     view_start.update(cx, |this, cx| {
-                        this.recording_hotkey = true;
+                        this.recording_hotkey = Some(target);
                         this.notice = "请按下要绑定的按键（Esc 取消）".to_owned();
                         let focus = this.hotkey_focus.clone();
                         window.focus(&focus, cx);
@@ -3632,7 +3673,7 @@ impl AppView {
                 div()
                     .text_size(px(12.))
                     .text_color(p.text)
-                    .child("合成台快捷键"),
+                    .child(target.label()),
             )
             .child(
                 h_flex()
@@ -3641,17 +3682,26 @@ impl AppView {
                     .child(control)
                     .when(value != 0, |el| {
                         el.child(
-                            Button::new("island-combine-key-clear")
+                            Button::new(clear_id)
                                 .label("×")
                                 .outline()
                                 .compact()
                                 .disabled(recording)
                                 .on_click(move |_, _, cx| {
                                     view_clear.update(cx, |this, cx| {
-                                        this.config.launch.combine_menu_hotkey = 0;
-                                        this.recording_hotkey = false;
+                                        match target {
+                                            HotkeyTarget::Combine => {
+                                                this.config.launch.combine_menu_hotkey = 0;
+                                            }
+                                            HotkeyTarget::ArtifactLock => {
+                                                this.config.launch.artifact_lock_hotkey = 0;
+                                            }
+                                        }
+                                        if this.recording_hotkey == Some(target) {
+                                            this.recording_hotkey = None;
+                                        }
                                         this.save_config();
-                                        this.notice = "已清除合成台快捷键".to_owned();
+                                        this.notice = format!("已清除{}", target.label());
                                         cx.notify();
                                     });
                                 }),
@@ -3776,7 +3826,8 @@ impl AppView {
                             .child(compact_switch("island-clock-speed", "移除调整时间动画", s.enable_in_level_clock_page_speed_up, view, |s| &mut s.enable_in_level_clock_page_speed_up, p))
                             .child(compact_switch("island-gamepad", "手柄热切换", s.gamepad_hot_switch_enabled, view, |s| &mut s.gamepad_hot_switch_enabled, p))
                             .child(compact_switch("island-combine", "重定向合成", s.redirect_combine_entry, view, |s| &mut s.redirect_combine_entry, p))
-                            .child(self.render_hotkey_control(view, s.combine_menu_hotkey, p))
+                            .child(self.render_hotkey_control(view, HotkeyTarget::Combine, s.combine_menu_hotkey, p))
+                            .child(self.render_hotkey_control(view, HotkeyTarget::ArtifactLock, s.artifact_lock_hotkey, p))
                             .child(compact_switch("island-catherine", "凯瑟琳重定向", s.redirect_catherine, view, |s| &mut s.redirect_catherine, p))
                             .child(compact_switch("island-weakmap", "允许在秘境中打开地图", s.weak_map_check, view, |s| &mut s.weak_map_check, p))
                             .child(compact_switch("island-legacy-paimon", "旧版派蒙菜单", s.legacy_paimon_menu, view, |s| &mut s.legacy_paimon_menu, p))
