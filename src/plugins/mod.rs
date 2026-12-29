@@ -3,6 +3,7 @@
 //! 每个插件用一份 JSON 清单声明自己有哪些配置项，工具箱只根据清单渲染界面、
 //! 保存键值配置，并在启动游戏时按插件绑定的方式下发（共享内存控制块 + JSON 文件 / 第三方 INI）。
 
+pub mod diagnostics;
 pub mod external;
 pub mod update;
 

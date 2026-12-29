@@ -2,6 +2,7 @@
 
 mod account;
 mod daily_note;
+mod diagnostics;
 mod gacha;
 mod home;
 mod launch;
@@ -29,6 +30,7 @@ use crate::win::system;
 
 use self::account::AccountState;
 use self::daily_note::DailyNoteState;
+use self::diagnostics::DiagnosticsState;
 use self::gacha::GachaState;
 use self::home::HomeState;
 use self::launch::{LaunchState, PluginUpdateState};
@@ -61,6 +63,7 @@ enum Page {
     Launch,
     Gacha,
     DailyNote,
+    Diagnostics,
     Settings,
 }
 
@@ -74,6 +77,7 @@ pub struct AppView {
     account: AccountState,
     gacha: GachaState,
     daily_note: DailyNoteState,
+    diagnostics: DiagnosticsState,
     home: HomeState,
     /// 非主页页面自定义背景图（已解码），主页仍使用官方轮播背景
     custom_background: Option<Arc<RenderImage>>,
@@ -152,6 +156,7 @@ impl AppView {
             account,
             gacha,
             daily_note: DailyNoteState::default(),
+            diagnostics: DiagnosticsState::default(),
             home: HomeState {
                 data: cached_home,
                 covers: cached_covers,
@@ -221,6 +226,9 @@ impl AppView {
                     changed = true;
                 }
                 if this.sync_update_progress() {
+                    changed = true;
+                }
+                if this.page == Page::Diagnostics && this.poll_diagnostics() {
                     changed = true;
                 }
                 if changed {
@@ -619,6 +627,7 @@ impl Render for AppView {
             Page::Launch => self.render_launch(&view, p, cx),
             Page::Gacha => self.render_gacha(&view, p, cx),
             Page::DailyNote => self.render_daily_note(&view, p),
+            Page::Diagnostics => self.render_diagnostics(&view, p),
             Page::Settings => self.render_settings(&view, p, cx),
         };
 

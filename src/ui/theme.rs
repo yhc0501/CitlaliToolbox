@@ -505,6 +505,19 @@ pub(super) fn ui_font() -> Font {
     }
 }
 
+/// 诊断页日志与标识符使用的等宽字体，中文回退到界面字体。
+pub(super) fn mono_font() -> Font {
+    Font {
+        family: "Consolas".into(),
+        fallbacks: Some(FontFallbacks::from_fonts(vec![
+            "Microsoft YaHei UI".into(),
+            "Microsoft YaHei".into(),
+            "SimSun".into(),
+        ])),
+        ..Default::default()
+    }
+}
+
 
 pub(super) fn with_alpha(color: Rgba, alpha: f32) -> Rgba {
     Rgba {

@@ -59,6 +59,8 @@ impl AppView {
                             this.enter_gacha(cx);
                         } else if target == Page::DailyNote {
                             this.enter_daily_note(cx);
+                        } else if target == Page::Diagnostics {
+                            this.enter_diagnostics(cx);
                         } else {
                             this.page = target;
                         }
@@ -255,6 +257,13 @@ impl AppView {
                 self.page == Page::DailyNote,
                 "nav-daily-note",
                 IconName::Clock,
+            ))
+            .child(nav(
+                "插件诊断",
+                Page::Diagnostics,
+                self.page == Page::Diagnostics,
+                "nav-diagnostics",
+                IconName::Stethoscope,
             ))
             .child(nav(
                 "设置",
