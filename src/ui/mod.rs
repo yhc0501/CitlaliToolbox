@@ -96,6 +96,10 @@ pub struct AppView {
     close_prompt_open: bool,
     /// 关闭选择框中「不再提醒」是否勾选
     close_prompt_dont_ask: bool,
+    /// 设置页版本号连续点击计数（用于开启隐藏的调试模式）
+    version_clicks: u8,
+    /// 上一次点击版本号的时间
+    version_last_click: Option<Instant>,
 }
 
 impl AppView {
@@ -174,6 +178,8 @@ impl AppView {
             quitting: false,
             close_prompt_open: false,
             close_prompt_dont_ask: false,
+            version_clicks: 0,
+            version_last_click: None,
         };
 
         this.bind_launch_inputs(window, cx);
@@ -228,7 +234,8 @@ impl AppView {
                 if this.sync_update_progress() {
                     changed = true;
                 }
-                if this.page == Page::Diagnostics && this.poll_diagnostics() {
+                if this.page == Page::Diagnostics && this.config.debug_mode && this.poll_diagnostics()
+                {
                     changed = true;
                 }
                 if changed {
@@ -627,7 +634,8 @@ impl Render for AppView {
             Page::Launch => self.render_launch(&view, p, cx),
             Page::Gacha => self.render_gacha(&view, p, cx),
             Page::DailyNote => self.render_daily_note(&view, p),
-            Page::Diagnostics => self.render_diagnostics(&view, p),
+            Page::Diagnostics if self.config.debug_mode => self.render_diagnostics(&view, p),
+            Page::Diagnostics => self.render_settings(&view, p, cx),
             Page::Settings => self.render_settings(&view, p, cx),
         };
 

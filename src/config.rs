@@ -53,6 +53,8 @@ pub struct AppConfig {
     pub install_scheme: String,
     /// 安装游戏选择的语音语言
     pub install_language: String,
+    /// 隐藏的调试模式：在设置页底部版本号上连续点击 5 次开启，开启后侧边栏显示「插件诊断」
+    pub debug_mode: bool,
 }
 
 impl Default for AppConfig {
@@ -84,6 +86,7 @@ impl Default for AppConfig {
             install_dir: String::new(),
             install_scheme: "cn-official".to_owned(),
             install_language: "zh-cn".to_owned(),
+            debug_mode: false,
         }
     }
 }

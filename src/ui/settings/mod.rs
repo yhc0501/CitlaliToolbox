@@ -1,3 +1,5 @@
+use std::time::{Duration, Instant};
+
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::component::{h_flex, v_flex, Disableable as _, Theme, ThemeMode};
@@ -15,7 +17,47 @@ use super::AppView;
 
 pub(super) mod update;
 
+/// 连续点击版本号开启调试模式所需的次数与相邻两次点击的最大间隔。
+const DEBUG_MODE_CLICKS: u8 = 5;
+const DEBUG_MODE_CLICK_INTERVAL: Duration = Duration::from_secs(2);
+
+/// 推进版本号连击计数：返回 (新的计数, 是否触发一次切换)。
+/// 相邻两次点击超过 `DEBUG_MODE_CLICK_INTERVAL` 时重新计数；达到 5 次后清零。
+fn advance_version_clicks(count: u8, last: Option<Instant>, now: Instant) -> (u8, bool) {
+    let consecutive = last
+        .map(|at| now.saturating_duration_since(at) <= DEBUG_MODE_CLICK_INTERVAL)
+        .unwrap_or(false);
+    let next = if consecutive {
+        count.saturating_add(1)
+    } else {
+        1
+    };
+    if next >= DEBUG_MODE_CLICKS {
+        (0, true)
+    } else {
+        (next, false)
+    }
+}
+
 impl AppView {
+    /// 记录一次版本号点击；连续点击 5 次后切换隐藏的调试模式。
+    pub(super) fn register_version_click(&mut self) {
+        let now = Instant::now();
+        let (next, triggered) = advance_version_clicks(self.version_clicks, self.version_last_click, now);
+        self.version_clicks = next;
+        self.version_last_click = if triggered { None } else { Some(now) };
+        if !triggered {
+            return;
+        }
+        self.config.debug_mode = !self.config.debug_mode;
+        self.save_config();
+        self.notice = if self.config.debug_mode {
+            "调试模式已开启，侧边栏已显示「插件诊断」".to_owned()
+        } else {
+            "调试模式已关闭".to_owned()
+        };
+    }
+
     fn select_data_dir(&mut self, cx: &mut Context<Self>) {
         cx.spawn(async move |this, cx| {
             let picked = cx
@@ -182,6 +224,7 @@ impl AppView {
         let view_color_reset = view.clone();
         let view_close_minimize = view.clone();
         let view_close_exit = view.clone();
+        let view_version = view.clone();
         let minimize_to_tray = self.config.minimize_to_tray;
         let dir_for_open = data_dir.clone();
         let has_custom_background = self.custom_background.is_some();
@@ -870,15 +913,66 @@ impl AppView {
                                                 p,
                                             )),
                                     )
-                                    .child(chip(
-                                        format!("v{}", env!("CARGO_PKG_VERSION")),
-                                        p.chip_bg,
-                                        p.accent2,
-                                    )),
+                                    .child(
+                                        chip(
+                                            format!("v{}", env!("CARGO_PKG_VERSION")),
+                                            p.chip_bg,
+                                            p.accent2,
+                                        )
+                                        .id("settings-version")
+                                        .cursor_pointer()
+                                        .on_click(move |_, _, cx| {
+                                            view_version.update(cx, |this, cx| {
+                                                this.register_version_click();
+                                                cx.notify();
+                                            });
+                                        }),
+                                    ),
                             )
                             .child(self.render_update_card(view, p)),
                     ),
             )
             .into_any_element()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::advance_version_clicks;
+    use std::time::{Duration, Instant};
+
+    #[test]
+    fn version_clicks_trigger_after_five_consecutive_clicks() {
+        let start = Instant::now();
+        let mut count = 0;
+        let mut last = None;
+        for step in 0..4 {
+            let now = start + Duration::from_millis(step * 300);
+            let (next, triggered) = advance_version_clicks(count, last, now);
+            assert!(!triggered);
+            count = next;
+            last = Some(now);
+        }
+        let (next, triggered) =
+            advance_version_clicks(count, last, start + Duration::from_millis(1_200));
+        assert!(triggered);
+        assert_eq!(next, 0);
+    }
+
+    #[test]
+    fn version_clicks_reset_after_pause() {
+        let start = Instant::now();
+        let mut count = 0;
+        let mut last = None;
+        for step in 0..4 {
+            let now = start + Duration::from_millis(step * 300);
+            let (next, _) = advance_version_clicks(count, last, now);
+            count = next;
+            last = Some(now);
+        }
+        let (next, triggered) =
+            advance_version_clicks(count, last, start + Duration::from_secs(5));
+        assert!(!triggered);
+        assert_eq!(next, 1);
     }
 }

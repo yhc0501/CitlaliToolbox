@@ -258,13 +258,15 @@ impl AppView {
                 "nav-daily-note",
                 IconName::Clock,
             ))
-            .child(nav(
-                "插件诊断",
-                Page::Diagnostics,
-                self.page == Page::Diagnostics,
-                "nav-diagnostics",
-                IconName::Stethoscope,
-            ))
+            .when(self.config.debug_mode, |el| {
+                el.child(nav(
+                    "插件诊断",
+                    Page::Diagnostics,
+                    self.page == Page::Diagnostics,
+                    "nav-diagnostics",
+                    IconName::Stethoscope,
+                ))
+            })
             .child(nav(
                 "设置",
                 Page::Settings,
