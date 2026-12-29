@@ -8,6 +8,7 @@ mod home;
 mod hoyolab;
 mod paths;
 mod plugins;
+mod redeem;
 mod ui;
 mod update;
 mod win;

@@ -207,6 +207,7 @@ impl AppView {
         this.check_update(true, cx);
         this.check_plugin_update(true, cx);
         this.check_game_update(false, cx);
+        this.check_redeem_notice(cx);
 
         cx.spawn(async move |this, cx| loop {
             cx.background_executor()
@@ -228,6 +229,8 @@ impl AppView {
                 if this.page == Page::DailyNote && this.daily_note_auto_refresh_due() {
                     this.load_daily_note(cx);
                 }
+                this.auto_refresh_daily_extras(cx);
+                this.auto_check_redeem_notice(cx);
             });
         })
         .detach();

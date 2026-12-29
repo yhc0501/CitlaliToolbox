@@ -4,11 +4,12 @@
 
 > 支持 Windows 10 / 11 x64。游戏增强与内置插件当前仅支持游戏 **7.3** 版本。
 
-##软件内截图
-<img width="1282" height="761" alt="image" src="https://github.com/user-attachments/assets/4ca50858-ebf6-4465-9cfb-66107595f509" />
-<img width="1182" height="781" alt="image" src="https://github.com/user-attachments/assets/1d600441-44df-48cb-b873-671ae17e0461" />
-<img width="1282" height="761" alt="image" src="https://github.com/user-attachments/assets/aa07713c-2c7d-4231-8abf-c22591f04937" />
-<img width="1182" height="781" alt="image" src="https://github.com/user-attachments/assets/386b0988-4018-4389-8cb5-00dc78895ea8" />
+## 软件内截图
+
+<img width="1280" height="760" alt="主页：官方启动器风格轮播背景" src="docs/screenshots/home.png" />
+<img width="1280" height="760" alt="启动游戏：区服切换与启动选项" src="docs/screenshots/launch.png" />
+<img width="1280" height="760" alt="插件与增强：游戏增强设置" src="docs/screenshots/enhance.png" />
+<img width="1280" height="760" alt="设置：自定义主题色与页面背景" src="docs/screenshots/settings.png" />
 
 
 ## 主要功能
@@ -58,6 +59,8 @@
 ### 设置
 
 - 深色 / 浅色主题切换。
+- 自定义主题色：由所选颜色生成由深到浅的全局配色，同步应用到按钮、选中态、卡片、侧边栏、边框与背景等界面元素。
+- 自定义页面背景：为主页之外的页面选择背景图，并调节遮罩强度；主页轮播背景不受影响。
 - 数据目录查看与修改。
 - 管理员权限状态与“以管理员权限重启”。
 - 米游社自动签到开关。

@@ -1,3 +1,4 @@
+pub mod baike;
 mod convert;
 pub mod dialog;
 pub mod helper;

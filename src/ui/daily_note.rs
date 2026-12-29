@@ -7,11 +7,14 @@ use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
 use crate::hoyolab::{self, DailyNote};
+use crate::redeem::{self, RedeemCode};
 use crate::ui::theme::{gradient, Palette};
 use crate::ui::widgets::*;
 use crate::ui::{AppView, Page};
+use crate::win::baike::{ActivityItem, BaikeDaily, MaterialItem};
 
 const AUTO_REFRESH_INTERVAL: Duration = Duration::from_secs(300);
+const REDEEM_REFRESH_INTERVAL: Duration = Duration::from_secs(300);
 
 #[derive(Default)]
 pub(super) struct DailyNoteState {
@@ -22,12 +25,45 @@ pub(super) struct DailyNoteState {
     pub(super) epoch: u64,
     pub(super) last_attempt: Option<Instant>,
     pub(super) last_success: Option<Instant>,
+    /// 原神百科抓取的今日素材、生日与近期活动
+    pub(super) extras: Option<BaikeDaily>,
+    pub(super) extras_busy: bool,
+    pub(super) extras_epoch: u64,
+    /// 最近一次尝试抓取百科的本地日期，同一天只自动抓取一次
+    pub(super) extras_attempt_day: String,
+    /// 兑换码列表与状态
+    pub(super) redeem_codes: Vec<RedeemCode>,
+    pub(super) redeem_busy: bool,
+    pub(super) redeem_status: String,
+    pub(super) redeem_oversea: bool,
+    pub(super) redeem_last_attempt: Option<Instant>,
+    pub(super) redeem_copied: String,
 }
 
 impl AppView {
     pub(super) fn enter_daily_note(&mut self, cx: &mut Context<Self>) {
         self.page = Page::DailyNote;
         self.load_daily_note(cx);
+        self.load_daily_extras(cx, false);
+        self.load_redeem_codes(cx, false);
+    }
+
+    /// 顶部「立即刷新」：同时刷新实时便笺、百科数据与兑换码。
+    pub(super) fn refresh_daily_page(&mut self, cx: &mut Context<Self>) {
+        self.load_daily_note(cx);
+        self.load_daily_extras(cx, true);
+        self.load_redeem_codes(cx, true);
+    }
+
+    /// 定时器调用：仅在便笺页时按天刷新百科、按 5 分钟节流刷新兑换码。
+    pub(super) fn auto_refresh_daily_extras(&mut self, cx: &mut Context<Self>) {
+        if self.page != Page::DailyNote {
+            return;
+        }
+        self.load_daily_extras(cx, false);
+        if self.config.daily_note_auto_refresh {
+            self.load_redeem_codes(cx, false);
+        }
     }
 
     /// 切换账号/角色或退出登录后，清空旧便笺并在当前位于便笺页时重新获取。
@@ -136,12 +172,109 @@ impl AppView {
         }
     }
 
+    /// 通过隐藏的 WebView2 抓取原神百科的今日素材/生日与近期活动；同一天只自动抓取一次。
+    pub(super) fn load_daily_extras(&mut self, cx: &mut Context<Self>, force: bool) {
+        if self.daily_note.extras_busy {
+            return;
+        }
+        let today = chrono::Local::now().format("%Y-%m-%d").to_string();
+        if !force && self.daily_note.extras_attempt_day == today {
+            return;
+        }
+        self.daily_note.extras_epoch += 1;
+        let epoch = self.daily_note.extras_epoch;
+        self.daily_note.extras_busy = true;
+        self.daily_note.extras_attempt_day = today;
+        cx.notify();
+
+        let dir = self.data_dir().join("WebView2Scraper");
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move { crate::win::baike::fetch_daily(&dir) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if this.daily_note.extras_epoch != epoch {
+                    return;
+                }
+                this.daily_note.extras_busy = false;
+                this.daily_note.extras = Some(result);
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    /// 拉取兑换码（国服 / 国际服数据源不同），默认 5 分钟内不重复请求。
+    pub(super) fn load_redeem_codes(&mut self, cx: &mut Context<Self>, force: bool) {
+        if self.daily_note.redeem_busy {
+            return;
+        }
+        let oversea = self.is_oversea_game();
+        let region_changed =
+            self.daily_note.redeem_last_attempt.is_some() && oversea != self.daily_note.redeem_oversea;
+        if !force && !region_changed {
+            if let Some(last) = self.daily_note.redeem_last_attempt {
+                if last.elapsed() < REDEEM_REFRESH_INTERVAL {
+                    return;
+                }
+            }
+        }
+        self.daily_note.redeem_busy = true;
+        self.daily_note.redeem_oversea = oversea;
+        self.daily_note.redeem_last_attempt = Some(Instant::now());
+        if self.daily_note.redeem_codes.is_empty() {
+            self.daily_note.redeem_status = "正在获取兑换码…".to_owned();
+        }
+        cx.notify();
+
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move { redeem::fetch(oversea) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.daily_note.redeem_busy = false;
+                match result {
+                    Ok(codes) => {
+                        this.daily_note.redeem_codes = codes.clone();
+                        this.daily_note.redeem_status.clear();
+                        this.apply_redeem_codes(&codes);
+                    }
+                    Err(error) => {
+                        this.daily_note.redeem_status = format!("获取兑换码失败: {error}");
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    pub(super) fn is_oversea_game(&self) -> bool {
+        let path = self.config.game_path.trim();
+        if !path.is_empty() {
+            let path = std::path::Path::new(path);
+            let dir = if path.is_file() {
+                path.parent().unwrap_or(path)
+            } else {
+                path
+            };
+            return dir.join("GenshinImpact.exe").is_file();
+        }
+        self.config
+            .selected_role()
+            .map(|role| role.is_oversea())
+            .unwrap_or(false)
+    }
+
     pub(super) fn render_daily_note(
         &self,
         view: &Entity<AppView>,
         p: Palette,
     ) -> AnyElement {
         let view_refresh = view.clone();
+        let refreshing = self.daily_note.busy
+            || self.daily_note.extras_busy
+            || self.daily_note.redeem_busy;
         let mut root = v_flex()
             .id("daily-note-scroll")
             .flex_1()
@@ -152,7 +285,7 @@ impl AppView {
             .child(page_header(
                 "实时便笺",
                 "实时便笺",
-                "查看当前角色的树脂、每日委托、探索派遣与洞天状态",
+                "查看当前角色的树脂、每日委托、探索派遣与洞天状态，以及今日素材、生日、近期活动与兑换码",
                 p,
                 Some(
                     h_flex()
@@ -160,16 +293,17 @@ impl AppView {
                         .items_center()
                         .child(
                             Button::new("daily-note-refresh")
-                                .label(if self.daily_note.busy {
+                                .label(if refreshing {
                                     "刷新中…"
                                 } else {
                                     "立即刷新"
                                 })
                                 .icon(IconName::RefreshCw)
                                 .primary()
-                                .disabled(self.daily_note.busy)
+                                .disabled(refreshing)
                                 .on_click(move |_, _, cx| {
-                                    view_refresh.update(cx, |this, cx| this.load_daily_note(cx));
+                                    view_refresh
+                                        .update(cx, |this, cx| this.refresh_daily_page(cx));
                                 }),
                         )
                         .into_any_element(),
@@ -181,7 +315,7 @@ impl AppView {
             card(p).gap(px(8.)).child(config_switch(
                 "daily-note-auto-refresh",
                 "自动刷新",
-                "停留在本页面时每 5 分钟自动刷新实时便笺",
+                "停留在本页面时每 5 分钟自动刷新实时便笺与兑换码",
                 self.config.daily_note_auto_refresh,
                 view,
                 |config| &mut config.daily_note_auto_refresh,
@@ -189,111 +323,476 @@ impl AppView {
             )),
         );
 
-        let Some(user) = self.config.selected_user() else {
-            root = root.child(
-                card(p)
-                    .items_center()
-                    .gap(px(8.))
-                    .py(px(24.))
-                    .child(icon_tile(
-                        IconName::Clock,
-                        p.accent_soft,
-                        p.accent_bright,
-                        42.,
-                    ))
-                    .child(
-                        div()
-                            .text_size(px(14.))
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .text_color(p.text)
-                            .child("请先登录米游社账号"),
-                    )
-                    .child(muted_text("在上方登录账号并选择角色后即可查看实时便笺。", p)),
-            );
-            return root.into_any_element();
-        };
-        let Some(role) = self.config.selected_role() else {
-            root = root.child(
-                card(p).child(muted_text("所选米游社账号下没有可用的原神角色。", p)),
-            );
-            return root.into_any_element();
-        };
+        match (
+            self.config.selected_user().cloned(),
+            self.config.selected_role().cloned(),
+        ) {
+            (None, _) => {
+                root = root.child(
+                    card(p)
+                        .items_center()
+                        .gap(px(8.))
+                        .py(px(24.))
+                        .child(icon_tile(
+                            IconName::Clock,
+                            p.accent_soft,
+                            p.accent_bright,
+                            42.,
+                        ))
+                        .child(
+                            div()
+                                .text_size(px(14.))
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_color(p.text)
+                                .child("请先登录米游社账号"),
+                        )
+                        .child(muted_text(
+                            "在上方登录账号并选择角色后即可查看实时便笺。",
+                            p,
+                        )),
+                );
+            }
+            (Some(_), None) => {
+                root = root.child(
+                    card(p).child(muted_text("所选米游社账号下没有可用的原神角色。", p)),
+                );
+            }
+            (Some(user), Some(role)) => {
+                let key = format!("{}:{}:{}", user.mid, role.game_uid, role.region);
+                let note = self
+                    .daily_note
+                    .note
+                    .as_ref()
+                    .filter(|_| self.daily_note.key == key);
 
-        let key = format!("{}:{}:{}", user.mid, role.game_uid, role.region);
-        let note = self
-            .daily_note
-            .note
-            .as_ref()
-            .filter(|_| self.daily_note.key == key);
-
-        let mut status_parts = Vec::new();
-        status_parts.push(format!(
-            "当前角色：{}（UID {}）",
-            if role.nickname.is_empty() {
-                "未命名"
-            } else {
-                role.nickname.as_str()
-            },
-            role.game_uid
-        ));
-        if let Some(last) = self.daily_note.last_success {
-            let elapsed = last.elapsed().as_secs();
-            let text = if elapsed < 60 {
-                format!("{elapsed} 秒前")
-            } else if elapsed < 3600 {
-                format!("{} 分钟前", elapsed / 60)
-            } else {
-                format!("{} 小时前", elapsed / 3600)
-            };
-            status_parts.push(format!("上次刷新：{text}"));
-        }
-        let mut info_card = v_flex()
-            .w_full()
-            .gap(px(4.))
-            .p(px(12.))
-            .rounded(px(12.))
-            .bg(p.card_alt)
-            .border_1()
-            .border_color(p.border)
-            .child(
-                h_flex()
-                    .items_center()
-                    .gap(px(7.))
-                    .child(icon(IconName::Info, 14., p.accent_bright))
+                let mut status_parts = Vec::new();
+                status_parts.push(format!(
+                    "当前角色：{}（UID {}）",
+                    if role.nickname.is_empty() {
+                        "未命名"
+                    } else {
+                        role.nickname.as_str()
+                    },
+                    role.game_uid
+                ));
+                if let Some(last) = self.daily_note.last_success {
+                    let elapsed = last.elapsed().as_secs();
+                    let text = if elapsed < 60 {
+                        format!("{elapsed} 秒前")
+                    } else if elapsed < 3600 {
+                        format!("{} 分钟前", elapsed / 60)
+                    } else {
+                        format!("{} 小时前", elapsed / 3600)
+                    };
+                    status_parts.push(format!("上次刷新：{text}"));
+                }
+                let mut info_card = v_flex()
+                    .w_full()
+                    .gap(px(4.))
+                    .p(px(12.))
+                    .rounded(px(12.))
+                    .bg(p.card_alt)
+                    .border_1()
+                    .border_color(p.border)
                     .child(
+                        h_flex()
+                            .items_center()
+                            .gap(px(7.))
+                            .child(icon(IconName::Info, 14., p.accent_bright))
+                            .child(
+                                div()
+                                    .text_size(px(12.))
+                                    .text_color(p.muted)
+                                    .child(status_parts.join(" · ")),
+                            ),
+                    );
+                if !self.daily_note.status.is_empty() {
+                    info_card = info_card.child(
                         div()
                             .text_size(px(12.))
-                            .text_color(p.muted)
-                            .child(status_parts.join(" · ")),
-                    ),
-            );
-        if !self.daily_note.status.is_empty() {
-            info_card = info_card.child(
-                div()
-                    .text_size(px(12.))
-                    .text_color(if self.daily_note.busy {
-                        p.muted
-                    } else {
-                        p.danger
-                    })
-                    .child(self.daily_note.status.clone()),
-            );
-        }
-        root = root.child(info_card);
+                            .text_color(if self.daily_note.busy {
+                                p.muted
+                            } else {
+                                p.danger
+                            })
+                            .child(self.daily_note.status.clone()),
+                    );
+                }
+                root = root.child(info_card);
 
-        let Some(note) = note else {
-            if !self.daily_note.busy && !role.is_oversea() {
-                root = root.child(card(p).child(muted_text(
-                    "还没有实时便笺数据，点击右上角「立即刷新」获取。",
-                    p,
-                )));
+                if let Some(note) = note {
+                    root = root.child(render_daily_note_content(note, p));
+                } else if !self.daily_note.busy && !role.is_oversea() {
+                    root = root.child(card(p).child(muted_text(
+                        "还没有实时便笺数据，点击右上角「立即刷新」获取。",
+                        p,
+                    )));
+                }
             }
-            return root.into_any_element();
-        };
+        }
 
-        root = root.child(render_daily_note_content(note, p));
+        root = root.child(self.render_daily_extras(view, p));
         root.into_any_element()
     }
+
+    fn render_daily_extras(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
+        v_flex()
+            .w_full()
+            .gap(px(14.))
+            .child(self.render_materials_card(p))
+            .child(self.render_activities_card(p))
+            .child(self.render_redeem_card(view, p))
+            .into_any_element()
+    }
+
+    fn render_materials_card(&self, p: Palette) -> AnyElement {
+        let mut header_value = String::new();
+        let mut body = v_flex().w_full().gap(px(10.));
+        match &self.daily_note.extras {
+            None => {
+                body = body.child(muted_text(
+                    if self.daily_note.extras_busy {
+                        "正在加载今日素材与生日…"
+                    } else {
+                        "尚未加载今日素材，点击右上角「立即刷新」获取。"
+                    },
+                    p,
+                ));
+            }
+            Some(extras) => {
+                if !extras.date.is_empty() {
+                    header_value = extras.date.clone();
+                }
+                body = body.child(self.render_birthday_row(p));
+                if let Some(error) = &extras.materials_error {
+                    body = body.child(
+                        div()
+                            .text_size(px(12.))
+                            .text_color(p.danger)
+                            .child(format!("今日素材加载失败: {error}")),
+                    );
+                } else if extras.groups.is_empty() {
+                    body = body.child(muted_text("暂无今日素材数据", p));
+                } else {
+                    for group in &extras.groups {
+                        let mut items_row = h_flex().w_full().flex_wrap().gap(px(8.));
+                        for item in &group.items {
+                            items_row = items_row.child(material_item_chip(item, p));
+                        }
+                        body = body.child(
+                            v_flex()
+                                .w_full()
+                                .gap(px(6.))
+                                .child(
+                                    div()
+                                        .text_size(px(12.))
+                                        .font_weight(FontWeight::SEMIBOLD)
+                                        .text_color(p.muted)
+                                        .child(group.category.clone()),
+                                )
+                                .child(items_row),
+                        );
+                    }
+                }
+            }
+        }
+        card(p)
+            .child(detail_header(
+                IconName::CalendarDays,
+                "今日素材",
+                header_value,
+                p.accent_bright,
+                p,
+            ))
+            .child(body)
+            .into_any_element()
+    }
+
+    fn render_birthday_row(&self, p: Palette) -> AnyElement {
+        let birthday = self
+            .daily_note
+            .extras
+            .as_ref()
+            .and_then(|extras| extras.birthday.as_ref())
+            .filter(|birthday| !birthday.name.is_empty());
+        match birthday {
+            Some(birthday) => h_flex()
+                .items_center()
+                .gap(px(8.))
+                .child(icon_tile(IconName::Cake, p.chip_bg, p.pink, 26.))
+                .child(
+                    div()
+                        .text_size(px(13.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(p.text)
+                        .child(format!("今日生日：{}", birthday.name)),
+                )
+                .into_any_element(),
+            None => h_flex()
+                .items_center()
+                .gap(px(8.))
+                .child(icon_tile(IconName::Cake, p.chip_bg, p.muted, 26.))
+                .child(muted_text("今日没有角色生日", p))
+                .into_any_element(),
+        }
+    }
+
+    fn render_activities_card(&self, p: Palette) -> AnyElement {
+        let mut count_text = String::new();
+        let mut body = v_flex().w_full().gap(px(8.));
+        match &self.daily_note.extras {
+            None => {
+                body = body.child(muted_text(
+                    if self.daily_note.extras_busy {
+                        "正在加载近期活动…"
+                    } else {
+                        "尚未加载近期活动，点击右上角「立即刷新」获取。"
+                    },
+                    p,
+                ));
+            }
+            Some(extras) => {
+                if extras.activities_error.is_none() && !extras.activities.is_empty() {
+                    count_text = format!("{} 个", extras.activities.len());
+                }
+                if let Some(error) = &extras.activities_error {
+                    body = body.child(
+                        div()
+                            .text_size(px(12.))
+                            .text_color(p.danger)
+                            .child(format!("近期活动加载失败: {error}")),
+                    );
+                } else if extras.activities.is_empty() {
+                    body = body.child(muted_text("暂无活动信息", p));
+                } else {
+                    for activity in &extras.activities {
+                        body = body.child(activity_row(activity, p));
+                    }
+                }
+            }
+        }
+        card(p)
+            .child(detail_header(
+                IconName::Megaphone,
+                "近期活动",
+                count_text,
+                p.accent2,
+                p,
+            ))
+            .child(body)
+            .into_any_element()
+    }
+
+    fn render_redeem_card(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
+        let today = chrono::Local::now().date_naive();
+        let active: Vec<&RedeemCode> = self
+            .daily_note
+            .redeem_codes
+            .iter()
+            .filter(|item| !redeem::is_expired(item, today))
+            .collect();
+        let region = if self.daily_note.redeem_oversea {
+            "国际服"
+        } else {
+            "国服"
+        };
+        let header_value = if active.is_empty() {
+            region.to_owned()
+        } else {
+            format!("{region} · {} 个", active.len())
+        };
+
+        let mut body = v_flex().w_full().gap(px(8.));
+        if !self.daily_note.redeem_status.is_empty() {
+            let color = if self.daily_note.redeem_busy {
+                p.muted
+            } else {
+                p.danger
+            };
+            body = body.child(
+                div()
+                    .text_size(px(12.))
+                    .text_color(color)
+                    .child(self.daily_note.redeem_status.clone()),
+            );
+        }
+        if active.is_empty() {
+            if self.daily_note.redeem_status.is_empty() {
+                body = body.child(muted_text("暂无有效兑换码", p));
+            }
+        } else {
+            for (index, item) in active.iter().enumerate() {
+                body = body.child(redeem_row(
+                    item,
+                    index,
+                    view,
+                    &self.daily_note.redeem_copied,
+                    p,
+                ));
+            }
+        }
+
+        card(p)
+            .child(detail_header(
+                IconName::Ticket,
+                "兑换码",
+                header_value,
+                p.orange,
+                p,
+            ))
+            .child(body)
+            .into_any_element()
+    }
+}
+
+fn material_item_chip(item: &MaterialItem, p: Palette) -> AnyElement {
+    v_flex()
+        .gap(px(2.))
+        .px(px(10.))
+        .py(px(7.))
+        .rounded(px(10.))
+        .bg(p.card_alt)
+        .border_1()
+        .border_color(p.border)
+        .child(
+            div()
+                .text_size(px(12.5))
+                .font_weight(FontWeight::SEMIBOLD)
+                .text_color(p.text)
+                .child(item.name.clone()),
+        )
+        .when(!item.domain.is_empty(), |el| {
+            el.child(
+                div()
+                    .text_size(px(11.))
+                    .text_color(p.faint)
+                    .child(item.domain.clone()),
+            )
+        })
+        .into_any_element()
+}
+
+fn activity_row(activity: &ActivityItem, p: Palette) -> AnyElement {
+    h_flex()
+        .w_full()
+        .items_center()
+        .gap(px(10.))
+        .px(px(12.))
+        .py(px(9.))
+        .rounded(px(10.))
+        .bg(p.card_alt)
+        .border_1()
+        .border_color(p.border)
+        .child(
+            v_flex()
+                .flex_1()
+                .min_w(px(0.))
+                .gap(px(2.))
+                .child(
+                    div()
+                        .text_size(px(13.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(p.text)
+                        .child(activity.title.clone()),
+                )
+                .when(!activity.subtitle.is_empty(), |el| {
+                    el.child(
+                        div()
+                            .text_size(px(11.))
+                            .text_color(p.muted)
+                            .child(activity.subtitle.clone()),
+                    )
+                }),
+        )
+        .when(!activity.time.is_empty(), |el| {
+            el.child(chip(activity.time.clone(), p.chip_bg, p.orange))
+        })
+        .into_any_element()
+}
+
+fn redeem_row(
+    item: &RedeemCode,
+    index: usize,
+    view: &Entity<AppView>,
+    copied: &str,
+    p: Palette,
+) -> AnyElement {
+    let today = chrono::Local::now().date_naive();
+    let validity = redeem::remaining_text(item, today);
+    let mut row = v_flex()
+        .w_full()
+        .gap(px(6.))
+        .px(px(12.))
+        .py(px(9.))
+        .rounded(px(10.))
+        .bg(p.card_alt)
+        .border_1()
+        .border_color(p.border);
+
+    let mut title_line = h_flex().items_center().gap(px(8.));
+    title_line = title_line.child(
+        div()
+            .flex_1()
+            .min_w(px(0.))
+            .text_size(px(13.))
+            .font_weight(FontWeight::SEMIBOLD)
+            .text_color(p.text)
+            .child(item.title.clone()),
+    );
+    if let Some(validity) = validity {
+        title_line = title_line.child(chip(validity, p.chip_bg, p.orange));
+    } else if !item.time.is_empty() {
+        title_line = title_line.child(chip(item.time.clone(), p.chip_bg, p.muted));
+    }
+    row = row.child(title_line);
+
+    let mut codes_row = h_flex().w_full().flex_wrap().gap(px(6.));
+    for (code_index, code) in item.codes.iter().enumerate() {
+        let is_copied = !copied.is_empty() && copied == *code;
+        let code_value = code.clone();
+        let view_copy = view.clone();
+        codes_row = codes_row.child(
+            h_flex()
+                .items_center()
+                .gap(px(4.))
+                .px(px(8.))
+                .py(px(3.))
+                .rounded(px(8.))
+                .bg(p.chip_bg)
+                .child(
+                    div()
+                        .text_size(px(12.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(p.accent_bright)
+                        .child(code.clone()),
+                )
+                .child(
+                    Button::new(format!("redeem-copy-{index}-{code_index}"))
+                        .label(if is_copied { "已复制" } else { "复制" })
+                        .icon(IconName::Copy)
+                        .ghost()
+                        .compact()
+                        .on_click(move |_, _, cx| {
+                            let code_value = code_value.clone();
+                            cx.write_to_clipboard(ClipboardItem::new_string(code_value.clone()));
+                            view_copy.update(cx, |this, cx| {
+                                this.daily_note.redeem_copied = code_value;
+                                cx.notify();
+                            });
+                        }),
+                ),
+        );
+    }
+    row = row.child(codes_row);
+    if !item.content.is_empty() {
+        row = row.child(
+            div()
+                .text_size(px(11.))
+                .text_color(p.faint)
+                .child(item.content.clone()),
+        );
+    }
+    row.into_any_element()
 }
 
 fn render_daily_note_content(note: &DailyNote, p: Palette) -> AnyElement {

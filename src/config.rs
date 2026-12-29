@@ -41,6 +41,8 @@ pub struct AppConfig {
     pub sign_in_last_failure: HashMap<String, i64>,
     /// 停留在实时便笺页面时自动定时刷新
     pub daily_note_auto_refresh: bool,
+    /// 上次已确认的兑换码指纹（用于检测新兑换码并在首页提示）
+    pub redeem_seen_fingerprint: String,
     /// 关闭主窗口时的默认操作：true 最小化到托盘，false 退出程序（未启用询问时生效）
     pub minimize_to_tray: bool,
     /// 关闭主窗口时弹出选项（最小化到托盘 / 退出程序）；勾选「不再提醒」后为 false
@@ -76,6 +78,7 @@ impl Default for AppConfig {
             sign_in_completed: HashMap::new(),
             sign_in_last_failure: HashMap::new(),
             daily_note_auto_refresh: true,
+            redeem_seen_fingerprint: String::new(),
             minimize_to_tray: true,
             close_prompt: true,
             install_dir: String::new(),

@@ -3,12 +3,14 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use gpui_kit::assets::IconName;
+use gpui_kit::component::button::{Button, ButtonVariants as _};
 use gpui_kit::component::{h_flex, v_flex};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
 use crate::gacha::metadata::Metadata;
 use crate::home::HomeData;
+use crate::redeem::{self, RedeemCode};
 use crate::win::game;
 use crate::win::game_install;
 use crate::win::game_update::{self, GameUpdateCheck, ProgressSnapshot};
@@ -76,6 +78,11 @@ pub(super) struct HomeState {
     /// 安装游戏状态与进度
     pub(super) install_action: bool,
     pub(super) install_progress: ProgressSnapshot,
+    /// 首页「新兑换码」提示（与已确认指纹不同且尚未关闭）
+    pub(super) new_redeem_codes: Vec<RedeemCode>,
+    pub(super) new_redeem_fingerprint: String,
+    pub(super) redeem_notice_checking: bool,
+    pub(super) redeem_notice_last_attempt: Option<Instant>,
 }
 
 impl Default for HomeState {
@@ -107,6 +114,10 @@ impl Default for HomeState {
             game_update_progress: ProgressSnapshot::default(),
             install_action: false,
             install_progress: ProgressSnapshot::default(),
+            new_redeem_codes: Vec::new(),
+            new_redeem_fingerprint: String::new(),
+            redeem_notice_checking: false,
+            redeem_notice_last_attempt: None,
         }
     }
 }
@@ -845,6 +856,207 @@ impl AppView {
             .into_any_element()
     }
 
+    /// 后台检查兑换码是否有更新，用于首页提示。
+    pub(super) fn check_redeem_notice(&mut self, cx: &mut Context<Self>) {
+        if self.home.redeem_notice_checking {
+            return;
+        }
+        self.home.redeem_notice_checking = true;
+        self.home.redeem_notice_last_attempt = Some(Instant::now());
+        let oversea = self.is_oversea_game();
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move { redeem::fetch(oversea) })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                this.home.redeem_notice_checking = false;
+                if let Ok(codes) = result {
+                    this.apply_redeem_codes(&codes);
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    /// 定时器调用：每 30 分钟检查一次是否有新兑换码。
+    pub(super) fn auto_check_redeem_notice(&mut self, cx: &mut Context<Self>) {
+        if self.home.redeem_notice_checking {
+            return;
+        }
+        let due = self
+            .home
+            .redeem_notice_last_attempt
+            .map(|last| last.elapsed() >= Duration::from_secs(30 * 60))
+            .unwrap_or(true);
+        if due {
+            self.check_redeem_notice(cx);
+        }
+    }
+
+    /// 根据最新拉取的兑换码更新首页提示。
+    pub(super) fn apply_redeem_codes(&mut self, codes: &[RedeemCode]) {
+        let today = chrono::Local::now().date_naive();
+        let active: Vec<RedeemCode> = codes
+            .iter()
+            .filter(|item| !redeem::is_expired(item, today))
+            .cloned()
+            .collect();
+        if active.is_empty() {
+            self.home.new_redeem_codes.clear();
+            self.home.new_redeem_fingerprint.clear();
+            return;
+        }
+        let fingerprint = redeem::fingerprint(&active);
+        if self.config.redeem_seen_fingerprint.is_empty() {
+            // 首次运行只记录基线，不把已有兑换码当成“新兑换码”提示
+            self.config.redeem_seen_fingerprint = fingerprint;
+            self.save_config();
+            self.home.new_redeem_codes.clear();
+            self.home.new_redeem_fingerprint.clear();
+            return;
+        }
+        if fingerprint == self.config.redeem_seen_fingerprint {
+            self.home.new_redeem_codes.clear();
+            self.home.new_redeem_fingerprint.clear();
+            return;
+        }
+        self.home.new_redeem_codes = active;
+        self.home.new_redeem_fingerprint = fingerprint;
+    }
+
+    /// 用户点击「知道了」或「查看详情」后，记录当前指纹并关闭首页提示。
+    pub(super) fn mark_redeem_notice_seen(&mut self) {
+        if !self.home.new_redeem_fingerprint.is_empty() {
+            self.config.redeem_seen_fingerprint = self.home.new_redeem_fingerprint.clone();
+            self.save_config();
+        }
+        self.home.new_redeem_codes.clear();
+        self.home.new_redeem_fingerprint.clear();
+    }
+
+    /// 主页左上角的新兑换码提示卡片。
+    fn render_home_redeem_notice_card(&self, view: &Entity<AppView>) -> Option<AnyElement> {
+        if self.home.new_redeem_codes.is_empty() {
+            return None;
+        }
+        let today = chrono::Local::now().date_naive();
+        let mut card = v_flex()
+            .w_full()
+            .rounded(px(10.))
+            .bg(rgba(0x0B132299))
+            .border_1()
+            .border_color(rgba(0xFFFFFF1F))
+            .p(px(14.))
+            .gap(px(8.))
+            .shadow(vec![
+                BoxShadow::new(px(0.), px(12.), rgba(0x00000080).into()).blur_radius(px(28.))
+            ]);
+
+        card = card.child(
+            h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(8.))
+                .child(icon_tile(
+                    IconName::Ticket,
+                    rgba(0xFFFFFF22),
+                    rgb(0xFFE3AE),
+                    30.,
+                ))
+                .child(
+                    div()
+                        .flex_1()
+                        .text_size(px(14.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(rgb(0xFFFFFF))
+                        .child("新兑换码"),
+                )
+                .child(chip(
+                    format!("{} 个", self.home.new_redeem_codes.len()),
+                    rgba(0xFFFFFF1F),
+                    rgba(0xFFFFFFB8),
+                )),
+        );
+
+        for item in self.home.new_redeem_codes.iter().take(3) {
+            let codes = item
+                .codes
+                .iter()
+                .take(3)
+                .cloned()
+                .collect::<Vec<_>>()
+                .join("  ");
+            let mut row = h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(8.))
+                .px(px(10.))
+                .py(px(6.))
+                .rounded(px(8.))
+                .bg(rgba(0xFFFFFF0F));
+            row = row.child(
+                div()
+                    .flex_1()
+                    .min_w(px(0.))
+                    .text_size(px(12.))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .text_color(rgba(0xFFFFFFE6))
+                    .child(codes),
+            );
+            if let Some(validity) = redeem::remaining_text(item, today) {
+                row = row.child(chip(validity, rgba(0xFFFFFF1F), rgb(0xFFE3AE)));
+            }
+            card = card.child(row);
+        }
+        if self.home.new_redeem_codes.len() > 3 {
+            card = card.child(
+                div()
+                    .text_size(px(11.))
+                    .text_color(rgba(0xFFFFFF99))
+                    .child(format!(
+                        "……以及另外 {} 个兑换码",
+                        self.home.new_redeem_codes.len() - 3
+                    )),
+            );
+        }
+
+        let view_detail = view.clone();
+        let view_dismiss = view.clone();
+        card = card.child(
+            h_flex()
+                .w_full()
+                .gap(px(8.))
+                .child(
+                    Button::new("home-redeem-view")
+                        .label("查看详情")
+                        .icon(IconName::ArrowRight)
+                        .outline()
+                        .compact()
+                        .on_click(move |_, _, cx| {
+                            view_detail.update(cx, |this, cx| {
+                                this.mark_redeem_notice_seen();
+                                this.enter_daily_note(cx);
+                                cx.notify();
+                            });
+                        }),
+                )
+                .child(
+                    Button::new("home-redeem-dismiss")
+                        .label("知道了")
+                        .ghost()
+                        .compact()
+                        .on_click(move |_, _, cx| {
+                            view_dismiss.update(cx, |this, cx| {
+                                this.mark_redeem_notice_seen();
+                                cx.notify();
+                            });
+                        }),
+                ),
+        );
+        Some(card.into_any_element())
+    }
+
     pub(super) fn render_home(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
         let hero = hero_info(&self.metadata);
         let mut root = v_flex().relative().size_full().overflow_hidden();
@@ -1044,6 +1256,9 @@ impl AppView {
             .overflow_y_scroll()
             .child(hero_block)
             .child(div().flex_1().min_h(px(10.)));
+        if let Some(card) = self.render_home_redeem_notice_card(view) {
+            left = left.child(card);
+        }
         if let Some(card) = self.render_home_game_update_card(view) {
             left = left.child(card);
         }
