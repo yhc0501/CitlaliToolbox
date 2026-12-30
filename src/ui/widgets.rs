@@ -1,4 +1,7 @@
+use std::time::Duration;
+
 use gpui_kit::assets::IconName;
+use gpui_kit::base::animation::{ease_in_out_cubic, ease_out_cubic, EffectTransition};
 use gpui_kit::component::button::Button;
 use gpui_kit::component::switch::Switch;
 use gpui_kit::component::{h_flex, v_flex, Icon, Sizable as _};
@@ -9,6 +12,51 @@ use crate::config::{AppConfig, LaunchSettings};
 
 use super::theme::{gradient, Palette};
 use super::AppView;
+
+/// 元素进入时的淡入 + 上滑动画。
+pub(super) fn animate_enter(
+    element: impl IntoElement + Styled + 'static,
+    id: impl Into<ElementId>,
+    offset_y: f32,
+    duration_ms: u64,
+) -> AnyElement {
+    EffectTransition::new(Duration::from_millis(duration_ms))
+        .ease(ease_out_cubic)
+        .slide_y(px(offset_y), px(0.))
+        .fade(0.0, 1.0)
+        .apply(element, id)
+        .into_any_element()
+}
+
+/// 仅淡入动画（用于遮罩层等不适合位移的元素）。
+pub(super) fn animate_fade(
+    element: impl IntoElement + Styled + 'static,
+    id: impl Into<ElementId>,
+    duration_ms: u64,
+) -> AnyElement {
+    EffectTransition::new(Duration::from_millis(duration_ms))
+        .ease(ease_out_cubic)
+        .fade(0.0, 1.0)
+        .apply(element, id)
+        .into_any_element()
+}
+
+/// 宽度过渡动画（用于侧边栏折叠/展开）。
+pub(super) fn animate_width(
+    element: impl IntoElement + Styled + 'static,
+    id: impl Into<ElementId>,
+    from: f32,
+    to: f32,
+    duration_ms: u64,
+) -> AnyElement {
+    element
+        .with_animation(
+            id,
+            Animation::new(Duration::from_millis(duration_ms)).with_easing(ease_in_out_cubic),
+            move |el, t| el.w(px(from + (to - from) * t)),
+        )
+        .into_any_element()
+}
 
 pub(super) fn icon(name: IconName, size: f32, color: Rgba) -> Icon {
     Icon::new(name).with_size(px(size)).text_color(color)

@@ -14,7 +14,7 @@ use crate::win::system;
 
 use super::theme::{gradient, mono_font, with_alpha, Palette};
 use super::widgets::*;
-use super::AppView;
+use super::{AppView, Page};
 
 /// 日志区最多展示的行数（从最新一行向前取）。
 const MAX_LOG_LINES: usize = 300;
@@ -39,6 +39,7 @@ pub(super) struct DiagnosticsState {
 impl AppView {
     /// 进入诊断页：忽略缓存立即重读。
     pub(super) fn enter_diagnostics(&mut self, cx: &mut Context<Self>) {
+        self.page = Page::Diagnostics;
         self.refresh_diagnostics(true);
         self.diagnostics.last_poll = Some(Instant::now());
         cx.notify();
@@ -155,11 +156,10 @@ impl AppView {
                         view_folder.update(cx, |this, cx| {
                             let dir = diagnostics::delivery_dir(&this.data_dir());
                             let _ = std::fs::create_dir_all(&dir);
-                            if let Err(error) =
-                                system::shell_open(&dir.to_string_lossy(), "", "")
-                            {
-                                this.notice = format!("打开日志目录失败: {error}");
-                            }
+                            // 打开资源管理器可能阻塞，放到后台线程避免卡住界面。
+                            std::thread::spawn(move || {
+                                let _ = system::shell_open(&dir.to_string_lossy(), "", "");
+                            });
                             cx.notify();
                         });
                     }),

@@ -9,7 +9,7 @@ use super::widgets::*;
 use super::{AppView, Page};
 
 impl AppView {
-    pub(super) fn render_sidebar(&self, view: &Entity<AppView>, p: Palette) -> Div {
+    pub(super) fn render_sidebar(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
         let collapsed = self.config.sidebar_collapsed;
         let transparent = self.page == Page::Home;
         let nav = move |label: &'static str,
@@ -25,8 +25,7 @@ impl AppView {
                 .w_full()
                 .items_center()
                 .gap(px(10.))
-                .when(collapsed, |el| el.justify_center().px(px(0.)).py(px(11.)))
-                .when(!collapsed, |el| el.px(px(12.)).py(px(10.)))
+                .py(px(10.))
                 .rounded(px(12.))
                 .cursor_pointer()
                 .when(active, |el| {
@@ -67,11 +66,17 @@ impl AppView {
                         cx.notify();
                     });
                 })
-                .child(icon(
-                    icon_name,
-                    if collapsed { 18. } else { 17. },
-                    if active { p.accent_bright } else { p.muted },
-                ))
+                .child(
+                    h_flex()
+                        .w(px(40.))
+                        .flex_shrink_0()
+                        .justify_center()
+                        .child(icon(
+                            icon_name,
+                            18.,
+                            if active { p.accent_bright } else { p.muted },
+                        )),
+                )
                 .when(!collapsed, |el| {
                     el.child(
                         div()
@@ -117,7 +122,7 @@ impl AppView {
                 )
         } else {
             h_flex()
-                .w_full()
+                .w(px(188.))
                 .items_center()
                 .pt(px(8.))
                 .pb(px(10.))
@@ -126,7 +131,7 @@ impl AppView {
                         .h(px(38.))
                         .items_center()
                         .gap(px(10.))
-                        .px(px(6.))
+                        .px(px(1.))
                         .child(
                             h_flex()
                                 .size(px(38.))
@@ -172,6 +177,7 @@ impl AppView {
             .on_click(move |_, _, cx| {
                 view_toggle.update(cx, |this, cx| {
                     this.config.sidebar_collapsed = !this.config.sidebar_collapsed;
+                    this.sidebar_toggle_seq = this.sidebar_toggle_seq.wrapping_add(1);
                     this.save_config();
                     cx.notify();
                 });
@@ -189,7 +195,7 @@ impl AppView {
                 .child(toggle_button)
         } else {
             h_flex()
-                .w_full()
+                .w(px(188.))
                 .items_center()
                 .gap(px(4.))
                 .pb(px(8.))
@@ -213,6 +219,7 @@ impl AppView {
             .w(if collapsed { px(64.) } else { px(212.) })
             .flex_shrink_0()
             .h_full()
+            .overflow_hidden()
             .bg(if transparent {
                 with_alpha(p.sidebar, 0.58)
             } else {
@@ -224,7 +231,7 @@ impl AppView {
             } else {
                 p.border
             })
-            .px(if collapsed { px(8.) } else { px(12.) })
+            .px(px(12.))
             .pt(px(8.))
             .pb(if collapsed { px(8.) } else { px(12.) })
             .gap(px(4.))
@@ -279,7 +286,8 @@ impl AppView {
         if !collapsed {
             sidebar = sidebar.child(
                 v_flex()
-                    .w_full()
+                    .w(px(188.))
+                    .flex_shrink_0()
                     .gap(px(6.))
                     .p(px(12.))
                     .mb(px(8.))
@@ -349,7 +357,7 @@ impl AppView {
                 })
                 .icon(if dark { IconName::Sun } else { IconName::Moon })
                 .ghost()
-                .w_full()
+                .w(px(188.))
                 .on_click(move |_, window, cx| {
                     view_theme.update(cx, |this, cx| this.toggle_theme(window, cx));
                 })
@@ -363,7 +371,18 @@ impl AppView {
                 .text_color(p.faint)
                 .child(format!("v{}", env!("CARGO_PKG_VERSION"))),
         );
-        sidebar
+        if self.sidebar_toggle_seq == 0 {
+            sidebar.into_any_element()
+        } else {
+            let (from, to) = if collapsed { (212.0, 64.0) } else { (64.0, 212.0) };
+            animate_width(
+                sidebar,
+                ("sidebar-width", self.sidebar_toggle_seq as usize),
+                from,
+                to,
+                200,
+            )
+        }
     }
 
     pub(super) fn render_status_bar(&self, p: Palette) -> Div {

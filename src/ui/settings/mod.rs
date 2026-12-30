@@ -786,7 +786,9 @@ impl AppView {
                                             .ghost()
                                             .on_click(move |_, _, _| {
                                                 let dir = dir_for_open.to_string_lossy().into_owned();
-                                                let _ = system::shell_open(&dir, "", "");
+                                                std::thread::spawn(move || {
+                                                    let _ = system::shell_open(&dir, "", "");
+                                                });
                                             }),
                                     )
                                     .child(
