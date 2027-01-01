@@ -191,6 +191,27 @@ impl AppView {
                     )),
             );
             if s.use_hoyolab_account {
+                if !user.has_stoken() {
+                    el = el.child(
+                        h_flex()
+                            .w_full()
+                            .items_center()
+                            .gap(px(7.))
+                            .px(px(10.))
+                            .py(px(8.))
+                            .rounded(px(10.))
+                            .bg(p.orange_soft)
+                            .child(icon(IconName::TriangleAlert, 13., p.orange))
+                            .child(
+                                div()
+                                    .flex_1()
+                                    .min_w(px(0.))
+                                    .text_size(px(12.))
+                                    .text_color(p.orange)
+                                    .child("当前账号缺少 SToken（网页登录不会提供），无法自动登录游戏。请在「祈愿记录 → 米游社账号」中使用「米游社扫码登录」重新登录。"),
+                            ),
+                    );
+                }
                 let target_oversea = game::scheme_by_id(s.scheme.trim())
                     .map(|scheme| scheme.is_oversea)
                     .or_else(|| self.launch.game_info.as_ref().map(|info| info.is_oversea));

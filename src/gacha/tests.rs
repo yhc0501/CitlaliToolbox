@@ -18,12 +18,23 @@ fn temp_db_path(name: &str) -> std::path::PathBuf {
 #[test]
 fn metadata_loads_bundled_json() {
     let metadata = Metadata::load_bundled().expect("内置元数据应能加载");
-    assert!(metadata.items.len() > 100, "角色/武器数量过少: {}", metadata.items.len());
+    assert!(
+        metadata.items.len() > 100,
+        "角色/武器数量过少: {}",
+        metadata.items.len()
+    );
     assert!(!metadata.gacha_events.is_empty(), "卡池事件为空");
     assert!(metadata.avatar_names.len() > 50);
     assert!(metadata.weapon_names.len() > 50);
-    assert!(metadata.avatar_names.contains_key("胡桃") || metadata.avatar_names.contains_key("神里绫华"));
-    let orange = metadata.items.values().filter(|item| item.quality == 5).count();
+    assert!(
+        metadata.avatar_names.contains_key("胡桃")
+            || metadata.avatar_names.contains_key("神里绫华")
+    );
+    let orange = metadata
+        .items
+        .values()
+        .filter(|item| item.quality == 5)
+        .count();
     assert!(orange > 20, "五星物品数量异常: {orange}");
 }
 
@@ -71,7 +82,10 @@ fn uigf_roundtrip_import_export() {
     assert_eq!(items.len(), 2);
     assert_eq!(items[0].item_id, avatar.id);
     assert_eq!(items[0].query_type, 301);
-    assert_eq!(items[0].time, Utc.with_ymd_and_hms(2024, 1, 1, 2, 0, 0).unwrap());
+    assert_eq!(
+        items[0].time,
+        Utc.with_ymd_and_hms(2024, 1, 1, 2, 0, 0).unwrap()
+    );
 
     let exported = uigf::export_uigf_v4(&db, &metadata, &["100000001".to_owned()]).unwrap();
     let value: serde_json::Value = serde_json::from_str(&exported).unwrap();
@@ -141,12 +155,63 @@ fn statistics_basic_pity() {
     assert_eq!(stats.avatar.summaries.len(), 1);
     assert_eq!(stats.avatar.summaries[0].last_pull, 10);
     assert_eq!(stats.avatar.summaries[0].name, orange_avatar.name);
+    // 四星记录也会被保留下来，用于柱状图的「展示四星」开关。
+    assert_eq!(stats.avatar.four_stars.len(), 1);
+    assert_eq!(stats.avatar.four_stars[0].last_pull, 5);
+    assert!(stats.avatar.period().contains(" ~ "));
 
     // 所有物品都属于 301 卡池，其他卡池为空
     assert_eq!(stats.weapon.total, 0);
     assert_eq!(stats.standard.total, 0);
     assert_eq!(stats.orange_avatars.len(), 1);
     assert_eq!(stats.orange_avatars[0].count, 1);
+}
+
+#[test]
+fn five_star_resets_four_star_pity() {
+    let metadata = Metadata::load_bundled().unwrap();
+    let orange = metadata
+        .avatar_names
+        .values()
+        .find(|item| item.quality == 5)
+        .cloned()
+        .unwrap();
+    let purple = metadata
+        .weapon_names
+        .values()
+        .find(|item| item.quality == 4)
+        .cloned()
+        .unwrap();
+    let blue = metadata
+        .weapon_names
+        .values()
+        .find(|item| item.quality == 3)
+        .cloned()
+        .unwrap();
+    let archive_id = "archive-1".to_owned();
+    let start = Utc.with_ymd_and_hms(2024, 1, 1, 0, 0, 0).unwrap();
+    let make = |index: i64, item_id: u32| GachaItem {
+        inner_id: format!("item-{index}"),
+        archive_id: archive_id.clone(),
+        gacha_type: 301,
+        query_type: 301,
+        item_id,
+        time: start + chrono::Duration::minutes(index),
+        id: 1000 + index,
+    };
+    // 五星先出，随后两抽三星，再出四星：四星垫抽应为 3 而不是 4。
+    let items = vec![
+        make(0, orange.id),
+        make(1, blue.id),
+        make(2, blue.id),
+        make(3, purple.id),
+    ];
+
+    let stats = stats::compute(&metadata, &items);
+    assert_eq!(stats.avatar.four_stars.len(), 1);
+    assert_eq!(stats.avatar.four_stars[0].last_pull, 3);
+    assert_eq!(stats.avatar.avg_purple, 3.0);
+    assert_eq!(stats.avatar.last_purple, 0);
 }
 
 #[test]
@@ -203,8 +268,5 @@ fn up_classification_handles_collapsed_banner_and_time_skew() {
         "开池时间前的容差窗口应生效"
     );
     // 常驻五星（七七）不应被误判为 UP
-    assert_eq!(
-        metadata.is_up_orange(301, inside, 10000035),
-        Some(false)
-    );
+    assert_eq!(metadata.is_up_orange(301, inside, 10000035), Some(false));
 }

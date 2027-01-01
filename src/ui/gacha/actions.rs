@@ -79,6 +79,7 @@ impl AppView {
         }
         let Some(info) = self.launch.game_info.clone() else {
             self.notice = "请先设置有效的游戏路径".to_owned();
+            cx.notify();
             return;
         };
         let data_dir = self.data_dir();
@@ -121,6 +122,7 @@ impl AppView {
         }
         if url.trim().is_empty() {
             self.notice = "请先粘贴祈愿历史记录页面的链接".to_owned();
+            cx.notify();
             return;
         }
         let data_dir = self.data_dir();
@@ -207,6 +209,7 @@ impl AppView {
         }
         if self.gacha.archives.is_empty() {
             self.notice = "没有可导出的祈愿档案，请先刷新或导入记录".to_owned();
+            cx.notify();
             return;
         }
         let data_dir = self.data_dir();
@@ -265,143 +268,304 @@ impl AppView {
         let view_manual_refresh = view.clone();
         let view_webcache = view.clone();
         let view_stoken = view.clone();
-        let view_import = view.clone();
-        let view_export = view.clone();
         let view_agg = view.clone();
+        let view_account = view.clone();
+        let view_prev = view.clone();
+        let view_next = view.clone();
+        let view_delete = view.clone();
         let stoken_ready = self
             .config
             .selected_role()
             .map(|role| !role.is_oversea())
             .unwrap_or(false);
+        let archives: Vec<String> = self
+            .gacha
+            .archives
+            .iter()
+            .map(|archive| archive.uid.clone())
+            .collect();
+        let current_uid = self
+            .gacha
+            .selected_uid
+            .clone()
+            .or_else(|| archives.first().cloned());
+        let uid_label = current_uid
+            .clone()
+            .unwrap_or_else(|| "未选择档案".to_owned());
+        let total_pulls = self.gacha.statistics.total_pulls;
+
+        let prev_archives = archives.clone();
+        let next_archives = archives.clone();
+        let delete_uid = current_uid.clone();
 
         card(p)
-        .child(
-            h_flex()
-                .w_full()
-                .items_center()
-                .gap(px(12.))
-                .child(icon_tile(IconName::RefreshCw, p.accent_soft, p.accent_bright, 36.))
-                .child(
-                    v_flex()
-                        .gap(px(2.))
-                        .flex_1()
-                        .min_w(px(0.))
-                        .child(title("刷新与数据来源", p))
-                        .child(muted_text(
-                            "请先在游戏内打开一次「祈愿历史记录」页面；链接失效后重新打开一次即可。",
-                            p,
-                        )),
-                ),
-        )
-        .child(
-            h_flex()
-                .gap(px(8.))
-                .flex_wrap()
-                .items_center()
-                .child(
-                    Button::new("gacha-webcache")
-                        .label("从游戏内刷新")
-                        .icon(IconName::RefreshCw)
-                        .primary()
-                        .disabled(self.gacha.refreshing || self.launch.game_info.is_none())
-                        .on_click(move |_, _, cx| {
-                            view_webcache.update(cx, |this, cx| this.refresh_webcache(cx));
-                        }),
-                )
-                .child(
-                    Button::new("gacha-stoken")
-                        .label("使用米游社账号刷新")
-                        .icon(IconName::UserRound)
-                        .outline()
-                        .disabled(self.gacha.refreshing || !stoken_ready)
-                        .on_click(move |_, _, cx| {
-                            view_stoken.update(cx, |this, cx| this.refresh_stoken(cx));
-                        }),
-                )
-                .child(
-                    Button::new("gacha-manual-toggle")
-                        .label(if self.gacha.show_manual { "收起链接输入" } else { "手动填写链接" })
-                        .icon(IconName::Link)
-                        .outline()
-                        .on_click(move |_, _, cx| {
-                            view_manual_toggle.update(cx, |this, cx| {
-                                this.gacha.show_manual = !this.gacha.show_manual;
-                                cx.notify();
-                            });
-                        }),
-                )
-                .child(div().w(px(1.)).h(px(22.)).bg(p.border))
-                .child(
-                    Button::new("gacha-import-bottom")
-                        .label("导入记录")
-                        .icon(IconName::Download)
-                        .outline()
-                        .disabled(self.gacha.refreshing)
-                        .on_click(move |_, _, cx| {
-                            view_import.update(cx, |this, cx| this.import_uigf(cx));
-                        }),
-                )
-                .child(
-                    Button::new("gacha-export-bottom")
-                        .label("导出记录")
-                        .icon(IconName::Upload)
-                        .outline()
-                        .disabled(self.gacha.refreshing || self.gacha.archives.is_empty())
-                        .on_click(move |_, _, cx| {
-                            view_export.update(cx, |this, cx| this.export_uigf(cx));
-                        }),
-                )
-                .child(div().w(px(1.)).h(px(22.)).bg(p.border))
-                .child(
-                    Button::new("gacha-agg")
-                        .label(if self.gacha.aggressive { "刷新方式：完整刷新（较慢）" } else { "刷新方式：仅新增记录" })
-                        .icon(IconName::SlidersHorizontal)
-                        .ghost()
-                        .on_click(move |_, _, cx| {
-                            view_agg.update(cx, |this, cx| {
-                                this.gacha.aggressive = !this.gacha.aggressive;
-                                cx.notify();
-                            });
-                        }),
-                ),
-        )
-        .when(self.gacha.show_manual, |el| {
-            el.child(
+            .p(px(12.))
+            .gap(px(8.))
+            .child(
                 h_flex()
                     .w_full()
-                    .gap(px(8.))
                     .items_center()
-                    .p(px(8.))
-                    .rounded(px(12.))
-                    .bg(p.card_alt)
-                    .border_1()
-                    .border_color(p.border)
-                    .child(div().flex_1().min_w(px(0.)).child(Input::new(&self.gacha.manual_input).w_full()))
+                    .justify_between()
+                    .gap(px(10.))
+                    .flex_wrap()
                     .child(
-                        Button::new("gacha-manual-refresh")
-                            .label("开始刷新")
-                            .primary()
-                            .disabled(self.gacha.refreshing)
-                            .on_click(move |_, _, cx| {
-                                let url = view_manual_refresh.read(cx).gacha.manual_input.read(cx).value().to_string();
-                                view_manual_refresh.update(cx, |this, cx| this.refresh_manual(url, cx));
-                            }),
+                        h_flex()
+                            .items_center()
+                            .gap(px(6.))
+                            .child(icon_tile(
+                                IconName::UserRound,
+                                p.accent_soft,
+                                p.accent_bright,
+                                30.,
+                            ))
+                            .child(
+                                v_flex()
+                                    .gap(px(0.))
+                                    .child(
+                                        div()
+                                            .text_size(px(10.5))
+                                            .text_color(p.faint)
+                                            .child("当前 UID"),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_size(px(15.))
+                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(p.text)
+                                            .child(uid_label),
+                                    ),
+                            )
+                            .child(
+                                Button::new("uid-prev")
+                                    .icon(IconName::ChevronLeft)
+                                    .ghost()
+                                    .compact()
+                                    .tooltip("上一个档案")
+                                    .disabled(prev_archives.len() <= 1)
+                                    .on_click(move |_, _, cx| {
+                                        view_prev.update(cx, |this, cx| {
+                                            if prev_archives.is_empty() {
+                                                return;
+                                            }
+                                            let current =
+                                                this.gacha.selected_uid.clone().unwrap_or_default();
+                                            let idx = prev_archives
+                                                .iter()
+                                                .position(|item| *item == current)
+                                                .unwrap_or(0);
+                                            let next = &prev_archives[(idx + prev_archives.len()
+                                                - 1)
+                                                % prev_archives.len()];
+                                            this.select_archive(next);
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .child(
+                                Button::new("uid-next")
+                                    .icon(IconName::ChevronRight)
+                                    .ghost()
+                                    .compact()
+                                    .tooltip("下一个档案")
+                                    .disabled(next_archives.len() <= 1)
+                                    .on_click(move |_, _, cx| {
+                                        view_next.update(cx, |this, cx| {
+                                            if next_archives.is_empty() {
+                                                return;
+                                            }
+                                            let current =
+                                                this.gacha.selected_uid.clone().unwrap_or_default();
+                                            let idx = next_archives
+                                                .iter()
+                                                .position(|item| *item == current)
+                                                .unwrap_or(0);
+                                            let next =
+                                                &next_archives[(idx + 1) % next_archives.len()];
+                                            this.select_archive(next);
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .child(
+                                Button::new("uid-delete")
+                                    .icon(IconName::Trash)
+                                    .ghost()
+                                    .compact()
+                                    .tooltip("删除当前档案")
+                                    .disabled(delete_uid.is_none())
+                                    .on_click(move |_, _, cx| {
+                                        let Some(uid) = delete_uid.clone() else {
+                                            return;
+                                        };
+                                        let data_dir = view_delete.read(cx).data_dir();
+                                        if let Ok(db) =
+                                            Database::open(&paths::database_path(&data_dir))
+                                        {
+                                            if let Ok(Some(archive)) = db.archive_by_uid(&uid) {
+                                                let _ = db.delete_archive(&archive.inner_id);
+                                            }
+                                        }
+                                        view_delete.update(cx, |this, cx| {
+                                            this.gacha.selected_uid = None;
+                                            this.reload_gacha();
+                                            this.notice = format!("已删除 UID {uid} 的祈愿档案");
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .child(div().w(px(1.)).h(px(24.)).bg(p.border))
+                            .child(
+                                v_flex()
+                                    .items_end()
+                                    .gap(px(0.))
+                                    .child(
+                                        div()
+                                            .text_size(px(10.5))
+                                            .text_color(p.faint)
+                                            .child("记录总数"),
+                                    )
+                                    .child(
+                                        div()
+                                            .text_size(px(14.))
+                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(p.accent2)
+                                            .child(format!("{total_pulls} 抽")),
+                                    ),
+                            ),
+                    )
+                    .child(
+                        h_flex()
+                            .flex_wrap()
+                            .items_center()
+                            .gap(px(6.))
+                            .child(
+                                Button::new("gacha-webcache")
+                                    .label("从游戏内刷新")
+                                    .icon(IconName::RefreshCw)
+                                    .primary()
+                                    .disabled(
+                                        self.gacha.refreshing || self.launch.game_info.is_none(),
+                                    )
+                                    .on_click(move |_, _, cx| {
+                                        view_webcache
+                                            .update(cx, |this, cx| this.refresh_webcache(cx));
+                                    }),
+                            )
+                            .child(
+                                Button::new("gacha-stoken")
+                                    .label("米游社刷新")
+                                    .icon(IconName::UserRound)
+                                    .outline()
+                                    .disabled(self.gacha.refreshing || !stoken_ready)
+                                    .on_click(move |_, _, cx| {
+                                        view_stoken.update(cx, |this, cx| this.refresh_stoken(cx));
+                                    }),
+                            )
+                            .child(
+                                Button::new("gacha-manual-toggle")
+                                    .label(if self.gacha.show_manual {
+                                        "收起链接"
+                                    } else {
+                                        "手动链接"
+                                    })
+                                    .icon(IconName::Link)
+                                    .outline()
+                                    .on_click(move |_, _, cx| {
+                                        view_manual_toggle.update(cx, |this, cx| {
+                                            this.gacha.show_manual = !this.gacha.show_manual;
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .child(
+                                Button::new("gacha-agg")
+                                    .label(if self.gacha.aggressive {
+                                        "完整刷新"
+                                    } else {
+                                        "仅新增"
+                                    })
+                                    .icon(IconName::SlidersHorizontal)
+                                    .ghost()
+                                    .tooltip("切换刷新方式：仅新增记录 / 完整刷新（较慢）")
+                                    .on_click(move |_, _, cx| {
+                                        view_agg.update(cx, |this, cx| {
+                                            this.gacha.aggressive = !this.gacha.aggressive;
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .child(
+                                Button::new("gacha-account-toggle")
+                                    .label(if self.gacha.show_account {
+                                        "收起账号"
+                                    } else {
+                                        "米游社账号"
+                                    })
+                                    .icon(IconName::UserRound)
+                                    .ghost()
+                                    .on_click(move |_, _, cx| {
+                                        view_account.update(cx, |this, cx| {
+                                            this.gacha.show_account = !this.gacha.show_account;
+                                            cx.notify();
+                                        });
+                                    }),
+                            ),
                     ),
             )
-        })
-        .when(!self.gacha.status.is_empty(), |el| {
-            el.child(
-                h_flex()
-                    .items_center()
-                    .gap(px(8.))
-                    .px(px(10.))
-                    .py(px(8.))
-                    .rounded(px(10.))
-                    .bg(p.accent_soft)
-                    .child(icon(IconName::Info, 13., p.accent_bright))
-                    .child(div().text_size(px(12.)).text_color(p.accent_bright).child(self.gacha.status.clone())),
-            )
-        })
-        .into_any_element()
+            .when(self.gacha.show_manual, |el| {
+                el.child(
+                    h_flex()
+                        .w_full()
+                        .gap(px(8.))
+                        .items_center()
+                        .p(px(8.))
+                        .rounded(px(12.))
+                        .bg(p.card_alt)
+                        .border_1()
+                        .border_color(p.border)
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w(px(0.))
+                                .child(Input::new(&self.gacha.manual_input).w_full()),
+                        )
+                        .child(
+                            Button::new("gacha-manual-refresh")
+                                .label("开始刷新")
+                                .primary()
+                                .disabled(self.gacha.refreshing)
+                                .on_click(move |_, _, cx| {
+                                    let url = view_manual_refresh
+                                        .read(cx)
+                                        .gacha
+                                        .manual_input
+                                        .read(cx)
+                                        .value()
+                                        .to_string();
+                                    view_manual_refresh
+                                        .update(cx, |this, cx| this.refresh_manual(url, cx));
+                                }),
+                        ),
+                )
+            })
+            .when(!self.gacha.status.is_empty(), |el| {
+                el.child(
+                    h_flex()
+                        .items_center()
+                        .gap(px(8.))
+                        .px(px(10.))
+                        .py(px(8.))
+                        .rounded(px(10.))
+                        .bg(p.accent_soft)
+                        .child(icon(IconName::Info, 13., p.accent_bright))
+                        .child(
+                            div()
+                                .text_size(px(12.))
+                                .text_color(p.accent_bright)
+                                .child(self.gacha.status.clone()),
+                        ),
+                )
+            })
+            .into_any_element()
     }
 }

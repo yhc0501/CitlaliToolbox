@@ -243,6 +243,19 @@ fn check_retcode(value: &Value) -> Result<&Value> {
     Ok(value.get("data").unwrap_or(&Value::Null))
 }
 
+fn auth_ticket_error(value: &Value) -> anyhow::Error {
+    let retcode = value.get("retcode").and_then(Value::as_i64).unwrap_or(-1);
+    let message = value
+        .get("message")
+        .and_then(Value::as_str)
+        .unwrap_or("未知错误");
+    if matches!(retcode, -100 | 10001) {
+        anyhow!("米游社登录状态已失效（{message}，retcode={retcode}），请重新使用「米游社扫码登录」登录账号")
+    } else {
+        anyhow!("米游社返回错误: {message} (retcode={retcode})")
+    }
+}
+
 fn json_text(value: Option<&Value>) -> String {
     match value {
         Some(Value::String(text)) => text.clone(),
@@ -556,6 +569,9 @@ pub fn gacha_query_for_role(user: &HostedUser, role: &GameRole) -> Result<GachaQ
 
 /// 创建 `login_auth_ticket`，用于启动游戏时免手动登录。
 pub fn create_auth_ticket(user: &HostedUser, role: &GameRole) -> Result<String> {
+    if !user.has_stoken() {
+        bail!("当前米游社账号缺少 SToken，无法创建游戏登录凭据。请到「米游社账号」使用「米游社扫码登录」重新登录（网页登录与不含 stoken 的 Cookie 登录不提供该凭据）");
+    }
     if role.is_oversea() {
         let body = serde_json::json!({
             "biz_name": "hk4e_global",
@@ -568,11 +584,16 @@ pub fn create_auth_ticket(user: &HostedUser, role: &GameRole) -> Result<String> 
             ("Accept", "application/json"),
             ("x-rpc-app_id", "ddxf6vlr1reo"),
             ("x-rpc-client_type", "3"),
+            ("x-rpc-game_biz", "hyp_global"),
             ("x-rpc-device_id", device_id_53()),
         ];
         let value = request_json("POST", ENDPOINT_AUTH_TICKET_OS, &headers, Some(&body))
             .context("获取游戏登录凭据失败")?;
-        let data = check_retcode(&value).context("获取游戏登录凭据失败")?;
+        let retcode = value.get("retcode").and_then(Value::as_i64).unwrap_or(-1);
+        if retcode != 0 {
+            return Err(auth_ticket_error(&value)).context("获取游戏登录凭据失败");
+        }
+        let data = value.get("data").unwrap_or(&Value::Null);
         let ticket = json_text(data.get("ticket"));
         if ticket.is_empty() {
             bail!("获取游戏登录凭据失败，请重新登录米游社账号");
@@ -597,11 +618,21 @@ pub fn create_auth_ticket(user: &HostedUser, role: &GameRole) -> Result<String> 
         ("Accept", "application/json"),
         ("x-rpc-app_id", "ddxf5dufpuyo"),
         ("x-rpc-client_type", "3"),
+        ("x-rpc-game_biz", "hyp_cn"),
+        ("x-rpc-sdk_version", "2.55.2"),
+        ("x-rpc-device_id", device_id_53()),
+        ("x-rpc-device_model", "x86_64"),
+        ("x-rpc-device_os", "Windows 11 Version 2009"),
+        ("x-rpc-language", "zh-cn"),
         ("Cookie", cookie.as_str()),
     ];
     let value = request_json("POST", ENDPOINT_AUTH_TICKET_CN, &headers, Some(&body))
         .context("获取游戏登录凭据失败")?;
-    let data = check_retcode(&value).context("获取游戏登录凭据失败")?;
+    let retcode = value.get("retcode").and_then(Value::as_i64).unwrap_or(-1);
+    if retcode != 0 {
+        return Err(auth_ticket_error(&value)).context("获取游戏登录凭据失败");
+    }
+    let data = value.get("data").unwrap_or(&Value::Null);
     let ticket = json_text(data.get("ticket"));
     if ticket.is_empty() {
         bail!("获取游戏登录凭据失败，请重新登录米游社账号");

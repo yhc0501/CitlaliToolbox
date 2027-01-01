@@ -11,6 +11,8 @@ use crate::gacha::metadata::Metadata;
 pub struct SummaryItem {
     pub item_id: u32,
     pub name: String,
+    /// 元数据中的图标名（如 `UI_AvatarIcon_Ayaka`）
+    pub icon: String,
     pub quality: u8,
     pub is_up: bool,
     /// 距上一次五星的抽数
@@ -41,7 +43,13 @@ pub struct WishSummary {
     pub avg_orange: f64,
     pub avg_up_orange: f64,
     pub avg_purple: f64,
+    /// 五星记录（最新在前）
     pub summaries: Vec<SummaryItem>,
+    /// 四星记录（最新在前），在柱状图视图中按开关展示
+    pub four_stars: Vec<SummaryItem>,
+    /// 该卡池最早 / 最晚一条记录的时间
+    pub from: Option<DateTime<Utc>>,
+    pub to: Option<DateTime<Utc>>,
 }
 
 impl WishSummary {
@@ -49,12 +57,17 @@ impl WishSummary {
         self.total > 0
     }
 
+    /// 当期 UP 五星数量。
+    pub fn up_count(&self) -> i32 {
+        self.summaries.iter().filter(|item| item.is_up).count() as i32
+    }
+
     pub fn period(&self) -> String {
-        match self.summaries.first().zip(self.summaries.last()) {
-            Some((first, last)) => format!(
+        match self.from.zip(self.to) {
+            Some((from, to)) => format!(
                 "{} ~ {}",
-                last.time.with_timezone(&chrono::Local).format("%Y-%m-%d"),
-                first.time.with_timezone(&chrono::Local).format("%Y-%m-%d")
+                from.with_timezone(&chrono::Local).format("%Y-%m-%d"),
+                to.with_timezone(&chrono::Local).format("%Y-%m-%d")
             ),
             None => String::new(),
         }
@@ -226,6 +239,11 @@ fn summarize(
             continue;
         };
 
+        if summary.from.is_none() {
+            summary.from = Some(item.time);
+        }
+        summary.to = Some(item.time);
+
         last_orange += 1;
         last_purple += 1;
         last_blue += 1;
@@ -262,6 +280,7 @@ fn summarize(
                 summary.summaries.push(SummaryItem {
                     item_id: item.item_id,
                     name: info.name.clone(),
+                    icon: info.icon.clone(),
                     quality: info.quality,
                     is_up,
                     last_pull: last_orange,
@@ -270,10 +289,22 @@ fn summarize(
                 });
 
                 last_orange = 0;
+                // 五星同样会重置四星保底计数，否则后续四星的实际抽数会多算 1 抽。
+                last_purple = 0;
                 summary.orange += 1;
             }
             4 => {
                 purple_pulls.push(last_purple);
+                summary.four_stars.push(SummaryItem {
+                    item_id: item.item_id,
+                    name: info.name.clone(),
+                    icon: info.icon.clone(),
+                    quality: info.quality,
+                    is_up: false,
+                    last_pull: last_purple,
+                    total_cycle_pull: 0,
+                    time: item.time,
+                });
                 last_purple = 0;
                 summary.purple += 1;
             }
@@ -306,6 +337,7 @@ fn summarize(
     }
 
     summary.summaries.reverse();
+    summary.four_stars.reverse();
     summary
 }
 

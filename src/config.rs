@@ -374,6 +374,16 @@ pub struct HostedUser {
     pub roles: Vec<GameRole>,
 }
 
+impl HostedUser {
+    /// 是否持有可用于签发游戏登录票据的 SToken。
+    ///
+    /// 米游社扫码登录与含 `stoken` 的 Cookie 登录会保存 SToken；网页登录只返回
+    /// `cookie_token`/`ltoken`，无法用于创建 `login_auth_ticket`。
+    pub fn has_stoken(&self) -> bool {
+        !self.stoken.trim().is_empty()
+    }
+}
+
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct GameRole {

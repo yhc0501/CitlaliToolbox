@@ -63,12 +63,17 @@ impl AppView {
     fn apply_user_login(&mut self, user: HostedUser, cx: &mut Context<Self>) {
         let nickname = user.nickname.clone();
         let role_count = user.roles.len();
+        let has_stoken = user.has_stoken();
         self.config.upsert_user(user);
         self.account.qr_login = None;
         self.account.login_busy = false;
         self.account.show_cookie_input = false;
         self.account.login_status = if role_count == 0 {
             format!("已登录米游社账号：{nickname}（该账号下未找到原神角色）")
+        } else if !has_stoken {
+            format!(
+                "已登录米游社账号：{nickname}（当前登录方式未提供 SToken，无法使用启动游戏自动登录；如需自动登录请使用「米游社扫码登录」重新登录）"
+            )
         } else {
             format!("已登录米游社账号：{nickname}")
         };

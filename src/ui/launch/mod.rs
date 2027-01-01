@@ -395,6 +395,10 @@ impl AppView {
                 self.notice = "所选米游社账号下没有可用的原神角色".to_owned();
                 return;
             };
+            if !user.has_stoken() {
+                self.notice = "当前米游社账号缺少 SToken，无法自动登录游戏。请到「米游社账号」使用「米游社扫码登录」重新登录后再启动（网页登录不提供该凭据）".to_owned();
+                return;
+            }
             if role.is_oversea() != target_oversea {
                 self.notice = "所选米游社角色与当前区服不匹配，请切换角色或区服".to_owned();
                 return;
@@ -466,7 +470,7 @@ impl AppView {
                         this.notice = "游戏已启动".to_owned();
                     }
                     Err(error) => {
-                        this.notice = format!("启动失败: {error}");
+                        this.notice = format!("启动失败: {error:#}");
                     }
                 }
                 this.home.game_update = None;

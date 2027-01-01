@@ -113,7 +113,13 @@ impl AppView {
                     .gap(px(10.))
                     .px(px(10.))
                     .pb(px(4.))
-                    .child(div().w(px(34.)).text_size(px(11.)).text_color(p.faint).child("序号"))
+                    .child(
+                        div()
+                            .w(px(34.))
+                            .text_size(px(11.))
+                            .text_color(p.faint)
+                            .child("序号"),
+                    )
                     .child(
                         div()
                             .flex_1()
@@ -121,9 +127,27 @@ impl AppView {
                             .text_color(p.faint)
                             .child("物品"),
                     )
-                    .child(div().w(px(120.)).text_size(px(11.)).text_color(p.faint).child("卡池"))
-                    .child(div().w(px(80.)).text_size(px(11.)).text_color(p.faint).child("抽数"))
-                    .child(div().w(px(150.)).text_size(px(11.)).text_color(p.faint).child("时间")),
+                    .child(
+                        div()
+                            .w(px(120.))
+                            .text_size(px(11.))
+                            .text_color(p.faint)
+                            .child("卡池"),
+                    )
+                    .child(
+                        div()
+                            .w(px(80.))
+                            .text_size(px(11.))
+                            .text_color(p.faint)
+                            .child("抽数"),
+                    )
+                    .child(
+                        div()
+                            .w(px(150.))
+                            .text_size(px(11.))
+                            .text_color(p.faint)
+                            .child("时间"),
+                    ),
             );
             for (offset, record) in page_items.iter().enumerate() {
                 let color = match record.quality {
@@ -169,11 +193,7 @@ impl AppView {
                                         .text_color(p.faint)
                                         .child(if record.is_avatar { "角色" } else { "武器" }),
                                 )
-                                .child(chip(
-                                    format!("{}★", record.quality),
-                                    p.chip_bg,
-                                    color,
-                                )),
+                                .child(chip(format!("{}★", record.quality), p.chip_bg, color)),
                         )
                         .child(
                             div()
@@ -207,17 +227,12 @@ impl AppView {
             .items_center()
             .justify_between()
             .gap(px(10.))
-            .child(
-                div()
-                    .text_size(px(12.))
-                    .text_color(p.muted)
-                    .child(format!(
-                        "共 {} 条记录 · 第 {} / {} 页",
-                        total,
-                        page + 1,
-                        total_pages
-                    )),
-            )
+            .child(div().text_size(px(12.)).text_color(p.muted).child(format!(
+                "共 {} 条记录 · 第 {} / {} 页",
+                total,
+                page + 1,
+                total_pages
+            )))
             .child(
                 h_flex()
                     .items_center()
@@ -231,7 +246,8 @@ impl AppView {
                             .disabled(page == 0)
                             .on_click(move |_, _, cx| {
                                 view_prev.update(cx, |this, cx| {
-                                    this.gacha.record_page = this.gacha.record_page.saturating_sub(1);
+                                    this.gacha.record_page =
+                                        this.gacha.record_page.saturating_sub(1);
                                     cx.notify();
                                 });
                             }),
@@ -265,11 +281,7 @@ impl AppView {
                         .items_center()
                         .gap(px(10.))
                         .child(title("全部祈愿记录", p))
-                        .child(chip(
-                            format!("共 {} 抽", total),
-                            p.chip_bg,
-                            p.accent2,
-                        )),
+                        .child(chip(format!("共 {} 抽", total), p.chip_bg, p.accent2)),
                 )
                 .child(muted_text("按时间从新到旧排列，可按卡池和星级筛选。", p))
                 .child(pool_row)

@@ -6,7 +6,7 @@ use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
 use crate::gacha::db::Database;
-use crate::gacha::stats::{self, Statistics};
+use crate::gacha::stats::{self, Statistics, WishSummary};
 use crate::paths;
 
 use super::theme::{gradient, Palette};
@@ -15,6 +15,7 @@ use super::{AppView, Page};
 
 mod actions;
 mod history;
+mod icon_data;
 mod items;
 mod overview;
 mod records;
@@ -27,6 +28,86 @@ pub(super) enum GachaTab {
     History,
     Items,
     Records,
+}
+
+/// 单个卡池卡片的展示方式：经典网格 / 柱状图。
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum PoolCardView {
+    Grid,
+    Bars,
+}
+
+/// 经典网格内的「统计 / 比例」子视图。
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum PoolStatMode {
+    Stats,
+    Ratio,
+}
+
+/// 总览中固定展示的五个卡池，顺序与卡片布局一致。
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub(super) enum PoolKind {
+    Avatar,
+    Weapon,
+    Standard,
+    Chronicled,
+    Novice,
+}
+
+impl PoolKind {
+    pub(super) const ALL: [PoolKind; 5] = [
+        PoolKind::Avatar,
+        PoolKind::Weapon,
+        PoolKind::Standard,
+        PoolKind::Chronicled,
+        PoolKind::Novice,
+    ];
+
+    pub(super) const MAIN: [PoolKind; 3] = [PoolKind::Avatar, PoolKind::Weapon, PoolKind::Standard];
+
+    pub(super) fn index(self) -> usize {
+        match self {
+            PoolKind::Avatar => 0,
+            PoolKind::Weapon => 1,
+            PoolKind::Standard => 2,
+            PoolKind::Chronicled => 3,
+            PoolKind::Novice => 4,
+        }
+    }
+
+    pub(super) fn title(self) -> &'static str {
+        match self {
+            PoolKind::Avatar => "角色活动",
+            PoolKind::Weapon => "神铸赋形",
+            PoolKind::Standard => "奔行世间",
+            PoolKind::Chronicled => "集录祈愿",
+            PoolKind::Novice => "新手祈愿",
+        }
+    }
+
+    pub(super) fn guarantee(self) -> i32 {
+        match self {
+            PoolKind::Weapon => 80,
+            _ => 90,
+        }
+    }
+
+    pub(super) fn is_event(self) -> bool {
+        matches!(
+            self,
+            PoolKind::Avatar | PoolKind::Weapon | PoolKind::Chronicled
+        )
+    }
+
+    pub(super) fn summary(self, stats: &Statistics) -> &WishSummary {
+        match self {
+            PoolKind::Avatar => &stats.avatar,
+            PoolKind::Weapon => &stats.weapon,
+            PoolKind::Standard => &stats.standard,
+            PoolKind::Chronicled => &stats.chronicled,
+            PoolKind::Novice => &stats.novice,
+        }
+    }
 }
 
 #[derive(Clone)]
@@ -53,7 +134,14 @@ pub(super) struct GachaState {
     pub(super) status: String,
     pub(super) refreshing: bool,
     pub(super) show_manual: bool,
+    pub(super) show_account: bool,
     pub(super) aggressive: bool,
+    pub(super) pool_views: [PoolCardView; 5],
+    pub(super) pool_stat_modes: [PoolStatMode; 5],
+    pub(super) pool_show_four: [bool; 5],
+    /// 按需解码的内置角色 / 武器头像缓存（图标名 -> 已解码图片）
+    pub(super) icon_cache:
+        std::cell::RefCell<std::collections::HashMap<String, Option<std::sync::Arc<RenderImage>>>>,
     pub(super) manual_input: Entity<InputState>,
 }
 
@@ -74,7 +162,12 @@ impl GachaState {
             status: String::new(),
             refreshing: false,
             show_manual: false,
+            show_account: false,
             aggressive: false,
+            pool_views: [PoolCardView::Grid; 5],
+            pool_stat_modes: [PoolStatMode::Stats; 5],
+            pool_show_four: [false; 5],
+            icon_cache: std::cell::RefCell::new(std::collections::HashMap::new()),
             manual_input,
         }
     }
@@ -258,8 +351,10 @@ impl AppView {
                 ),
             ));
 
-        root = root.child(self.render_gacha_account_card(view, p));
         root = root.child(self.render_gacha_controls(view, p));
+        if self.gacha.show_account {
+            root = root.child(self.render_gacha_account_card(view, p));
+        }
 
         if self.gacha.archives.is_empty() {
             let step = |number: &'static str, text: &'static str, p: Palette| -> AnyElement {
@@ -326,7 +421,7 @@ impl AppView {
                             .pt(px(6.))
                             .child(step(
                                 "1",
-                                "登录米游社账号并选择角色后，点击「使用米游社账号刷新」。",
+                                "登录米游社账号并选择角色后，点击「米游社刷新」。",
                                 p,
                             ))
                             .child(step(
@@ -336,7 +431,7 @@ impl AppView {
                             ))
                             .child(step(
                                 "3",
-                                "也可以复制祈愿历史记录页面的链接，使用「手动填写链接」。",
+                                "也可以复制祈愿历史记录页面的链接，使用「手动链接」。",
                                 p,
                             ))
                             .child(step("4", "或者导入其他工具导出的祈愿记录文件。", p)),
@@ -360,252 +455,92 @@ impl AppView {
             return root.into_any_element();
         }
 
-        // 档案选择栏
-        let uid = self
-            .gacha
-            .selected_uid
-            .clone()
-            .unwrap_or_else(|| self.gacha.archives[0].uid.clone());
-
-        root = root.child(
-            card(p).p(px(14.)).child(
-                h_flex()
-                    .w_full()
-                    .gap(px(10.))
-                    .items_center()
-                    .child(icon_tile(
-                        IconName::UserRound,
-                        p.accent_soft,
-                        p.accent_bright,
-                        34.,
-                    ))
+        let tab =
+            |label: &'static str, target: GachaTab, active: bool, id: &'static str| -> AnyElement {
+                let view = view.clone();
+                v_flex()
+                    .id(id)
+                    .cursor_pointer()
+                    .gap(px(0.))
+                    .rounded(px(8.))
+                    .hover(move |style| style.bg(p.card_hover))
                     .child(
-                        v_flex()
-                            .gap(px(1.))
+                        h_flex()
+                            .items_center()
+                            .gap(px(6.))
+                            .px(px(12.))
+                            .py(px(9.))
                             .child(
                                 div()
-                                    .text_size(px(11.))
-                                    .text_color(p.faint)
-                                    .child("当前 UID"),
-                            )
-                            .child(
-                                div()
-                                    .text_size(px(16.))
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .text_color(p.text)
-                                    .child(uid.clone()),
+                                    .text_size(px(13.5))
+                                    .when(active, |el| {
+                                        el.font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(p.accent_bright)
+                                    })
+                                    .when(!active, |el| el.text_color(p.muted))
+                                    .child(label),
                             ),
                     )
-                    .child(div().flex_1())
-                    .child(
-                        Button::new("uid-prev")
-                            .label("上一个")
-                            .icon(IconName::ChevronLeft)
-                            .compact()
-                            .outline()
-                            .disabled(self.gacha.archives.len() <= 1)
-                            .on_click({
-                                let view = view.clone();
-                                let archives = self
-                                    .gacha
-                                    .archives
-                                    .iter()
-                                    .map(|a| a.uid.clone())
-                                    .collect::<Vec<_>>();
-                                move |_, _, cx| {
-                                    let current = view
-                                        .read(cx)
-                                        .gacha
-                                        .selected_uid
-                                        .clone()
-                                        .unwrap_or_default();
-                                    let idx = archives
-                                        .iter()
-                                        .position(|item| *item == current)
-                                        .unwrap_or(0);
-                                    let next =
-                                        &archives[(idx + archives.len() - 1) % archives.len()];
-                                    view.update(cx, |this, cx| {
-                                        this.select_archive(next);
-                                        cx.notify();
-                                    });
-                                }
-                            }),
-                    )
-                    .child(
-                        Button::new("uid-next")
-                            .label("下一个")
-                            .icon(IconName::ChevronRight)
-                            .compact()
-                            .outline()
-                            .disabled(self.gacha.archives.len() <= 1)
-                            .on_click({
-                                let view = view.clone();
-                                let archives = self
-                                    .gacha
-                                    .archives
-                                    .iter()
-                                    .map(|a| a.uid.clone())
-                                    .collect::<Vec<_>>();
-                                move |_, _, cx| {
-                                    let current = view
-                                        .read(cx)
-                                        .gacha
-                                        .selected_uid
-                                        .clone()
-                                        .unwrap_or_default();
-                                    let idx = archives
-                                        .iter()
-                                        .position(|item| *item == current)
-                                        .unwrap_or(0);
-                                    let next = &archives[(idx + 1) % archives.len()];
-                                    view.update(cx, |this, cx| {
-                                        this.select_archive(next);
-                                        cx.notify();
-                                    });
-                                }
-                            }),
-                    )
-                    .child(
-                        Button::new("uid-delete")
-                            .label("删除档案")
-                            .icon(IconName::Trash)
-                            .outline()
-                            .danger()
-                            .compact()
-                            .on_click({
-                                let view = view.clone();
-                                let uid = uid.clone();
-                                move |_, _, cx| {
-                                    let data_dir = view.read(cx).data_dir();
-                                    if let Ok(db) = Database::open(&paths::database_path(&data_dir))
-                                    {
-                                        if let Ok(Some(archive)) = db.archive_by_uid(&uid) {
-                                            let _ = db.delete_archive(&archive.inner_id);
-                                        }
-                                    }
-                                    view.update(cx, |this, cx| {
-                                        this.gacha.selected_uid = None;
-                                        this.reload_gacha();
-                                        this.notice = format!("已删除 UID {uid} 的祈愿档案");
-                                        cx.notify();
-                                    });
-                                }
-                            }),
-                    )
-                    .child(div().w(px(1.)).h(px(28.)).bg(p.border))
-                    .child(
-                        v_flex()
-                            .items_end()
-                            .gap(px(1.))
-                            .child(
-                                div()
-                                    .text_size(px(11.))
-                                    .text_color(p.faint)
-                                    .child("记录总数"),
-                            )
-                            .child(
-                                div()
-                                    .text_size(px(15.))
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .text_color(p.accent2)
-                                    .child(format!("{} 抽", self.gacha.statistics.total_pulls)),
-                            ),
-                    ),
-            ),
-        );
-
-        let tab = |label: &'static str,
-                   target: GachaTab,
-                   active: bool,
-                   id: &'static str,
-                   icon_name: IconName|
-         -> AnyElement {
-            let view = view.clone();
-            h_flex()
-                .id(id)
-                .items_center()
-                .gap(px(7.))
-                .px(px(13.))
-                .py(px(7.))
-                .rounded(px(10.))
-                .cursor_pointer()
-                .when(active, |el| {
-                    el.bg(p.card)
-                        .border_1()
-                        .border_color(p.border_strong)
-                        .text_color(p.text)
-                        .shadow(vec![
-                            BoxShadow::new(px(0.), px(2.), p.shadow.into()).blur_radius(px(8.))
-                        ])
-                })
-                .when(!active, |el| el.text_color(p.muted))
-                .hover(move |style| {
-                    if active {
-                        style
+                    .child(div().w_full().h(px(2.5)).rounded(px(999.)).bg(if active {
+                        p.accent
                     } else {
-                        style.text_color(p.text).bg(p.card_hover)
-                    }
-                })
-                .child(icon(
-                    icon_name,
-                    15.,
-                    if active { p.accent_bright } else { p.muted },
-                ))
-                .child(
-                    div()
-                        .text_size(px(13.))
-                        .when(active, |el| el.font_weight(FontWeight::SEMIBOLD))
-                        .child(label),
-                )
-                .on_click(move |_, _, cx| {
-                    view.update(cx, |this, cx| {
-                        this.gacha.tab = target;
-                        cx.notify();
-                    });
-                })
-                .into_any_element()
-        };
+                        rgba(0x00000000)
+                    }))
+                    .on_click(move |_, _, cx| {
+                        view.update(cx, |this, cx| {
+                            this.gacha.tab = target;
+                            cx.notify();
+                        });
+                    })
+                    .into_any_element()
+            };
+        let total_pulls = self.gacha.statistics.total_pulls;
+        let total_orange = self.gacha.statistics.total_orange;
         root = root.child(
-            h_flex()
-                .gap(px(4.))
-                .p(px(4.))
-                .rounded(px(14.))
-                .bg(p.sidebar)
-                .border_1()
-                .border_color(p.border)
-                .child(tab(
-                    "总览",
-                    GachaTab::Overview,
-                    self.gacha.tab == GachaTab::Overview,
-                    "gacha-tab-overview",
-                    IconName::LayoutDashboard,
-                ))
-                .child(tab(
-                    "历史卡池",
-                    GachaTab::History,
-                    self.gacha.tab == GachaTab::History,
-                    "gacha-tab-history",
-                    IconName::Trophy,
-                ))
-                .child(tab(
-                    "物品统计",
-                    GachaTab::Items,
-                    self.gacha.tab == GachaTab::Items,
-                    "gacha-tab-items",
-                    IconName::Package,
-                ))
-                .child(tab(
-                    "全部记录",
-                    GachaTab::Records,
-                    self.gacha.tab == GachaTab::Records,
-                    "gacha-tab-records",
-                    IconName::ListClock,
-                )),
+            v_flex()
+                .w_full()
+                .gap(px(0.))
+                .child(
+                    h_flex()
+                        .w_full()
+                        .items_center()
+                        .gap(px(2.))
+                        .child(tab(
+                            "总览",
+                            GachaTab::Overview,
+                            self.gacha.tab == GachaTab::Overview,
+                            "gacha-tab-overview",
+                        ))
+                        .child(tab(
+                            "历史卡池",
+                            GachaTab::History,
+                            self.gacha.tab == GachaTab::History,
+                            "gacha-tab-history",
+                        ))
+                        .child(tab(
+                            "物品统计",
+                            GachaTab::Items,
+                            self.gacha.tab == GachaTab::Items,
+                            "gacha-tab-items",
+                        ))
+                        .child(tab(
+                            "全部记录",
+                            GachaTab::Records,
+                            self.gacha.tab == GachaTab::Records,
+                            "gacha-tab-records",
+                        ))
+                        .child(div().flex_1())
+                        .child(chip(
+                            format!("共 {total_pulls} 抽 · {total_orange} 个五星"),
+                            p.chip_bg,
+                            p.muted,
+                        )),
+                )
+                .child(div().w_full().h(px(1.)).bg(p.border)),
         );
 
         let tab_content = match self.gacha.tab {
-            GachaTab::Overview => self.render_gacha_overview(p),
+            GachaTab::Overview => self.render_gacha_overview(view, p),
             GachaTab::History => self.render_gacha_history(p),
             GachaTab::Items => self.render_gacha_items(p),
             GachaTab::Records => self.render_gacha_records(view, p),
