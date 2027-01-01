@@ -2,6 +2,7 @@
 
 mod account;
 mod daily_note;
+mod diagnostics;
 mod gacha;
 mod home;
 mod launch;
@@ -29,13 +30,14 @@ use crate::win::system;
 
 use self::account::AccountState;
 use self::daily_note::DailyNoteState;
+use self::diagnostics::DiagnosticsState;
 use self::gacha::GachaState;
 use self::home::HomeState;
 use self::launch::{LaunchState, PluginUpdateState};
 use self::settings::update::UpdateState;
 use self::sign::SignState;
 use self::theme::{gradient, palette, sync_component_theme, ui_font, with_alpha, Palette};
-use self::widgets::{icon, icon_tile, muted_text};
+use self::widgets::{animate_enter, animate_fade, icon, icon_tile, muted_text};
 
 mod tray;
 
@@ -61,6 +63,7 @@ enum Page {
     Launch,
     Gacha,
     DailyNote,
+    Diagnostics,
     Settings,
 }
 
@@ -74,6 +77,7 @@ pub struct AppView {
     account: AccountState,
     gacha: GachaState,
     daily_note: DailyNoteState,
+    diagnostics: DiagnosticsState,
     home: HomeState,
     /// 非主页页面自定义背景图（已解码），主页仍使用官方轮播背景
     custom_background: Option<Arc<RenderImage>>,
@@ -92,6 +96,12 @@ pub struct AppView {
     close_prompt_open: bool,
     /// 关闭选择框中「不再提醒」是否勾选
     close_prompt_dont_ask: bool,
+    /// 侧边栏折叠/展开动画序号（0 表示初始渲染不播放动画）
+    sidebar_toggle_seq: u64,
+    /// 设置页版本号连续点击计数（用于开启隐藏的调试模式）
+    version_clicks: u8,
+    /// 上一次点击版本号的时间
+    version_last_click: Option<Instant>,
 }
 
 impl AppView {
@@ -152,6 +162,7 @@ impl AppView {
             account,
             gacha,
             daily_note: DailyNoteState::default(),
+            diagnostics: DiagnosticsState::default(),
             home: HomeState {
                 data: cached_home,
                 covers: cached_covers,
@@ -169,6 +180,9 @@ impl AppView {
             quitting: false,
             close_prompt_open: false,
             close_prompt_dont_ask: false,
+            sidebar_toggle_seq: 0,
+            version_clicks: 0,
+            version_last_click: None,
         };
 
         this.bind_launch_inputs(window, cx);
@@ -221,6 +235,10 @@ impl AppView {
                     changed = true;
                 }
                 if this.sync_update_progress() {
+                    changed = true;
+                }
+                if this.page == Page::Diagnostics && this.config.debug_mode && this.poll_diagnostics()
+                {
                     changed = true;
                 }
                 if changed {
@@ -379,7 +397,102 @@ impl AppView {
                 })
         };
 
-        h_flex()
+        let panel = v_flex()
+            .relative()
+            .w(px(430.))
+            .p(px(22.))
+            .gap(px(14.))
+            .rounded(px(18.))
+            .bg(p.card)
+            .border_1()
+            .border_color(p.border_strong)
+            .shadow(vec![
+                BoxShadow::new(px(0.), px(18.), p.shadow.into()).blur_radius(px(40.))
+            ])
+            .child(
+                h_flex()
+                    .items_center()
+                    .gap(px(12.))
+                    .child(icon_tile(
+                        IconName::Info,
+                        p.accent_soft,
+                        p.accent_bright,
+                        44.,
+                    ))
+                    .child(
+                        v_flex()
+                            .gap(px(3.))
+                            .flex_1()
+                            .min_w(px(0.))
+                            .child(
+                                div()
+                                    .text_size(px(16.))
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_color(p.text)
+                                    .child("关闭窗口"),
+                            )
+                            .child(muted_text(
+                                "请选择关闭主窗口时要执行的操作。",
+                                p,
+                            )),
+                    ),
+            )
+            .child(
+                v_flex()
+                    .w_full()
+                    .gap(px(8.))
+                    .child(option_row(
+                        "close-dialog-minimize",
+                        IconName::Minimize,
+                        p.accent_soft,
+                        p.accent_bright,
+                        "最小化到托盘",
+                        "隐藏主窗口，程序继续在系统托盘中运行",
+                        CloseChoice::Minimize,
+                        view_minimize,
+                    ))
+                    .child(option_row(
+                        "close-dialog-exit",
+                        IconName::CircleX,
+                        p.orange_soft,
+                        p.orange,
+                        "退出程序",
+                        "完全退出茜特拉莉工具箱并移除托盘图标",
+                        CloseChoice::Exit,
+                        view_exit,
+                    )),
+            )
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .justify_between()
+                    .gap(px(12.))
+                    .child(
+                        Checkbox::new("close-dialog-dont-ask")
+                            .label("不再提醒（可在设置中修改）")
+                            .checked(self.close_prompt_dont_ask)
+                            .on_click(move |checked, _, cx| {
+                                let checked = *checked;
+                                view_dont_ask.update(cx, |this, cx| {
+                                    this.close_prompt_dont_ask = checked;
+                                    cx.notify();
+                                });
+                            }),
+                    )
+                    .child(
+                        Button::new("close-dialog-cancel")
+                            .label("取消")
+                            .ghost()
+                            .on_click(move |_, _, cx| {
+                                view_cancel.update(cx, |this, cx| {
+                                    this.close_prompt_open = false;
+                                    cx.notify();
+                                });
+                            }),
+                    ),
+            );
+        let overlay = h_flex()
             .absolute()
             .top(px(0.))
             .left(px(0.))
@@ -388,103 +501,8 @@ impl AppView {
             .items_center()
             .justify_center()
             .bg(rgba(0x0A0714A6))
-            .child(
-                v_flex()
-                    .w(px(430.))
-                    .p(px(22.))
-                    .gap(px(14.))
-                    .rounded(px(18.))
-                    .bg(p.card)
-                    .border_1()
-                    .border_color(p.border_strong)
-                    .shadow(vec![
-                        BoxShadow::new(px(0.), px(18.), p.shadow.into()).blur_radius(px(40.))
-                    ])
-                    .child(
-                        h_flex()
-                            .items_center()
-                            .gap(px(12.))
-                            .child(icon_tile(
-                                IconName::Info,
-                                p.accent_soft,
-                                p.accent_bright,
-                                44.,
-                            ))
-                            .child(
-                                v_flex()
-                                    .gap(px(3.))
-                                    .flex_1()
-                                    .min_w(px(0.))
-                                    .child(
-                                        div()
-                                            .text_size(px(16.))
-                                            .font_weight(FontWeight::SEMIBOLD)
-                                            .text_color(p.text)
-                                            .child("关闭窗口"),
-                                    )
-                                    .child(muted_text(
-                                        "请选择关闭主窗口时要执行的操作。",
-                                        p,
-                                    )),
-                            ),
-                    )
-                    .child(
-                        v_flex()
-                            .w_full()
-                            .gap(px(8.))
-                            .child(option_row(
-                                "close-dialog-minimize",
-                                IconName::Minimize,
-                                p.accent_soft,
-                                p.accent_bright,
-                                "最小化到托盘",
-                                "隐藏主窗口，程序继续在系统托盘中运行",
-                                CloseChoice::Minimize,
-                                view_minimize,
-                            ))
-                            .child(option_row(
-                                "close-dialog-exit",
-                                IconName::CircleX,
-                                p.orange_soft,
-                                p.orange,
-                                "退出程序",
-                                "完全退出茜特拉莉工具箱并移除托盘图标",
-                                CloseChoice::Exit,
-                                view_exit,
-                            )),
-                    )
-                    .child(
-                        h_flex()
-                            .w_full()
-                            .items_center()
-                            .justify_between()
-                            .gap(px(12.))
-                            .child(
-                                Checkbox::new("close-dialog-dont-ask")
-                                    .label("不再提醒（可在设置中修改）")
-                                    .checked(self.close_prompt_dont_ask)
-                                    .on_click(move |checked, _, cx| {
-                                        let checked = *checked;
-                                        view_dont_ask.update(cx, |this, cx| {
-                                            this.close_prompt_dont_ask = checked;
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                            .child(
-                                Button::new("close-dialog-cancel")
-                                    .label("取消")
-                                    .ghost()
-                                    .on_click(move |_, _, cx| {
-                                        view_cancel.update(cx, |this, cx| {
-                                            this.close_prompt_open = false;
-                                            cx.notify();
-                                        });
-                                    }),
-                            ),
-                    ),
-            )
-            .into_any_element()
+            .child(animate_enter(panel, "close-dialog-panel", 12.0, 200));
+        animate_fade(overlay, "close-dialog-overlay", 140)
     }
 
     fn handle_tray_events(&mut self, cx: &mut Context<Self>) {
@@ -610,6 +628,16 @@ impl Render for AppView {
                 input.set_value(path, _window, cx);
             });
         }
+        if let Some(value) = self.launch.width_sync.take() {
+            self.launch.width_input.update(cx, |input, cx| {
+                input.set_value(value, _window, cx);
+            });
+        }
+        if let Some(value) = self.launch.height_sync.take() {
+            self.launch.height_input.update(cx, |input, cx| {
+                input.set_value(value, _window, cx);
+            });
+        }
         let p = self.palette();
         let view = cx.entity();
         let is_home = self.page == Page::Home;
@@ -619,8 +647,22 @@ impl Render for AppView {
             Page::Launch => self.render_launch(&view, p, cx),
             Page::Gacha => self.render_gacha(&view, p, cx),
             Page::DailyNote => self.render_daily_note(&view, p),
+            Page::Diagnostics if self.config.debug_mode => self.render_diagnostics(&view, p),
+            Page::Diagnostics => self.render_settings(&view, p, cx),
             Page::Settings => self.render_settings(&view, p, cx),
         };
+        let content = animate_enter(
+            v_flex()
+                .w_full()
+                .flex_1()
+                .min_w(px(0.))
+                .min_h(px(0.))
+                .relative()
+                .child(content),
+            ("page-content", self.page as usize),
+            10.0,
+            220,
+        );
 
         let custom_page_background = !is_home && self.custom_background.is_some();
         let titlebar = TitleBar::new()
@@ -687,13 +729,7 @@ impl Render for AppView {
             .min_w(px(0.))
             .min_h(px(0.))
             .child(titlebar)
-            .child(
-                v_flex()
-                    .flex_1()
-                    .min_w(px(0.))
-                    .min_h(px(0.))
-                    .child(content),
-            )
+            .child(content)
             .when(!is_home, |el| el.child(self.render_status_bar(p)));
 
         let mut root = root.child(

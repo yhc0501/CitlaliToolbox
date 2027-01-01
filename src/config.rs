@@ -53,6 +53,8 @@ pub struct AppConfig {
     pub install_scheme: String,
     /// 安装游戏选择的语音语言
     pub install_language: String,
+    /// 隐藏的调试模式：在设置页底部版本号上连续点击 5 次开启，开启后侧边栏显示「插件诊断」
+    pub debug_mode: bool,
 }
 
 impl Default for AppConfig {
@@ -84,6 +86,7 @@ impl Default for AppConfig {
             install_dir: String::new(),
             install_scheme: "cn-official".to_owned(),
             install_language: "zh-cn".to_owned(),
+            debug_mode: false,
         }
     }
 }
@@ -428,6 +431,8 @@ pub struct LaunchSettings {
     pub screen_width: i32,
     pub height_enabled: bool,
     pub screen_height: i32,
+    /// 历史分辨率记录，格式为 "宽x高"，最近使用的排在最前
+    pub resolution_history: Vec<String>,
     pub monitor_enabled: bool,
     pub monitor: i32,
     pub platform_enabled: bool,
@@ -449,12 +454,27 @@ impl Default for LaunchSettings {
             screen_width: 1920,
             height_enabled: true,
             screen_height: 1080,
+            resolution_history: Vec::new(),
             monitor_enabled: true,
             monitor: 1,
             platform_enabled: false,
             platform_type: "PC".to_owned(),
             using_touch_screen: false,
         }
+    }
+}
+
+impl LaunchSettings {
+    pub fn current_resolution_label(&self) -> String {
+        format!("{}x{}", self.screen_width, self.screen_height)
+    }
+
+    /// 记录当前分辨率到历史列表顶部，去重并最多保留 10 条。
+    pub fn remember_resolution(&mut self) {
+        let label = self.current_resolution_label();
+        self.resolution_history.retain(|item| item != &label);
+        self.resolution_history.insert(0, label);
+        self.resolution_history.truncate(10);
     }
 }
 
@@ -501,5 +521,24 @@ mod tests {
         let mut config_new: AppConfig = serde_json::from_value(raw_new.clone()).unwrap_or_default();
         assert!(!migrate_legacy_plugins(&mut config_new, &raw_new));
         assert!(!config_new.plugin_enabled("island"));
+    }
+
+    #[test]
+    fn remembers_recent_resolutions_without_duplicates() {
+        let mut launch = LaunchSettings::default();
+        launch.screen_width = 1280;
+        launch.screen_height = 720;
+        launch.remember_resolution();
+        launch.screen_width = 1920;
+        launch.screen_height = 1080;
+        launch.remember_resolution();
+        launch.remember_resolution();
+        assert_eq!(launch.resolution_history, vec!["1920x1080", "1280x720"]);
+        for width in 0..12 {
+            launch.screen_width = 1000 + width;
+            launch.remember_resolution();
+        }
+        assert_eq!(launch.resolution_history.len(), 10);
+        assert_eq!(launch.resolution_history[0], "1011x1080");
     }
 }

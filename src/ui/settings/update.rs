@@ -570,7 +570,57 @@ impl AppView {
             _ => div().into_any_element(),
         };
 
-        h_flex()
+        let panel = v_flex()
+            .relative()
+            .w(px(460.))
+            .p(px(22.))
+            .gap(px(14.))
+            .rounded(px(18.))
+            .bg(p.card)
+            .border_1()
+            .border_color(p.border_strong)
+            .shadow(vec![
+                BoxShadow::new(px(0.), px(18.), p.shadow.into())
+                    .blur_radius(px(40.))
+            ])
+            .child(
+                h_flex()
+                    .items_center()
+                    .gap(px(12.))
+                    .child(icon_tile(
+                        IconName::Sparkles,
+                        p.accent_soft,
+                        p.accent_bright,
+                        44.,
+                    ))
+                    .child(
+                        v_flex()
+                            .gap(px(3.))
+                            .flex_1()
+                            .min_w(px(0.))
+                            .child(
+                                h_flex()
+                                    .items_center()
+                                    .gap(px(8.))
+                                    .child(
+                                        div()
+                                            .text_size(px(16.))
+                                            .font_weight(FontWeight::SEMIBOLD)
+                                            .text_color(p.text)
+                                            .child(title),
+                                    )
+                                    .child(chip(
+                                        format!("v{version}"),
+                                        p.orange_soft,
+                                        p.orange,
+                                    )),
+                            )
+                            .child(muted_text(subtitle, p)),
+                    ),
+            )
+            .child(body)
+            .child(actions);
+        let overlay = h_flex()
             .absolute()
             .top(px(0.))
             .left(px(0.))
@@ -579,58 +629,8 @@ impl AppView {
             .items_center()
             .justify_center()
             .bg(rgba(0x0A0714A6))
-            .child(
-                v_flex()
-                    .w(px(460.))
-                    .p(px(22.))
-                    .gap(px(14.))
-                    .rounded(px(18.))
-                    .bg(p.card)
-                    .border_1()
-                    .border_color(p.border_strong)
-                    .shadow(vec![
-                        BoxShadow::new(px(0.), px(18.), p.shadow.into())
-                            .blur_radius(px(40.))
-                    ])
-                    .child(
-                        h_flex()
-                            .items_center()
-                            .gap(px(12.))
-                            .child(icon_tile(
-                                IconName::Sparkles,
-                                p.accent_soft,
-                                p.accent_bright,
-                                44.,
-                            ))
-                            .child(
-                                v_flex()
-                                    .gap(px(3.))
-                                    .flex_1()
-                                    .min_w(px(0.))
-                                    .child(
-                                        h_flex()
-                                            .items_center()
-                                            .gap(px(8.))
-                                            .child(
-                                                div()
-                                                    .text_size(px(16.))
-                                                    .font_weight(FontWeight::SEMIBOLD)
-                                                    .text_color(p.text)
-                                                    .child(title),
-                                            )
-                                            .child(chip(
-                                                format!("v{version}"),
-                                                p.orange_soft,
-                                                p.orange,
-                                            )),
-                                    )
-                                    .child(muted_text(subtitle, p)),
-                            ),
-                    )
-                    .child(body)
-                    .child(actions),
-            )
-            .into_any_element()
+            .child(animate_enter(panel, "update-dialog-panel", 12.0, 200));
+        animate_fade(overlay, "update-dialog-overlay", 140)
     }
 
     pub(super) fn render_update_card(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {

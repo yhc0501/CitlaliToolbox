@@ -604,12 +604,18 @@ impl AppView {
                 )),
         );
 
-        root = match self.gacha.tab {
-            GachaTab::Overview => root.child(self.render_gacha_overview(p)),
-            GachaTab::History => root.child(self.render_gacha_history(p)),
-            GachaTab::Items => root.child(self.render_gacha_items(p)),
-            GachaTab::Records => root.child(self.render_gacha_records(view, p)),
+        let tab_content = match self.gacha.tab {
+            GachaTab::Overview => self.render_gacha_overview(p),
+            GachaTab::History => self.render_gacha_history(p),
+            GachaTab::Items => self.render_gacha_items(p),
+            GachaTab::Records => self.render_gacha_records(view, p),
         };
+        root = root.child(animate_enter(
+            v_flex().w_full().relative().child(tab_content),
+            ("gacha-tab-content", self.gacha.tab as usize),
+            8.0,
+            200,
+        ));
 
         let _ = cx;
         root.into_any_element()

@@ -717,34 +717,53 @@ impl AppView {
         changed
     }
 
-    fn open_external_link(&mut self, url: &str) {
-        let url = url.trim();
+    fn open_external_link(&mut self, url: &str, cx: &mut Context<Self>) {
+        let url = url.trim().to_owned();
         if url.is_empty() {
             return;
         }
-        if let Err(error) = system::shell_open(url, "", "") {
-            self.notice = format!("打开链接失败: {error}");
-        }
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move { system::shell_open(&url, "", "") })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if let Err(error) = result {
+                    this.notice = format!("打开链接失败: {error}");
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
     }
 
-    fn open_screenshot_folder(&mut self) {
-        let game_path = self.config.game_path.trim();
+    fn open_screenshot_folder(&mut self, cx: &mut Context<Self>) {
+        let game_path = self.config.game_path.trim().to_owned();
+        let mut target = None;
         if !game_path.is_empty() {
-            if let Some(dir) = Path::new(game_path).parent() {
+            if let Some(dir) = Path::new(&game_path).parent() {
                 let screenshot_dir = dir.join("ScreenShot");
                 if screenshot_dir.is_dir() {
-                    if let Err(error) = system::shell_open(
-                        &screenshot_dir.to_string_lossy(),
-                        "",
-                        "",
-                    ) {
-                        self.notice = format!("打开截图文件夹失败: {error}");
-                    }
-                    return;
+                    target = Some(screenshot_dir.to_string_lossy().into_owned());
                 }
             }
         }
-        self.notice = "未找到游戏截图文件夹，请确认游戏路径设置正确".to_owned();
+        let Some(target) = target else {
+            self.notice = "未找到游戏截图文件夹，请确认游戏路径设置正确".to_owned();
+            cx.notify();
+            return;
+        };
+        cx.spawn(async move |this, cx| {
+            let result = cx
+                .background_spawn(async move { system::shell_open(&target, "", "") })
+                .await;
+            let _ = this.update(cx, |this, cx| {
+                if let Err(error) = result {
+                    this.notice = format!("打开截图文件夹失败: {error}");
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
     }
 
     fn home_slide_source(&self, index: usize) -> Option<ImageSource> {
@@ -1147,7 +1166,7 @@ impl AppView {
                     .on_click(move |_, _, cx| {
                         let link = link.clone();
                         view_hot.update(cx, |this, cx| {
-                            this.open_external_link(&link);
+                            this.open_external_link(&link, cx);
                             cx.notify();
                         });
                     })
@@ -1322,7 +1341,7 @@ impl AppView {
                 IconName::FolderOpen,
                 move |cx| {
                     view_folder.update(cx, |this, cx| {
-                        this.open_screenshot_folder();
+                        this.open_screenshot_folder(cx);
                         cx.notify();
                     });
                 },
@@ -1751,7 +1770,7 @@ impl AppView {
             }
         }
 
-        Some(card.into_any_element())
+        Some(animate_enter(card.relative(), "home-game-update-card", 6.0, 220))
     }
 
     fn render_home_info_card(&self, view: &Entity<AppView>) -> AnyElement {
@@ -1796,7 +1815,7 @@ impl AppView {
                     .on_click(move |_, _, cx| {
                         let link = link.clone();
                         view_click.update(cx, |this, cx| {
-                            this.open_external_link(&link);
+                            this.open_external_link(&link, cx);
                             cx.notify();
                         });
                     }),
@@ -1812,6 +1831,7 @@ impl AppView {
                         .left(px(8.))
                         .top(px(47.))
                         .size(px(30.))
+                        .occlude()
                         .items_center()
                         .justify_center()
                         .rounded(px(999.))
@@ -1838,6 +1858,7 @@ impl AppView {
                         .right(px(8.))
                         .top(px(47.))
                         .size(px(30.))
+                        .occlude()
                         .items_center()
                         .justify_center()
                         .rounded(px(999.))
@@ -1998,7 +2019,7 @@ impl AppView {
                         .on_click(move |_, _, cx| {
                             let link = link.clone();
                             view_post.update(cx, |this, cx| {
-                                this.open_external_link(&link);
+                                this.open_external_link(&link, cx);
                                 cx.notify();
                             });
                         }),
@@ -2006,6 +2027,12 @@ impl AppView {
             }
         }
 
+        let posts_el = animate_enter(
+            posts_el.relative(),
+            ("home-news-posts", self.home.news_tab as usize),
+            6.0,
+            180,
+        );
         let mut card_el = v_flex()
             .w_full()
             .rounded(px(10.))

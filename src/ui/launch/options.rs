@@ -1,7 +1,7 @@
 use gpui_kit::assets::IconName;
 use gpui_kit::component::button::{Button, ButtonVariants as _};
-use gpui_kit::component::input::Input;
-use gpui_kit::component::{h_flex, v_flex};
+use gpui_kit::component::input::{Input, InputState};
+use gpui_kit::component::{h_flex, v_flex, Sizable as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
 
@@ -424,12 +424,12 @@ impl AppView {
                         |s| &mut s.width_enabled,
                         p,
                     ))
-                    .child(launch_stepper(
+                    .child(render_dimension_row(
                         "opt-width",
                         "宽度",
-                        format!("{} px", s.screen_width),
+                        &self.launch.width_input,
+                        true,
                         view,
-                        step_width,
                         p,
                     ))
                     .child(launch_switch(
@@ -441,14 +441,15 @@ impl AppView {
                         |s| &mut s.height_enabled,
                         p,
                     ))
-                    .child(launch_stepper(
+                    .child(render_dimension_row(
                         "opt-height",
                         "高度",
-                        format!("{} px", s.screen_height),
+                        &self.launch.height_input,
+                        false,
                         view,
-                        step_height,
                         p,
                     ))
+                    .child(self.render_resolution_history(view, p))
                     .child(launch_switch(
                         "opt-monitor-enabled",
                         "指定显示器",
@@ -495,14 +496,231 @@ impl AppView {
             .child(self.render_install_game_card(view, p))
             .into_any_element()
     }
+
+    pub(super) fn step_width(&mut self, delta: i32) {
+        self.config.launch.screen_width =
+            (self.config.launch.screen_width + delta * 128).clamp(640, 7680);
+        self.launch.width_sync = Some(self.config.launch.screen_width.to_string());
+        self.save_config();
+    }
+
+    pub(super) fn step_height(&mut self, delta: i32) {
+        self.config.launch.screen_height =
+            (self.config.launch.screen_height + delta * 72).clamp(360, 4320);
+        self.launch.height_sync = Some(self.config.launch.screen_height.to_string());
+        self.save_config();
+    }
+
+    pub(super) fn commit_width_input(&mut self, text: &str) {
+        match text.trim().parse::<i32>() {
+            Ok(value) => {
+                let value = value.clamp(640, 7680);
+                self.config.launch.screen_width = value;
+                self.launch.width_sync = Some(value.to_string());
+                if self.config.launch.width_enabled && self.config.launch.height_enabled {
+                    self.config.launch.remember_resolution();
+                }
+                self.save_config();
+            }
+            Err(_) => {
+                self.launch.width_sync = Some(self.config.launch.screen_width.to_string());
+            }
+        }
+    }
+
+    pub(super) fn commit_height_input(&mut self, text: &str) {
+        match text.trim().parse::<i32>() {
+            Ok(value) => {
+                let value = value.clamp(360, 4320);
+                self.config.launch.screen_height = value;
+                self.launch.height_sync = Some(value.to_string());
+                if self.config.launch.width_enabled && self.config.launch.height_enabled {
+                    self.config.launch.remember_resolution();
+                }
+                self.save_config();
+            }
+            Err(_) => {
+                self.launch.height_sync = Some(self.config.launch.screen_height.to_string());
+            }
+        }
+    }
+
+    pub(super) fn apply_resolution(&mut self, width: i32, height: i32) {
+        self.config.launch.screen_width = width.clamp(640, 7680);
+        self.config.launch.screen_height = height.clamp(360, 4320);
+        self.config.launch.width_enabled = true;
+        self.config.launch.height_enabled = true;
+        self.config.launch.remember_resolution();
+        self.launch.width_sync = Some(self.config.launch.screen_width.to_string());
+        self.launch.height_sync = Some(self.config.launch.screen_height.to_string());
+        self.save_config();
+        self.notice = format!(
+            "已切换到分辨率 {} × {}",
+            self.config.launch.screen_width, self.config.launch.screen_height
+        );
+    }
+
+    fn render_resolution_history(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
+        let history = &self.config.launch.resolution_history;
+        let mut labels = history.clone();
+        let current_label = self.config.launch.current_resolution_label();
+        if !labels.iter().any(|item| item == &current_label) {
+            labels.insert(0, current_label);
+        }
+
+        let mut chips = h_flex().w_full().gap(px(8.)).flex_wrap().items_center();
+        for (idx, label) in labels.into_iter().enumerate() {
+            let Some((width, height)) = parse_resolution_label(&label) else {
+                continue;
+            };
+            let active = width == self.config.launch.screen_width
+                && height == self.config.launch.screen_height;
+            let view_chip = view.clone();
+            chips = chips.child(
+                h_flex()
+                    .id(("res-history-chip", idx))
+                    .px(px(11.))
+                    .py(px(6.))
+                    .rounded(px(10.))
+                    .cursor_pointer()
+                    .text_size(px(12.))
+                    .when(active, |el| {
+                        el.bg(p.accent_soft)
+                            .border_1()
+                            .border_color(p.accent)
+                            .text_color(p.accent_bright)
+                            .font_weight(FontWeight::SEMIBOLD)
+                    })
+                    .when(!active, |el| {
+                        el.bg(p.card_alt)
+                            .border_1()
+                            .border_color(p.border)
+                            .text_color(p.muted)
+                    })
+                    .hover(move |style| style.border_color(p.border_strong).text_color(p.text))
+                    .child(format!("{width} × {height}"))
+                    .on_click(move |_, _, cx| {
+                        view_chip.update(cx, |this, cx| {
+                            this.apply_resolution(width, height);
+                            cx.notify();
+                        });
+                    }),
+            );
+        }
+
+        let has_history = !history.is_empty();
+        let view_clear = view.clone();
+        v_flex()
+            .w_full()
+            .gap(px(8.))
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .justify_between()
+                    .gap(px(8.))
+                    .child(
+                        div()
+                            .text_size(px(13.))
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_color(p.text)
+                            .child("历史分辨率"),
+                    )
+                    .when(has_history, |el| {
+                        el.child(
+                            Button::new("res-history-clear")
+                                .label("清空")
+                                .compact()
+                                .ghost()
+                                .on_click(move |_, _, cx| {
+                                    view_clear.update(cx, |this, cx| {
+                                        this.config.launch.resolution_history.clear();
+                                        this.save_config();
+                                        this.notice = "已清空历史分辨率".to_owned();
+                                        cx.notify();
+                                    });
+                                }),
+                        )
+                    }),
+            )
+            .child(chips)
+            .when(!has_history, |el| {
+                el.child(muted_text(
+                    "修改分辨率或启动游戏后会自动记住，方便下次快速选择。",
+                    p,
+                ))
+            })
+            .into_any_element()
+    }
 }
 
-fn step_width(settings: &mut LaunchSettings, delta: i32) {
-    settings.screen_width = (settings.screen_width + delta * 128).clamp(640, 7680);
+fn render_dimension_row(
+    id_prefix: &'static str,
+    label: &'static str,
+    input: &Entity<InputState>,
+    is_width: bool,
+    view: &Entity<AppView>,
+    p: Palette,
+) -> AnyElement {
+    let view_dec = view.clone();
+    let view_inc = view.clone();
+    let dec_id = format!("{id_prefix}-dec");
+    let inc_id = format!("{id_prefix}-inc");
+    setting_row(p)
+        .child(div().text_size(px(14.)).text_color(p.text).child(label))
+        .child(
+            h_flex()
+                .items_center()
+                .gap(px(6.))
+                .child(Button::new(dec_id).label("−").compact().outline().on_click(
+                    move |_, _, cx| {
+                        view_dec.update(cx, |this, cx| {
+                            if is_width {
+                                this.step_width(-1);
+                            } else {
+                                this.step_height(-1);
+                            }
+                            cx.notify();
+                        });
+                    },
+                ))
+                .child(
+                    h_flex()
+                        .items_center()
+                        .gap(px(4.))
+                        .child(Input::new(input).small().w(px(96.)))
+                        .child(div().text_size(px(12.)).text_color(p.muted).child("px")),
+                )
+                .child(Button::new(inc_id).label("+").compact().outline().on_click(
+                    move |_, _, cx| {
+                        view_inc.update(cx, |this, cx| {
+                            if is_width {
+                                this.step_width(1);
+                            } else {
+                                this.step_height(1);
+                            }
+                            cx.notify();
+                        });
+                    },
+                )),
+        )
+        .into_any_element()
 }
-fn step_height(settings: &mut LaunchSettings, delta: i32) {
-    settings.screen_height = (settings.screen_height + delta * 72).clamp(360, 4320);
+
+fn parse_resolution_label(label: &str) -> Option<(i32, i32)> {
+    let (width, height) = label
+        .split_once('x')
+        .or_else(|| label.split_once('X'))
+        .or_else(|| label.split_once('×'))?;
+    let width: i32 = width.trim().parse().ok()?;
+    let height: i32 = height.trim().parse().ok()?;
+    if (640..=7680).contains(&width) && (360..=4320).contains(&height) {
+        Some((width, height))
+    } else {
+        None
+    }
 }
+
 fn step_monitor(settings: &mut LaunchSettings, delta: i32) {
     settings.monitor = (settings.monitor + delta).clamp(1, 16);
 }

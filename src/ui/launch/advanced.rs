@@ -103,11 +103,14 @@ impl AppView {
                                 .on_click({
                                     let path = self.config.advanced_start_program.clone();
                                     move |_, _, cx| {
-                                        if path.trim().is_empty() {
+                                        let path = path.trim().to_owned();
+                                        if path.is_empty() {
                                             return;
                                         }
-                                        let _ = system::shell_open(path.trim(), "", "");
                                         let _ = cx;
+                                        std::thread::spawn(move || {
+                                            let _ = system::shell_open(&path, "", "");
+                                        });
                                     }
                                 }),
                         ),
@@ -261,9 +264,14 @@ impl AppView {
                                             .config
                                             .delayed_programs
                                             .get(index)
-                                            .map(|entry| entry.path.clone())
+                                            .map(|entry| entry.path.trim().to_owned())
                                             .unwrap_or_default();
-                                        let _ = system::shell_open(path.trim(), "", "");
+                                        if path.is_empty() {
+                                            return;
+                                        }
+                                        std::thread::spawn(move || {
+                                            let _ = system::shell_open(&path, "", "");
+                                        });
                                     }),
                             )
                             .child(

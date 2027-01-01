@@ -53,6 +53,10 @@ pub(super) struct LaunchState {
     pub(super) launching: bool,
     pub(super) bgi_path_input: Entity<InputState>,
     pub(super) bgi_path_sync: Option<String>,
+    pub(super) width_input: Entity<InputState>,
+    pub(super) height_input: Entity<InputState>,
+    pub(super) width_sync: Option<String>,
+    pub(super) height_sync: Option<String>,
     /// 插件文本配置项输入框，键为 `plugins::input_key(plugin_id, item_key)`
     pub(super) plugin_inputs: HashMap<String, Entity<InputState>>,
     pub(super) hotkey_focus: FocusHandle,
@@ -67,6 +71,16 @@ impl LaunchState {
             InputState::new(window, cx)
                 .placeholder("BetterGI 程序路径（留空则通过 bettergi:// 启动）")
                 .default_value(config.launch.bettergi_path.clone())
+        });
+        let width_input: Entity<InputState> = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("宽度")
+                .default_value(config.launch.screen_width.to_string())
+        });
+        let height_input: Entity<InputState> = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("高度")
+                .default_value(config.launch.screen_height.to_string())
         });
 
         // 按插件清单为所有文本类型配置项创建输入框
@@ -101,6 +115,10 @@ impl LaunchState {
             launching: false,
             bgi_path_input,
             bgi_path_sync: None,
+            width_input,
+            height_input,
+            width_sync: None,
+            height_sync: None,
             plugin_inputs,
             hotkey_focus,
             recording_plugin_key: None,
@@ -145,6 +163,34 @@ impl AppView {
             },
         );
         self.launch.subscriptions.push(bgi_subscription);
+
+        let width_subscription = cx.subscribe_in(
+            &self.launch.width_input,
+            window,
+            |this: &mut Self, input, event: &InputEvent, _window, cx| match event {
+                InputEvent::Blur | InputEvent::PressEnter { .. } => {
+                    let text = input.read(cx).value().to_string();
+                    this.commit_width_input(&text);
+                    cx.notify();
+                }
+                _ => {}
+            },
+        );
+        self.launch.subscriptions.push(width_subscription);
+
+        let height_subscription = cx.subscribe_in(
+            &self.launch.height_input,
+            window,
+            |this: &mut Self, input, event: &InputEvent, _window, cx| match event {
+                InputEvent::Blur | InputEvent::PressEnter { .. } => {
+                    let text = input.read(cx).value().to_string();
+                    this.commit_height_input(&text);
+                    cx.notify();
+                }
+                _ => {}
+            },
+        );
+        self.launch.subscriptions.push(height_subscription);
 
         self.bind_plugin_text_inputs(window, cx);
 
@@ -367,6 +413,9 @@ impl AppView {
             Vec::new()
         };
         let enabled_names = plugins::enabled_short_names(&self.config.plugins);
+        if self.config.launch.width_enabled && self.config.launch.height_enabled {
+            self.config.launch.remember_resolution();
+        }
         self.save_config();
         let config_for_launch = self.config.clone();
 
@@ -530,6 +579,12 @@ impl AppView {
             LaunchTab::Advanced => self.render_launch_advanced(view, p),
             LaunchTab::Island => self.render_launch_island(view, p),
         };
+        let content = animate_enter(
+            v_flex().w_full().relative().child(content),
+            ("launch-tab-content", self.launch.tab as usize),
+            8.0,
+            200,
+        );
 
         v_flex()
             .id("launch-scroll")
@@ -596,6 +651,369 @@ impl AppView {
             .child(tab_bar)
             .child(content)
             .into_any_element()
+    }
+
+    /// 启动页内的游戏更新面板：检查到更新、预下载或任务进行中时直接显示操作入口。
+    fn render_launch_game_update_panel(
+        &self,
+        view: &Entity<AppView>,
+        p: Palette,
+    ) -> Option<AnyElement> {
+        let progress = &self.home.game_update_progress;
+        let check = self.home.game_update.as_ref();
+        let busy = self.home.game_update_action || progress.busy;
+        let update_available = check.map(|item| item.update_available).unwrap_or(false);
+        let preview_target = check.and_then(|item| item.preview_target.clone());
+        let cache_ready = check.map(|item| item.cache_ready).unwrap_or(false);
+        let cached_target = check.and_then(|item| item.cached_target.clone());
+        let cache_hint = cache_ready && cached_target.is_some();
+        let has_merge_target = update_available
+            && cache_ready
+            && cached_target.as_deref()
+                == check.and_then(|item| item.release_version.as_deref());
+        let has_preview_merge = preview_target.is_some()
+            && cache_ready
+            && cached_target.as_deref() == preview_target.as_deref();
+
+        if !(busy || update_available || preview_target.is_some() || cache_hint) {
+            return None;
+        }
+
+        let local_version = check
+            .map(|item| item.local_version.clone())
+            .unwrap_or_default();
+        let game_running = self.launch.game_status.running;
+        let can_apply = self.elevated && !game_running && !busy;
+        let can_download = self.elevated && !busy;
+
+        let mut panel = v_flex()
+            .w_full()
+            .gap(px(10.))
+            .p(px(12.))
+            .rounded(px(12.))
+            .bg(p.card_alt)
+            .border_1()
+            .border_color(p.border)
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .gap(px(8.))
+                    .child(icon(IconName::Download, 16., p.accent_bright))
+                    .child(
+                        div()
+                            .text_size(px(13.5))
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_color(p.text)
+                            .child("游戏更新"),
+                    )
+                    .when(!local_version.is_empty(), |el| {
+                        el.child(chip(
+                            format!("当前 {local_version}"),
+                            p.chip_bg,
+                            p.muted,
+                        ))
+                    }),
+            );
+
+        if busy {
+            let percent = progress.percent.unwrap_or(0);
+            let ratio = (percent as f32 / 100.0).clamp(0.02, 1.0);
+            let heading = if progress.stage.is_empty() {
+                "正在处理…".to_owned()
+            } else {
+                progress.stage.clone()
+            };
+            let message = if progress.message.is_empty() {
+                "正在准备…".to_owned()
+            } else {
+                progress.message.clone()
+            };
+            panel = panel.child(
+                v_flex()
+                    .w_full()
+                    .gap(px(6.))
+                    .p(px(10.))
+                    .rounded(px(10.))
+                    .bg(p.card)
+                    .border_1()
+                    .border_color(p.border)
+                    .child(
+                        h_flex()
+                            .w_full()
+                            .items_center()
+                            .justify_between()
+                            .gap(px(8.))
+                            .child(
+                                div()
+                                    .text_size(px(12.5))
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_color(p.text)
+                                    .child(heading),
+                            )
+                            .child(
+                                div()
+                                    .text_size(px(11.))
+                                    .text_color(p.muted)
+                                    .child(format!("{percent}%")),
+                            ),
+                    )
+                    .child(
+                        div()
+                            .text_size(px(11.5))
+                            .text_color(p.muted)
+                            .child(message),
+                    )
+                    .child(
+                        div()
+                            .w_full()
+                            .h(px(6.))
+                            .rounded(px(999.))
+                            .bg(p.chip_bg)
+                            .child(
+                                div()
+                                    .w(relative(ratio))
+                                    .h(px(6.))
+                                    .rounded(px(999.))
+                                    .bg(gradient(90., p.accent, p.accent_bright)),
+                            ),
+                    )
+                    .when(progress.total_bytes > 0, |el| {
+                        el.child(
+                            div()
+                                .text_size(px(10.5))
+                                .text_color(p.faint)
+                                .child(format!(
+                                    "{:.1} MB / {:.1} MB",
+                                    progress.done_bytes as f64 / 1_048_576.0,
+                                    progress.total_bytes as f64 / 1_048_576.0
+                                )),
+                        )
+                    }),
+            );
+        } else {
+            if update_available {
+                let target = check
+                    .and_then(|item| item.release_version.clone())
+                    .unwrap_or_default();
+                let subtitle = if has_merge_target {
+                    format!("当前 {local_version} → {target}，已有预下载缓存，更新将替换游戏文件，请先关闭游戏")
+                } else {
+                    format!("当前 {local_version} → {target}，更新将替换游戏文件，请先关闭游戏")
+                };
+                let view_btn = view.clone();
+                panel = panel.child(
+                    h_flex()
+                        .w_full()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(10.))
+                        .p(px(10.))
+                        .rounded(px(10.))
+                        .bg(p.card)
+                        .border_1()
+                        .border_color(p.border)
+                        .child(
+                            v_flex()
+                                .gap(px(2.))
+                                .flex_1()
+                                .min_w(px(0.))
+                                .child(
+                                    h_flex()
+                                        .items_center()
+                                        .gap(px(6.))
+                                        .child(
+                                            div()
+                                                .text_size(px(13.))
+                                                .font_weight(FontWeight::SEMIBOLD)
+                                                .text_color(p.text)
+                                                .child(format!("发现新版本 v{target}")),
+                                        )
+                                        .when(has_merge_target, |el| {
+                                            el.child(chip("缓存已就绪", p.chip_bg, p.green))
+                                        }),
+                                )
+                                .child(
+                                    div()
+                                        .text_size(px(11.5))
+                                        .text_color(p.muted)
+                                        .child(subtitle),
+                                ),
+                        )
+                        .child(
+                            Button::new("launch-game-update-install")
+                                .label("更新游戏")
+                                .icon(IconName::Download)
+                                .primary()
+                                .compact()
+                                .disabled(!can_apply)
+                                .on_click(move |_, _, cx| {
+                                    view_btn.update(cx, |this, cx| {
+                                        this.start_install_game_update(false, cx);
+                                        cx.notify();
+                                    });
+                                }),
+                        ),
+                );
+            }
+
+            if let Some(preview) = preview_target.clone() {
+                let ready_for_preview = has_preview_merge;
+                let (title, subtitle, label, icon_name, is_merge) = if ready_for_preview {
+                    (
+                        format!("预下载 v{preview} 缓存齐全"),
+                        "合并将替换游戏文件，请先关闭游戏；提前合并可能导致暂时无法进入游戏"
+                            .to_owned(),
+                        "合并预下载",
+                        IconName::CircleCheck,
+                        true,
+                    )
+                } else {
+                    (
+                        format!("预下载 v{preview} 可用"),
+                        "边玩边下，只写入游戏目录的 chunk 缓存，不影响当前游戏".to_owned(),
+                        "开始预下载",
+                        IconName::Download,
+                        false,
+                    )
+                };
+                let enabled = if is_merge { can_apply } else { can_download };
+                let view_btn = view.clone();
+                let button: AnyElement = if is_merge {
+                    Button::new("launch-game-update-merge")
+                        .label(label)
+                        .icon(icon_name)
+                        .outline()
+                        .compact()
+                        .disabled(!enabled)
+                        .on_click(move |_, _, cx| {
+                            view_btn.update(cx, |this, cx| {
+                                this.start_install_game_update(true, cx);
+                                cx.notify();
+                            });
+                        })
+                        .into_any_element()
+                } else {
+                    Button::new("launch-game-update-predownload")
+                        .label(label)
+                        .icon(icon_name)
+                        .primary()
+                        .compact()
+                        .disabled(!enabled)
+                        .on_click(move |_, _, cx| {
+                            view_btn.update(cx, |this, cx| {
+                                this.start_predownload(cx);
+                                cx.notify();
+                            });
+                        })
+                        .into_any_element()
+                };
+                panel = panel.child(
+                    h_flex()
+                        .w_full()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(10.))
+                        .p(px(10.))
+                        .rounded(px(10.))
+                        .bg(p.card)
+                        .border_1()
+                        .border_color(p.border)
+                        .child(
+                            v_flex()
+                                .gap(px(2.))
+                                .flex_1()
+                                .min_w(px(0.))
+                                .child(
+                                    div()
+                                        .text_size(px(13.))
+                                        .font_weight(FontWeight::SEMIBOLD)
+                                        .text_color(p.text)
+                                        .child(title),
+                                )
+                                .child(
+                                    div()
+                                        .text_size(px(11.5))
+                                        .text_color(p.muted)
+                                        .child(subtitle),
+                                ),
+                        )
+                        .child(button),
+                );
+            }
+
+            if cache_hint && !update_available && preview_target.is_none() {
+                let cached = cached_target.clone().unwrap_or_default();
+                let view_btn = view.clone();
+                panel = panel.child(
+                    h_flex()
+                        .w_full()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(10.))
+                        .p(px(10.))
+                        .rounded(px(10.))
+                        .bg(p.card)
+                        .border_1()
+                        .border_color(p.border)
+                        .child(
+                            div()
+                                .text_size(px(12.))
+                                .text_color(p.muted)
+                                .child(format!("本地已有预下载缓存 v{cached}")),
+                        )
+                        .child(
+                            Button::new("launch-game-update-merge")
+                                .label("合并预下载")
+                                .icon(IconName::CircleCheck)
+                                .outline()
+                                .compact()
+                                .disabled(!can_apply)
+                                .on_click(move |_, _, cx| {
+                                    view_btn.update(cx, |this, cx| {
+                                        this.start_install_game_update(true, cx);
+                                        cx.notify();
+                                    });
+                                }),
+                        ),
+                );
+            }
+
+            if !self.elevated {
+                panel = panel.child(
+                    h_flex()
+                        .items_center()
+                        .gap(px(6.))
+                        .child(icon(IconName::TriangleAlert, 12., p.orange))
+                        .child(
+                            div()
+                                .text_size(px(11.))
+                                .text_color(p.orange)
+                                .child("需要管理员权限才能下载或安装更新"),
+                        ),
+                );
+            } else if game_running && (update_available || has_preview_merge) {
+                panel = panel.child(
+                    h_flex()
+                        .items_center()
+                        .gap(px(6.))
+                        .child(icon(IconName::TriangleAlert, 12., p.orange))
+                        .child(
+                            div()
+                                .text_size(px(11.))
+                                .text_color(p.orange)
+                                .child("游戏运行中，更新或合并前请先关闭游戏"),
+                        ),
+                );
+            }
+        }
+
+        Some(animate_enter(
+            panel.relative(),
+            "launch-game-update-panel",
+            6.0,
+            220,
+        ))
     }
 
     pub(super) fn render_game_card(&self, view: &Entity<AppView>, p: Palette) -> AnyElement {
@@ -808,6 +1226,9 @@ impl AppView {
                                 .child(status.message.clone()),
                         ),
                 )
+            })
+            .when_some(self.render_launch_game_update_panel(view, p), |el, panel| {
+                el.child(panel)
             })
             .child(div().h(px(1.)).w_full().bg(p.border))
             .child(
