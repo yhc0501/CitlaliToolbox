@@ -178,10 +178,13 @@ bash tools/build.sh release
 打包安装程序（需要 Inno Setup 6）：
 
 ```bash
-ISCC.exe installer.iss
+powershell -ExecutionPolicy Bypass -File tools/build-installer.ps1
 # 产物：dist\CitlaliToolbox-<版本>-Setup.exe
 ```
 
+> 版本号统一只在 `Cargo.toml` 的 `package.version` 中修改：
+> 应用清单版本由 `tools/patch-manifest.ps1` 自动注入，安装包版本由 `tools/build-installer.ps1` 读取并传入；`Cargo.lock` 会在 `cargo build` 时自动更新。
+>
 > 程序使用自定义应用清单（DPI、兼容性与 `asInvoker`），启动时会自动请求管理员权限。
 > GPUI 会向可执行文件写入自己的清单，因此构建后需要通过 `tools/build.sh` 或 `tools/patch-manifest.ps1` 覆盖为项目清单。
 

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity version="0.3.3.0" processorArchitecture="*" name="CitlaliToolbox" type="win32"/>
+  <!-- 版本号由 tools/patch-manifest.ps1 从 Cargo.toml 自动注入，不要手动修改 -->
+  <assemblyIdentity version="0.0.0.0" processorArchitecture="*" name="CitlaliToolbox" type="win32"/>
   <description>Citlali Toolbox</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>

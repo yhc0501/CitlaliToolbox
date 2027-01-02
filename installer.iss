@@ -1,11 +1,12 @@
 ; 茜特拉莉工具箱 · Rust + GPUI 版 Inno Setup 脚本
 ; 使用方法（先执行 cargo build --release）:
-;   iscc installer.iss
+;   powershell -ExecutionPolicy Bypass -File tools/build-installer.ps1
 
 #define MyAppName "茜特拉莉工具箱"
 #define MyAppShortName "CitlaliToolbox"
+; 版本号统一从 Cargo.toml 读取，不要在此手动修改
 #ifndef MyAppVersion
-  #define MyAppVersion "0.3.3"
+  #error "MyAppVersion is not defined. Use tools/build-installer.ps1 or pass /DMyAppVersion=<Cargo.toml version>"
 #endif
 #define MyAppPublisher "Citlali Toolbox"
 #define MyAppExeName "CitlaliToolbox.exe"

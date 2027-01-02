@@ -36,10 +36,6 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $false
 
           $version = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
-          $manifestVersion = (Select-String -Path assets\app.manifest -Pattern 'assemblyIdentity version="([^"]+)"').Matches[0].Groups[1].Value
-          $installerVersion = (Select-String -Path installer.iss -Pattern '#define MyAppVersion "([^"]+)"').Matches[0].Groups[1].Value
-          if ($manifestVersion -ne "$version.0") { throw "assets/app.manifest version ($manifestVersion) does not match Cargo.toml ($version)" }
-          if ($installerVersion -ne "$version") { throw "installer.iss version ($installerVersion) does not match Cargo.toml ($version)" }
           "version=$version" >> $env:GITHUB_OUTPUT
           Write-Host "Current version: $version"
 
@@ -101,15 +97,11 @@ jobs:
           "GPUI_FXC_PATH=$fxc" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           Write-Host "Using fxc: $fxc"
 
-      - name: Read and verify version
+      - name: Read version from Cargo.toml
         id: version
         shell: pwsh
         run: |
           $version = (Select-String -Path Cargo.toml -Pattern '^version\s*=\s*"([^"]+)"').Matches[0].Groups[1].Value
-          $manifestVersion = (Select-String -Path assets\app.manifest -Pattern 'assemblyIdentity version="([^"]+)"').Matches[0].Groups[1].Value
-          $installerVersion = (Select-String -Path installer.iss -Pattern '#define MyAppVersion "([^"]+)"').Matches[0].Groups[1].Value
-          if ($manifestVersion -ne "$version.0") { throw "assets/app.manifest version ($manifestVersion) does not match Cargo.toml ($version)" }
-          if ($installerVersion -ne "$version") { throw "installer.iss version ($installerVersion) does not match Cargo.toml ($version)" }
           "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           Write-Host "Version: $version"
@@ -133,17 +125,8 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          $candidates = @(
-            'C:\Program Files (x86)\Inno Setup 6\ISCC.exe',
-            'C:\Program Files\Inno Setup 6\ISCC.exe'
-          )
-          $iscc = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $iscc) {
-            $iscc = Get-ChildItem 'C:\Program Files*\Inno Setup*\ISCC.exe' -ErrorAction SilentlyContinue |
-              Select-Object -First 1 -ExpandProperty FullName
-          }
-          if (-not $iscc) { throw 'ISCC.exe not found' }
-          & $iscc installer.iss
+          & powershell -NoProfile -ExecutionPolicy Bypass -File tools/build-installer.ps1
+          if ($LASTEXITCODE -ne 0) { throw "Installer build failed (exit code $LASTEXITCODE)" }
           $asset = "dist\CitlaliToolbox-$env:VERSION-Setup.exe"
           if (-not (Test-Path $asset)) { throw "Installer not found: $asset" }
           $hash = (Get-FileHash $asset -Algorithm SHA256).Hash.ToLower()
