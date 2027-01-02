@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use gpui_kit::assets::IconName;
 use gpui_kit::component::switch::Switch;
+use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::{h_flex, v_flex, Sizable as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::*;
@@ -520,11 +521,13 @@ impl AppView {
                 ),
         );
 
+        let mut list = v_flex().w_full().gap(px(6.));
+
         if show_four && !pending_fours.is_empty() {
             let mut pending_row = h_flex()
                 .w_full()
                 .items_center()
-                .gap(px(6.))
+                .gap(px(5.))
                 .flex_wrap()
                 .child(
                     div()
@@ -539,25 +542,33 @@ impl AppView {
             for (four, count) in &pending_fours {
                 pending_row = pending_row.child(self.render_four_star_chip(four, *count, p));
             }
-            body = body.child(pending_row);
+            list = list.child(pending_row);
         }
 
         if fives.is_empty() {
-            body = body.child(
+            list = list.child(
                 h_flex()
                     .w_full()
                     .justify_center()
                     .py(px(18.))
                     .child(muted_text("还没有五星记录，先抽几发再来看看吧。", p)),
             );
+            body = body.child(list);
             return body.into_any_element();
         }
 
         for (block_index, item) in fives.iter().take(MAX_BAR_ROWS).enumerate() {
-            body = body.child(self.render_bar_row(item, kind, &cycle_fours[block_index], p));
+            list = list.child(self.render_bar_row(
+                item,
+                kind,
+                &cycle_fours[block_index],
+                idx,
+                block_index,
+                p,
+            ));
         }
         if total_records > MAX_BAR_ROWS {
-            body = body.child(muted_text(
+            list = list.child(muted_text(
                 format!(
                     "仅显示最近 {} 条五星记录，共 {} 条。",
                     MAX_BAR_ROWS, total_records
@@ -565,6 +576,7 @@ impl AppView {
                 p,
             ));
         }
+        body = body.child(list);
         body.into_any_element()
     }
 
@@ -704,6 +716,8 @@ impl AppView {
         item: &SummaryItem,
         kind: PoolKind,
         four_groups: &[(&SummaryItem, i32)],
+        pool_index: usize,
+        row_index: usize,
         p: Palette,
     ) -> AnyElement {
         let pulls = item.last_pull;
@@ -711,7 +725,12 @@ impl AppView {
         let (c1, c2, badge) = (tier.c1, tier.c2, tier.badge);
         let ratio = (pulls as f32 / kind.guarantee() as f32).clamp(0.08, 1.0);
         let show_wai = kind.is_event() && !item.is_up;
-        let date = local_time(item.time, "%m-%d");
+        let tooltip_text: SharedString = format!(
+            "{} · 抽取时间 {}",
+            item.name,
+            local_time(item.time, "%Y-%m-%d %H:%M:%S")
+        )
+        .into();
 
         let bar = h_flex()
             .h_full()
@@ -745,7 +764,7 @@ impl AppView {
             });
 
         let wai_slot = h_flex()
-            .size(px(24.))
+            .size(px(22.))
             .flex_shrink_0()
             .items_center()
             .justify_center()
@@ -756,26 +775,26 @@ impl AppView {
                     .bg(with_alpha(rgb(WAI_RED), 0.10))
                     .child(
                         div()
-                            .text_size(px(11.))
+                            .text_size(px(10.5))
                             .font_weight(FontWeight::BOLD)
                             .text_color(rgb(WAI_RED))
                             .child("歪"),
                     )
             });
 
-        let mut block = v_flex().w_full().gap(px(5.)).child(
+        let mut block = v_flex().w_full().gap(px(3.)).child(
             h_flex()
                 .w_full()
                 .items_center()
                 .gap(px(7.))
                 .child(
-                    v_flex()
-                        .w(px(38.))
+                    h_flex()
+                        .id(("bar-avatar-tooltip", pool_index * 1000 + row_index))
                         .flex_shrink_0()
-                        .items_center()
-                        .gap(px(2.))
-                        .child(self.render_item_tile(&item.name, &item.icon, item.quality, 36., p))
-                        .child(div().text_size(px(9.5)).text_color(p.faint).child(date)),
+                        .child(self.render_item_tile(&item.name, &item.icon, item.quality, 34., p))
+                        .tooltip(move |window, cx| {
+                            Tooltip::new(tooltip_text.clone()).build(window, cx)
+                        }),
                 )
                 .child(
                     div()
@@ -796,15 +815,14 @@ impl AppView {
             let mut fours_row = h_flex()
                 .w_full()
                 .items_center()
-                .gap(px(6.))
+                .gap(px(5.))
                 .flex_wrap()
-                .pl(px(45.));
+                .pl(px(41.));
             for (four, count) in four_groups {
                 fours_row = fours_row.child(self.render_four_star_chip(four, *count, p));
             }
             block = block.child(fours_row);
         }
-        block = block.child(div().w_full().h(px(1.)).bg(p.border));
         block.into_any_element()
     }
 
@@ -812,22 +830,22 @@ impl AppView {
     fn render_four_star_chip(&self, item: &SummaryItem, count: i32, p: Palette) -> AnyElement {
         h_flex()
             .relative()
-            .size(px(26.))
+            .size(px(24.))
             .flex_shrink_0()
-            .child(self.render_item_tile(&item.name, &item.icon, item.quality, 26., p))
+            .child(self.render_item_tile(&item.name, &item.icon, item.quality, 24., p))
             .child(
                 h_flex()
                     .absolute()
-                    .top(px(-3.))
-                    .right(px(-3.))
-                    .min_w(px(14.))
-                    .h(px(14.))
-                    .px(px(3.))
+                    .top(px(-2.5))
+                    .right(px(-2.5))
+                    .min_w(px(13.))
+                    .h(px(13.))
+                    .px(px(2.5))
                     .items_center()
                     .justify_center()
-                    .rounded(px(5.))
+                    .rounded(px(4.5))
                     .bg(rgb(0x2A2F3A))
-                    .text_size(px(9.))
+                    .text_size(px(8.5))
                     .font_weight(FontWeight::BOLD)
                     .text_color(rgb(0xFFFFFF))
                     .child(format!("{count}")),
