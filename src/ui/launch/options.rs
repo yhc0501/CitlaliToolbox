@@ -208,7 +208,7 @@ impl AppView {
                                     .min_w(px(0.))
                                     .text_size(px(12.))
                                     .text_color(p.orange)
-                                    .child("当前账号缺少 SToken（网页登录不会提供），无法自动登录游戏。请在「祈愿记录 → 米游社账号」中使用「米游社扫码登录」重新登录。"),
+                                    .child("当前账号缺少 SToken（网页登录不会提供），无法自动登录游戏。请前往「米游社 → 账号管理」使用「米游社扫码登录」重新登录。"),
                             ),
                     );
                 }
@@ -246,8 +246,7 @@ impl AppView {
                             let view = view.clone();
                             move |_, _, cx| {
                                 view.update(cx, |this, cx| {
-                                    this.enter_gacha(cx);
-                                    cx.notify();
+                                    this.open_account_manager_dialog(cx);
                                 });
                             }
                         }),
@@ -272,7 +271,7 @@ impl AppView {
                                 div()
                                     .text_size(px(11.5))
                                     .text_color(p.muted)
-                                    .child("前往「祈愿记录」页面扫码登录，或手动输入 Cookie"),
+                                    .child("前往「米游社 → 账号管理」扫码登录，或手动输入 Cookie"),
                             ),
                     )
                     .child(
@@ -285,8 +284,7 @@ impl AppView {
                                 let view = view.clone();
                                 move |_, _, cx| {
                                     view.update(cx, |this, cx| {
-                                        this.enter_gacha(cx);
-                                        cx.notify();
+                                        this.open_account_manager_dialog(cx);
                                     });
                                 }
                             }),

@@ -6,6 +6,7 @@ mod config;
 mod gacha;
 mod home;
 mod hoyolab;
+mod miyoushe;
 mod paths;
 mod plugins;
 mod redeem;

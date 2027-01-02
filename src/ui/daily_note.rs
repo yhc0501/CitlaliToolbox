@@ -11,7 +11,7 @@ use crate::redeem::{self, RedeemCode};
 use crate::ui::theme::{gradient, Palette};
 use crate::ui::widgets::*;
 use crate::ui::{AppView, Page};
-use crate::win::baike::{ActivityItem, BaikeDaily, MaterialItem};
+use crate::win::baike::{ActivityItem, BaikeDaily, BirthdayInfo, MaterialGroup, MaterialItem};
 
 const AUTO_REFRESH_INTERVAL: Duration = Duration::from_secs(300);
 const REDEEM_REFRESH_INTERVAL: Duration = Duration::from_secs(300);
@@ -172,7 +172,8 @@ impl AppView {
         }
     }
 
-    /// 通过隐藏的 WebView2 抓取原神百科的今日素材/生日与近期活动；同一天只自动抓取一次。
+    /// 通过隐藏的 WebView2 抓取原神百科的今日素材/生日与近期活动。
+    /// 同一天只自动抓取一次，并优先读取本地当天缓存；手动「立即刷新」会强制重新抓取并更新缓存。
     pub(super) fn load_daily_extras(&mut self, cx: &mut Context<Self>, force: bool) {
         if self.daily_note.extras_busy {
             return;
@@ -181,16 +182,31 @@ impl AppView {
         if !force && self.daily_note.extras_attempt_day == today {
             return;
         }
+        let data_dir = self.data_dir();
+        if !force {
+            if let Some(cached) = crate::win::baike::load_cached_daily(&data_dir, &today) {
+                self.daily_note.extras = Some(cached);
+                self.daily_note.extras_attempt_day = today;
+                self.daily_note.extras_busy = false;
+                cx.notify();
+                return;
+            }
+        }
         self.daily_note.extras_epoch += 1;
         let epoch = self.daily_note.extras_epoch;
         self.daily_note.extras_busy = true;
-        self.daily_note.extras_attempt_day = today;
+        self.daily_note.extras_attempt_day = today.clone();
         cx.notify();
 
-        let dir = self.data_dir().join("WebView2Scraper");
+        let dir = data_dir.join("WebView2Scraper");
+        let cache_day = today;
         cx.spawn(async move |this, cx| {
             let result = cx
-                .background_spawn(async move { crate::win::baike::fetch_daily(&dir) })
+                .background_spawn(async move {
+                    let result = crate::win::baike::fetch_daily(&dir);
+                    let _ = crate::win::baike::save_cached_daily(&data_dir, &cache_day, &result);
+                    result
+                })
                 .await;
             let _ = this.update(cx, |this, cx| {
                 if this.daily_note.extras_epoch != epoch {
@@ -310,7 +326,7 @@ impl AppView {
                 ),
             ));
 
-        root = root.child(self.render_gacha_account_card(view, p));
+        root = root.child(self.render_account_quick_strip(view, p));
         root = root.child(
             card(p).gap(px(8.)).child(config_switch(
                 "daily-note-auto-refresh",
@@ -446,11 +462,11 @@ impl AppView {
     }
 
     fn render_materials_card(&self, p: Palette) -> AnyElement {
-        let mut header_value = String::new();
-        let mut body = v_flex().w_full().gap(px(10.));
+        let mut header_right = h_flex().items_center().gap(px(8.));
+        let mut body = v_flex().w_full().gap(px(12.));
         match &self.daily_note.extras {
             None => {
-                body = body.child(muted_text(
+                body = body.child(material_placeholder(
                     if self.daily_note.extras_busy {
                         "正在加载今日素材与生日…"
                     } else {
@@ -460,81 +476,53 @@ impl AppView {
                 ));
             }
             Some(extras) => {
+                header_right = header_right.child(birthday_badge(extras.birthday.as_ref(), p));
                 if !extras.date.is_empty() {
-                    header_value = extras.date.clone();
+                    header_right = header_right.child(chip(
+                        extras.date.clone(),
+                        p.chip_bg,
+                        p.accent_bright,
+                    ));
                 }
-                body = body.child(self.render_birthday_row(p));
                 if let Some(error) = &extras.materials_error {
-                    body = body.child(
-                        div()
-                            .text_size(px(12.))
-                            .text_color(p.danger)
-                            .child(format!("今日素材加载失败: {error}")),
-                    );
+                    body = body.child(material_error_box(
+                        format!("今日素材加载失败: {error}"),
+                        p,
+                    ));
                 } else if extras.groups.is_empty() {
-                    body = body.child(muted_text("暂无今日素材数据", p));
+                    body = body.child(material_placeholder("暂无今日素材数据", p));
                 } else {
-                    for group in &extras.groups {
-                        let mut items_row = h_flex().w_full().flex_wrap().gap(px(8.));
-                        for item in &group.items {
-                            items_row = items_row.child(material_item_chip(item, p));
+                    let mut rows = v_flex().w_full().gap(px(12.));
+                    for chunk in extras.groups.chunks(2) {
+                        let mut row = h_flex().w_full().items_start().gap(px(12.));
+                        for group in chunk {
+                            row = row.child(material_category_panel(group, p));
                         }
-                        body = body.child(
-                            v_flex()
-                                .w_full()
-                                .gap(px(6.))
-                                .child(
-                                    div()
-                                        .text_size(px(12.))
-                                        .font_weight(FontWeight::SEMIBOLD)
-                                        .text_color(p.muted)
-                                        .child(group.category.clone()),
-                                )
-                                .child(items_row),
-                        );
+                        rows = rows.child(row);
                     }
+                    body = body.child(rows);
                 }
             }
         }
-        card(p)
-            .child(detail_header(
-                IconName::CalendarDays,
-                "今日素材",
-                header_value,
-                p.accent_bright,
-                p,
-            ))
-            .child(body)
-            .into_any_element()
-    }
-
-    fn render_birthday_row(&self, p: Palette) -> AnyElement {
-        let birthday = self
-            .daily_note
-            .extras
-            .as_ref()
-            .and_then(|extras| extras.birthday.as_ref())
-            .filter(|birthday| !birthday.name.is_empty());
-        match birthday {
-            Some(birthday) => h_flex()
-                .items_center()
-                .gap(px(8.))
-                .child(icon_tile(IconName::Cake, p.chip_bg, p.pink, 26.))
-                .child(
-                    div()
-                        .text_size(px(13.))
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .text_color(p.text)
-                        .child(format!("今日生日：{}", birthday.name)),
-                )
-                .into_any_element(),
-            None => h_flex()
-                .items_center()
-                .gap(px(8.))
-                .child(icon_tile(IconName::Cake, p.chip_bg, p.muted, 26.))
-                .child(muted_text("今日没有角色生日", p))
-                .into_any_element(),
-        }
+        let header = h_flex()
+            .w_full()
+            .items_center()
+            .justify_between()
+            .gap(px(12.))
+            .child(
+                h_flex()
+                    .items_center()
+                    .gap(px(8.))
+                    .child(icon_tile(
+                        IconName::CalendarDays,
+                        p.accent_soft,
+                        p.accent_bright,
+                        30.,
+                    ))
+                    .child(title("今日素材", p)),
+            )
+            .child(header_right);
+        card(p).child(header).child(body).into_any_element()
     }
 
     fn render_activities_card(&self, p: Palette) -> AnyElement {
@@ -645,30 +633,297 @@ impl AppView {
     }
 }
 
-fn material_item_chip(item: &MaterialItem, p: Palette) -> AnyElement {
-    v_flex()
-        .gap(px(2.))
+struct DomainBucket<'a> {
+    domain: String,
+    items: Vec<&'a MaterialItem>,
+}
+
+fn normalize_image_url(src: &str) -> Option<String> {
+    let src = src.trim();
+    if src.is_empty() {
+        return None;
+    }
+    if src.starts_with("http://") || src.starts_with("https://") || src.starts_with("data:") {
+        Some(src.to_owned())
+    } else if let Some(rest) = src.strip_prefix("//") {
+        Some(format!("https://{rest}"))
+    } else if src.starts_with('/') {
+        Some(format!("https://baike.mihoyo.com{src}"))
+    } else {
+        Some(src.to_owned())
+    }
+}
+
+fn material_placeholder(text: impl Into<SharedString>, p: Palette) -> AnyElement {
+    h_flex()
+        .w_full()
+        .items_center()
+        .justify_center()
+        .gap(px(8.))
+        .py(px(12.))
+        .child(icon(IconName::Sparkles, 15., p.faint))
+        .child(
+            div()
+                .text_size(px(12.))
+                .text_color(p.muted)
+                .child(text.into()),
+        )
+        .into_any_element()
+}
+
+fn material_error_box(text: String, p: Palette) -> AnyElement {
+    h_flex()
+        .w_full()
+        .items_center()
+        .gap(px(8.))
         .px(px(10.))
-        .py(px(7.))
+        .py(px(8.))
         .rounded(px(10.))
+        .bg(p.chip_bg)
+        .child(icon(IconName::CircleAlert, 14., p.danger))
+        .child(div().text_size(px(12.)).text_color(p.danger).child(text))
+        .into_any_element()
+}
+
+fn birthday_badge(birthday: Option<&BirthdayInfo>, p: Palette) -> AnyElement {
+    let birthday = birthday.filter(|birthday| !birthday.name.is_empty());
+    match birthday {
+        Some(birthday) => {
+            let mut avatar = div()
+                .relative()
+                .size(px(20.))
+                .flex_shrink_0()
+                .rounded(px(999.))
+                .bg(p.chip_bg)
+                .overflow_hidden()
+                .child(
+                    h_flex()
+                        .absolute()
+                        .top(px(0.))
+                        .left(px(0.))
+                        .size_full()
+                        .items_center()
+                        .justify_center()
+                        .child(icon(IconName::Cake, 11., p.pink)),
+                );
+            if let Some(src) = normalize_image_url(&birthday.img) {
+                avatar = avatar.child(
+                    img(ImageSource::from(src))
+                        .absolute()
+                        .top(px(0.))
+                        .left(px(0.))
+                        .size_full()
+                        .object_fit(ObjectFit::Cover),
+                );
+            }
+            h_flex()
+                .items_center()
+                .gap(px(5.))
+                .pl(px(4.))
+                .pr(px(9.))
+                .py(px(3.))
+                .rounded(px(999.))
+                .bg(p.chip_bg)
+                .child(avatar)
+                .child(
+                    div()
+                        .text_size(px(11.5))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(p.pink)
+                        .child(format!("今日生日 · {}", birthday.name)),
+                )
+                .into_any_element()
+        }
+        None => h_flex()
+            .items_center()
+            .gap(px(5.))
+            .child(icon(IconName::Cake, 13., p.faint))
+            .child(
+                div()
+                    .text_size(px(11.5))
+                    .text_color(p.faint)
+                    .child("今日无角色生日"),
+            )
+            .into_any_element(),
+    }
+}
+
+fn category_style(category: &str, p: Palette) -> (IconName, Rgba, Rgba) {
+    if category.contains("武器") {
+        (IconName::Swords, p.orange, p.orange_soft)
+    } else if category.contains("天赋") || category.contains("角色") || category.contains("培养") {
+        (IconName::Sparkles, p.accent_bright, p.accent_soft)
+    } else {
+        (IconName::Package, p.blue, p.chip_bg)
+    }
+}
+
+fn group_materials_by_domain(group: &MaterialGroup) -> Vec<DomainBucket<'_>> {
+    let mut buckets: Vec<DomainBucket> = Vec::new();
+    for item in &group.items {
+        let domain = if item.domain.trim().is_empty() {
+            "其他".to_owned()
+        } else {
+            item.domain.trim().to_owned()
+        };
+        if let Some(bucket) = buckets.iter_mut().find(|bucket| bucket.domain == domain) {
+            bucket.items.push(item);
+        } else {
+            buckets.push(DomainBucket {
+                domain,
+                items: vec![item],
+            });
+        }
+    }
+    buckets.sort_by(|left, right| {
+        right
+            .items
+            .len()
+            .cmp(&left.items.len())
+            .then_with(|| left.domain.cmp(&right.domain))
+    });
+    buckets
+}
+
+fn material_category_panel(group: &MaterialGroup, p: Palette) -> AnyElement {
+    let (icon_name, color, soft) = category_style(&group.category, p);
+    let buckets = group_materials_by_domain(group);
+    let unit = if group.category.contains("武器") {
+        "件武器"
+    } else if group.category.contains("天赋") || group.category.contains("角色") {
+        "位角色"
+    } else {
+        "项"
+    };
+    let mut panel = v_flex()
+        .flex_1()
+        .min_w(px(0.))
+        .gap(px(10.))
+        .p(px(14.))
+        .rounded(px(14.))
         .bg(p.card_alt)
         .border_1()
         .border_color(p.border)
         .child(
+            h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(8.))
+                .child(icon_tile(icon_name, soft, color, 26.))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w(px(0.))
+                        .text_size(px(13.5))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .text_color(p.text)
+                        .child(group.category.clone()),
+                )
+                .child(chip(
+                    format!("{} {unit}", group.items.len()),
+                    p.chip_bg,
+                    p.muted,
+                )),
+        );
+    let mut list = v_flex().w_full().gap(px(8.));
+    for bucket in buckets {
+        let mut pills = h_flex()
+            .flex_1()
+            .min_w(px(0.))
+            .flex_wrap()
+            .gap(px(6.));
+        for item in bucket.items {
+            pills = pills.child(material_item_pill(item, icon_name, color, p));
+        }
+        list = list.child(
+            h_flex()
+                .w_full()
+                .items_start()
+                .gap(px(8.))
+                .child(
+                    h_flex()
+                        .w(px(92.))
+                        .flex_shrink_0()
+                        .items_center()
+                        .gap(px(5.))
+                        .pt(px(4.))
+                        .child(div().w(px(3.)).h(px(11.)).rounded(px(2.)).bg(color))
+                        .child(
+                            div()
+                                .text_size(px(11.5))
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .text_color(p.muted)
+                                .child(bucket.domain),
+                        ),
+                )
+                .child(pills),
+        );
+    }
+    panel = panel.child(list);
+    panel.into_any_element()
+}
+
+fn material_avatar(
+    item: &MaterialItem,
+    fallback: IconName,
+    accent: Rgba,
+    size: f32,
+    p: Palette,
+) -> AnyElement {
+    let mut tile = div()
+        .relative()
+        .size(px(size))
+        .flex_shrink_0()
+        .rounded(px(999.))
+        .bg(p.chip_bg)
+        .overflow_hidden()
+        .child(
+            h_flex()
+                .absolute()
+                .top(px(0.))
+                .left(px(0.))
+                .size_full()
+                .items_center()
+                .justify_center()
+                .child(icon(fallback, size * 0.55, accent)),
+        );
+    if let Some(src) = normalize_image_url(&item.icon) {
+        tile = tile.child(
+            img(ImageSource::from(src))
+                .absolute()
+                .top(px(0.))
+                .left(px(0.))
+                .size_full()
+                .object_fit(ObjectFit::Cover),
+        );
+    }
+    tile.into_any_element()
+}
+
+fn material_item_pill(
+    item: &MaterialItem,
+    fallback: IconName,
+    accent: Rgba,
+    p: Palette,
+) -> AnyElement {
+    h_flex()
+        .items_center()
+        .gap(px(5.))
+        .pl(px(3.))
+        .pr(px(9.))
+        .py(px(3.))
+        .rounded(px(999.))
+        .bg(p.card)
+        .border_1()
+        .border_color(p.border)
+        .child(material_avatar(item, fallback, accent, 20., p))
+        .child(
             div()
-                .text_size(px(12.5))
-                .font_weight(FontWeight::SEMIBOLD)
+                .text_size(px(12.))
+                .font_weight(FontWeight::MEDIUM)
                 .text_color(p.text)
                 .child(item.name.clone()),
         )
-        .when(!item.domain.is_empty(), |el| {
-            el.child(
-                div()
-                    .text_size(px(11.))
-                    .text_color(p.faint)
-                    .child(item.domain.clone()),
-            )
-        })
         .into_any_element()
 }
 

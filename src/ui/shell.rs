@@ -58,6 +58,8 @@ impl AppView {
                             this.enter_gacha(cx);
                         } else if target == Page::DailyNote {
                             this.enter_daily_note(cx);
+                        } else if target == Page::Miyoushe {
+                            this.enter_miyoushe(cx);
                         } else if target == Page::Diagnostics {
                             this.enter_diagnostics(cx);
                         } else {
@@ -264,6 +266,13 @@ impl AppView {
                 self.page == Page::DailyNote,
                 "nav-daily-note",
                 IconName::Clock,
+            ))
+            .child(nav(
+                "米游社",
+                Page::Miyoushe,
+                self.page == Page::Miyoushe,
+                "nav-miyoushe",
+                IconName::MessagesSquare,
             ))
             .when(self.config.debug_mode, |el| {
                 el.child(nav(

@@ -496,17 +496,12 @@ impl AppView {
                             )
                             .child(
                                 Button::new("gacha-account-toggle")
-                                    .label(if self.gacha.show_account {
-                                        "收起账号"
-                                    } else {
-                                        "米游社账号"
-                                    })
-                                    .icon(IconName::UserRound)
+                                    .label("账号管理")
+                                    .icon(IconName::UserCog)
                                     .ghost()
                                     .on_click(move |_, _, cx| {
                                         view_account.update(cx, |this, cx| {
-                                            this.gacha.show_account = !this.gacha.show_account;
-                                            cx.notify();
+                                            this.open_account_manager_dialog(cx);
                                         });
                                     }),
                             ),

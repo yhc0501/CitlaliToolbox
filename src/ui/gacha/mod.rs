@@ -134,7 +134,6 @@ pub(super) struct GachaState {
     pub(super) status: String,
     pub(super) refreshing: bool,
     pub(super) show_manual: bool,
-    pub(super) show_account: bool,
     pub(super) aggressive: bool,
     pub(super) pool_views: [PoolCardView; 5],
     pub(super) pool_stat_modes: [PoolStatMode; 5],
@@ -162,7 +161,6 @@ impl GachaState {
             status: String::new(),
             refreshing: false,
             show_manual: false,
-            show_account: false,
             aggressive: false,
             pool_views: [PoolCardView::Grid; 5],
             pool_stat_modes: [PoolStatMode::Stats; 5],
@@ -352,9 +350,6 @@ impl AppView {
             ));
 
         root = root.child(self.render_gacha_controls(view, p));
-        if self.gacha.show_account {
-            root = root.child(self.render_gacha_account_card(view, p));
-        }
 
         if self.gacha.archives.is_empty() {
             let step = |number: &'static str, text: &'static str, p: Palette| -> AnyElement {

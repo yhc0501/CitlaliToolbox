@@ -717,7 +717,7 @@ impl AppView {
         changed
     }
 
-    fn open_external_link(&mut self, url: &str, cx: &mut Context<Self>) {
+    pub(super) fn open_external_link(&mut self, url: &str, cx: &mut Context<Self>) {
         let url = url.trim().to_owned();
         if url.is_empty() {
             return;

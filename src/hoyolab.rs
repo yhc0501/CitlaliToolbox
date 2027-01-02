@@ -273,14 +273,24 @@ fn json_i64(value: Option<&Value>) -> i64 {
     }
 }
 
-pub fn create_qr_login() -> Result<QrLogin> {
-    let headers = [
-        ("User-Agent", UA_HOYO),
+/// 扫码登录必须使用米游社 App 渠道（app_id = bll8iq97cem8）：
+/// 游戏 SDK / HYP 渠道签发的 SToken 无法用于米游社社区签到。
+fn qr_login_headers() -> [(&'static str, &'static str); 9] {
+    [
+        ("User-Agent", UA_MOBILE),
         ("Accept", "application/json"),
-        ("x-rpc-app_id", "ddxf5dufpuyo"),
-        ("x-rpc-client_type", "3"),
-        ("x-rpc-device_id", device_id_53()),
-    ];
+        ("x-rpc-app_id", APP_ID_CN),
+        ("x-rpc-client_type", "2"),
+        ("x-rpc-app_version", APP_VERSION),
+        ("x-rpc-game_biz", "bbs_cn"),
+        ("x-rpc-sdk_version", PASSPORT_SDK_VERSION),
+        ("x-rpc-account_version", PASSPORT_SDK_VERSION),
+        ("x-rpc-device_id", device_id_36()),
+    ]
+}
+
+pub fn create_qr_login() -> Result<QrLogin> {
+    let headers = qr_login_headers();
     let value = request_json("POST", ENDPOINT_CREATE_QR, &headers, Some("{}"))?;
     let data = check_retcode(&value)?;
     let url = json_text(data.get("url"));
@@ -292,13 +302,7 @@ pub fn create_qr_login() -> Result<QrLogin> {
 }
 
 pub fn query_qr_login(ticket: &str) -> Result<QrQueryResult> {
-    let headers = [
-        ("User-Agent", UA_HOYO),
-        ("Accept", "application/json"),
-        ("x-rpc-app_id", "ddxf5dufpuyo"),
-        ("x-rpc-client_type", "3"),
-        ("x-rpc-device_id", device_id_53()),
-    ];
+    let headers = qr_login_headers();
     let body = serde_json::json!({ "ticket": ticket }).to_string();
     let value = request_json("POST", ENDPOINT_QUERY_QR, &headers, Some(&body))?;
     let retcode = value.get("retcode").and_then(Value::as_i64).unwrap_or(-1);

@@ -41,6 +41,8 @@ pub(super) struct AccountState {
     pub(super) login_epoch: u64,
     pub(super) show_cookie_input: bool,
     pub(super) cookie_input: Entity<InputState>,
+    /// 其他页面通过弹窗展示账号管理；「米游社 → 账号管理」仍为完整页面入口
+    pub(super) manager_open: bool,
 }
 
 impl AccountState {
@@ -55,6 +57,7 @@ impl AccountState {
             login_epoch: 0,
             show_cookie_input: false,
             cookie_input,
+            manager_open: false,
         }
     }
 }
@@ -64,6 +67,8 @@ impl AppView {
         let nickname = user.nickname.clone();
         let role_count = user.roles.len();
         let has_stoken = user.has_stoken();
+        let user_key = format!("{}:{}", user.mid, user.aid);
+        self.config.community_sign_in_last_failure.remove(&user_key);
         self.config.upsert_user(user);
         self.account.qr_login = None;
         self.account.login_busy = false;
@@ -82,6 +87,7 @@ impl AppView {
         self.load_sign_info(cx);
         self.reset_daily_note_for_selection(cx);
         self.auto_sign_in(cx);
+        self.auto_community_sign_in(cx);
     }
 
     fn start_qr_login(&mut self, cx: &mut Context<Self>) {
@@ -385,7 +391,211 @@ impl AppView {
         self.reset_daily_note_for_selection(cx);
     }
 
-    pub(super) fn render_gacha_account_card(
+    /// 其他页面通过弹窗展示账号管理，不切换当前页面。
+    pub(super) fn open_account_manager_dialog(&mut self, cx: &mut Context<Self>) {
+        self.account.manager_open = true;
+        cx.notify();
+    }
+
+    /// 「米游社 → 账号管理」完整页面与其他页面弹窗共用的账号管理内容。
+    pub(super) fn render_account_management_content(
+        &self,
+        view: &Entity<AppView>,
+        p: Palette,
+    ) -> AnyElement {
+        self.render_account_manager_card(view, p)
+    }
+
+    /// 其他页面触发的账号管理弹窗，内容与「米游社 → 账号管理」完整页面一致。
+    pub(super) fn render_account_manager_dialog(
+        &self,
+        view: &Entity<AppView>,
+        p: Palette,
+    ) -> AnyElement {
+        let view_close = view.clone();
+        let view_done = view.clone();
+        let panel = v_flex()
+            .w(px(760.))
+            .h(px(740.))
+            .max_w(relative(0.94))
+            .max_h(relative(0.9))
+            .overflow_hidden()
+            .rounded(px(18.))
+            .bg(p.card)
+            .border_1()
+            .border_color(p.border_strong)
+            .shadow(vec![
+                BoxShadow::new(px(0.), px(18.), p.shadow.into()).blur_radius(px(40.))
+            ])
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .gap(px(10.))
+                    .px(px(18.))
+                    .py(px(13.))
+                    .child(icon_tile(
+                        IconName::UserCog,
+                        p.accent_soft,
+                        p.accent_bright,
+                        34.,
+                    ))
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w(px(0.))
+                            .text_size(px(16.))
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_color(p.text)
+                            .child("账号管理"),
+                    )
+                    .child(
+                        Button::new("account-modal-close")
+                            .label("关闭")
+                            .icon(IconName::X)
+                            .ghost()
+                            .compact()
+                            .on_click(move |_, _, cx| {
+                                view_close.update(cx, |this, cx| {
+                                    this.account.manager_open = false;
+                                    cx.notify();
+                                });
+                            }),
+                    ),
+            )
+            .child(div().w_full().h(px(1.)).bg(p.border))
+            .child(
+                v_flex()
+                    .id("account-modal-scroll")
+                    .w_full()
+                    .flex_1()
+                    .min_h(px(0.))
+                    .overflow_y_scroll()
+                    .p(px(18.))
+                    .gap(px(14.))
+                    .child(self.render_account_management_content(view, p)),
+            )
+            .child(div().w_full().h(px(1.)).bg(p.border))
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .justify_end()
+                    .gap(px(8.))
+                    .px(px(18.))
+                    .py(px(10.))
+                    .child(
+                        Button::new("account-modal-done")
+                            .label("完成")
+                            .icon(IconName::CircleCheck)
+                            .primary()
+                            .compact()
+                            .on_click(move |_, _, cx| {
+                                view_done.update(cx, |this, cx| {
+                                    this.account.manager_open = false;
+                                    cx.notify();
+                                });
+                            }),
+                    ),
+            );
+        let overlay = h_flex()
+            .absolute()
+            .top(px(0.))
+            .left(px(0.))
+            .size_full()
+            .occlude()
+            .items_center()
+            .justify_center()
+            .bg(rgba(0x0A0714A6))
+            .child(animate_enter(panel, "account-manager-dialog", 12.0, 180));
+        animate_fade(overlay, "account-manager-dialog-overlay", 140)
+    }
+
+    /// 其他页面使用的账号摘要条：只展示当前账号/角色，账号与角色管理通过弹窗打开。
+    pub(super) fn render_account_quick_strip(
+        &self,
+        view: &Entity<AppView>,
+        p: Palette,
+    ) -> AnyElement {
+        let user = self.config.selected_user();
+        let role = self.config.selected_role();
+        let view_manage = view.clone();
+        let title_text = match (user, role) {
+            (Some(user), Some(role)) => format!("{} · {}", user.nickname, role.nickname),
+            (Some(user), None) => user.nickname.clone(),
+            _ => "尚未登录米游社账号".to_owned(),
+        };
+
+        let detail = match (user, role) {
+            (Some(_), Some(role)) => format!(
+                "UID {} · {} · {}",
+                role.game_uid,
+                if role.region_name.is_empty() {
+                    role.region.as_str()
+                } else {
+                    role.region_name.as_str()
+                },
+                if role.is_oversea() { "国际服" } else { "国服" }
+            ),
+            (Some(user), None) => format!("米游社 ID {}", user.mid),
+            _ => "登录后可切换账号与角色、扫码登录或手动输入 Cookie".to_owned(),
+        };
+        card(p)
+            .p(px(12.))
+            .child(
+                h_flex()
+                    .w_full()
+                    .items_center()
+                    .gap(px(10.))
+                    .flex_wrap()
+                    .child(icon_tile(
+                        IconName::UserRound,
+                        p.accent_soft,
+                        p.accent_bright,
+                        32.,
+                    ))
+                    .child(
+                        v_flex()
+                            .gap(px(1.))
+                            .flex_1()
+                            .min_w(px(180.))
+                            .child(
+                                div()
+                                    .text_size(px(10.5))
+                                    .text_color(p.faint)
+                                    .child("当前米游社账号"),
+                            )
+                            .child(
+                                div()
+                                    .text_size(px(14.))
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .text_color(p.text)
+                                    .child(title_text),
+                            )
+                            .child(div().text_size(px(11.)).text_color(p.muted).child(detail)),
+                    )
+                    .child(
+                        Button::new("account-quick-manage")
+                            .label(if user.is_some() {
+                                "管理账号与角色"
+                            } else {
+                                "登录 / 管理账号"
+                            })
+                            .icon(IconName::UserCog)
+                            .outline()
+                            .compact()
+                            .on_click(move |_, _, cx| {
+                                view_manage.update(cx, |this, cx| {
+                                    this.open_account_manager_dialog(cx);
+                                });
+                            }),
+                    ),
+            )
+            .into_any_element()
+    }
+
+    /// 完整的米游社账号与角色管理面板（统一展示在「米游社 → 账号管理」）。
+    pub(super) fn render_account_manager_card(
         &self,
         view: &Entity<AppView>,
         p: Palette,
@@ -406,11 +616,7 @@ impl AppView {
                         .gap(px(2.))
                         .flex_1()
                         .min_w(px(0.))
-                        .child(title("米游社账号", p))
-                        .child(muted_text(
-                            "登录米游社账号后，可直接刷新国服祈愿记录，并在启动游戏时自动登录。",
-                            p,
-                        )),
+                        .child(title("米游社账号与角色", p)),
                 )
                 .when(self.account.login_busy, |el| {
                     el.child(chip("处理中…", p.accent_soft, p.accent_bright))

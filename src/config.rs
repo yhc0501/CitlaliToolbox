@@ -39,6 +39,12 @@ pub struct AppConfig {
     pub sign_in_completed: HashMap<String, String>,
     /// 每个角色最近一次签到失败的时间戳（Unix 秒）
     pub sign_in_last_failure: HashMap<String, i64>,
+    /// 打开程序时自动进行米游社社区签到
+    pub auto_community_sign_in: bool,
+    /// 每个米游社账号已完成社区签到的北京时间日期（key: mid:aid）
+    pub community_sign_in_completed: HashMap<String, String>,
+    /// 每个米游社账号最近一次社区签到失败的时间戳（Unix 秒）
+    pub community_sign_in_last_failure: HashMap<String, i64>,
     /// 停留在实时便笺页面时自动定时刷新
     pub daily_note_auto_refresh: bool,
     /// 上次已确认的兑换码指纹（用于检测新兑换码并在首页提示）
@@ -55,6 +61,10 @@ pub struct AppConfig {
     pub install_language: String,
     /// 隐藏的调试模式：在设置页底部版本号上连续点击 5 次开启，开启后侧边栏显示「插件诊断」
     pub debug_mode: bool,
+    /// 米游社设备指纹信息（用于社区签到与兑换中心）
+    pub miyoushe_device: crate::miyoushe::MiyousheDevice,
+    /// 到点自动兑换计划
+    pub shop_plans: Vec<crate::miyoushe::ShopPlan>,
 }
 
 impl Default for AppConfig {
@@ -79,6 +89,9 @@ impl Default for AppConfig {
             auto_sign_in: true,
             sign_in_completed: HashMap::new(),
             sign_in_last_failure: HashMap::new(),
+            auto_community_sign_in: true,
+            community_sign_in_completed: HashMap::new(),
+            community_sign_in_last_failure: HashMap::new(),
             daily_note_auto_refresh: true,
             redeem_seen_fingerprint: String::new(),
             minimize_to_tray: true,
@@ -87,6 +100,8 @@ impl Default for AppConfig {
             install_scheme: "cn-official".to_owned(),
             install_language: "zh-cn".to_owned(),
             debug_mode: false,
+            miyoushe_device: crate::miyoushe::MiyousheDevice::default(),
+            shop_plans: Vec::new(),
         }
     }
 }

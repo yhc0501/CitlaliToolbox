@@ -86,7 +86,8 @@ struct MaterialsResult {
 }
 
 /// 一次抓取得到的全部百科数据；素材与活动各自记录错误，允许部分成功。
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
 pub struct BaikeDaily {
     pub date: String,
     pub birthday: Option<BirthdayInfo>,
@@ -94,6 +95,55 @@ pub struct BaikeDaily {
     pub activities: Vec<ActivityItem>,
     pub materials_error: Option<String>,
     pub activities_error: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+#[serde(default)]
+struct DailyCache {
+    /// 抓取当天的本地日期（YYYY-MM-DD），跨天后自动失效
+    day: String,
+    daily: BaikeDaily,
+}
+
+fn daily_cache_file(data_dir: &Path) -> std::path::PathBuf {
+    data_dir.join("Cache").join("Baike").join("daily.json")
+}
+
+/// 读取当天缓存；日期不匹配、损坏或素材抓取失败时返回 None。
+pub fn load_cached_daily(data_dir: &Path, today: &str) -> Option<BaikeDaily> {
+    let text = std::fs::read_to_string(daily_cache_file(data_dir)).ok()?;
+    let cache: DailyCache = serde_json::from_str(&text).ok()?;
+    if cache.day != today
+        || cache.daily.materials_error.is_some()
+        || cache.daily.groups.is_empty()
+    {
+        return None;
+    }
+    Some(cache.daily)
+}
+
+/// 保存当天百科数据；仅缓存素材抓取成功的结果，失败时保留旧缓存。
+pub fn save_cached_daily(data_dir: &Path, today: &str, daily: &BaikeDaily) -> Result<()> {
+    if daily.materials_error.is_some() || daily.groups.is_empty() {
+        return Ok(());
+    }
+    let path = daily_cache_file(data_dir);
+    let Some(parent) = path.parent() else {
+        return Ok(());
+    };
+    std::fs::create_dir_all(parent)?;
+    let cache = DailyCache {
+        day: today.to_owned(),
+        daily: daily.clone(),
+    };
+    let text = serde_json::to_string(&cache)?;
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, text)?;
+    if path.exists() {
+        let _ = std::fs::remove_file(&path);
+    }
+    std::fs::rename(tmp, path)?;
+    Ok(())
 }
 
 thread_local! {
@@ -561,6 +611,47 @@ mod tests {
         let html_w = wide(html);
         unsafe { webview.NavigateToString(PCWSTR(html_w.as_ptr())) }
             .map_err(|error| anyhow!("加载测试页面失败: {error:?}"))
+    }
+
+    #[test]
+    fn daily_cache_is_scoped_to_same_day() {
+        let dir = std::env::temp_dir().join(format!(
+            "citlali-baike-cache-test-{}",
+            std::process::id()
+        ));
+        let _ = std::fs::remove_dir_all(&dir);
+        let daily = BaikeDaily {
+            date: "1月2日 星期六".to_owned(),
+            groups: vec![MaterialGroup {
+                category: "天赋培养素材".to_owned(),
+                items: vec![MaterialItem {
+                    name: "达妮卡".to_owned(),
+                    icon: "https://example.com/a.png".to_owned(),
+                    domain: "荒坠的圣迹".to_owned(),
+                    materials: vec![],
+                }],
+            }],
+            activities: vec![ActivityItem {
+                title: "活动一".to_owned(),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        save_cached_daily(&dir, "2027-01-02", &daily).unwrap();
+        let loaded = load_cached_daily(&dir, "2027-01-02").unwrap();
+        assert_eq!(loaded.date, "1月2日 星期六");
+        assert_eq!(loaded.groups[0].items[0].name, "达妮卡");
+        assert_eq!(loaded.activities[0].title, "活动一");
+        assert!(load_cached_daily(&dir, "2027-01-03").is_none());
+
+        // 抓取失败不会覆盖当天已有缓存
+        let failed = BaikeDaily {
+            materials_error: Some("timeout".to_owned()),
+            ..Default::default()
+        };
+        save_cached_daily(&dir, "2027-01-02", &failed).unwrap();
+        assert!(load_cached_daily(&dir, "2027-01-02").is_some());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

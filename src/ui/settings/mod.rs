@@ -729,10 +729,19 @@ impl AppView {
                             .child(config_switch(
                                 "settings-auto-sign-in",
                                 "打开程序时自动签到",
-                                "登录米游社账号后，打开程序会自动为所有已登录账号的国服角色签到",
+                                "登录米游社账号后，打开程序会自动为所有已登录账号的国服角色进行游戏内签到",
                                 self.config.auto_sign_in,
                                 view,
                                 |config| &mut config.auto_sign_in,
+                                p,
+                            ))
+                            .child(config_switch(
+                                "settings-auto-community-sign-in",
+                                "打开程序时自动社区签到",
+                                "自动为已扫码登录且包含 SToken 的国服账号完成米游社原神板块社区签到，同一天不会重复请求",
+                                self.config.auto_community_sign_in,
+                                view,
+                                |config| &mut config.auto_community_sign_in,
                                 p,
                             )),
                     )

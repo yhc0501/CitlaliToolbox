@@ -6,6 +6,7 @@ mod diagnostics;
 mod gacha;
 mod home;
 mod launch;
+mod miyoushe;
 mod settings;
 mod shell;
 mod sign;
@@ -34,6 +35,7 @@ use self::diagnostics::DiagnosticsState;
 use self::gacha::GachaState;
 use self::home::HomeState;
 use self::launch::{LaunchState, PluginUpdateState};
+use self::miyoushe::MiyousheState;
 use self::settings::update::UpdateState;
 use self::sign::SignState;
 use self::theme::{gradient, palette, sync_component_theme, ui_font, with_alpha, Palette};
@@ -63,6 +65,7 @@ enum Page {
     Launch,
     Gacha,
     DailyNote,
+    Miyoushe,
     Diagnostics,
     Settings,
 }
@@ -77,6 +80,7 @@ pub struct AppView {
     account: AccountState,
     gacha: GachaState,
     daily_note: DailyNoteState,
+    miyoushe: MiyousheState,
     diagnostics: DiagnosticsState,
     home: HomeState,
     /// 非主页页面自定义背景图（已解码），主页仍使用官方轮播背景
@@ -162,6 +166,7 @@ impl AppView {
             account,
             gacha,
             daily_note: DailyNoteState::default(),
+            miyoushe: MiyousheState::default(),
             diagnostics: DiagnosticsState::default(),
             home: HomeState {
                 data: cached_home,
@@ -218,6 +223,8 @@ impl AppView {
         this.start_home_video(cx);
         this.load_home_content(cx);
         this.auto_sign_in(cx);
+        this.auto_community_sign_in(cx);
+        this.resume_shop_plans(cx);
         this.check_update(true, cx);
         this.check_plugin_update(true, cx);
         this.check_game_update(false, cx);
@@ -647,6 +654,7 @@ impl Render for AppView {
             Page::Launch => self.render_launch(&view, p, cx),
             Page::Gacha => self.render_gacha(&view, p, cx),
             Page::DailyNote => self.render_daily_note(&view, p),
+            Page::Miyoushe => self.render_miyoushe(&view, p),
             Page::Diagnostics if self.config.debug_mode => self.render_diagnostics(&view, p),
             Page::Diagnostics => self.render_settings(&view, p, cx),
             Page::Settings => self.render_settings(&view, p, cx),
@@ -744,6 +752,9 @@ impl Render for AppView {
         }
         if self.close_prompt_open {
             root = root.child(self.render_close_dialog(&view, p));
+        }
+        if self.account.manager_open {
+            root = root.child(self.render_account_manager_dialog(&view, p));
         }
         root.into_any_element()
     }
