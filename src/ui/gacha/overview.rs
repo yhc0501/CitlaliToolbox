@@ -13,7 +13,7 @@ use super::super::widgets::*;
 use super::super::AppView;
 use super::{icon_data, PoolCardView, PoolKind, PoolStatMode};
 
-/// 柱状图单个卡片最多渲染的行数，避免四星记录过多时总览被无限拉长。
+/// 柱状图单个卡片最多渲染的五星条目数；四星以内嵌图标展示，不额外占用行。
 const MAX_BAR_ROWS: usize = 80;
 
 const BAR_GREEN: u32 = 0x4B9C68;
@@ -24,8 +24,6 @@ const BAR_RED_ORANGE: u32 = 0xD3654C;
 const BAR_RED_ORANGE_LIGHT: u32 = 0xE9896B;
 const BAR_RED: u32 = 0xC94D41;
 const BAR_RED_LIGHT: u32 = 0xE0725F;
-const BAR_PURPLE: u32 = 0x7C57C0;
-const BAR_PURPLE_LIGHT: u32 = 0xA789E0;
 const WAI_RED: u32 = 0xC94D41;
 
 struct PoolRating {
@@ -470,12 +468,29 @@ impl AppView {
                 ),
         );
 
-        let mut records: Vec<&SummaryItem> = summary.summaries.iter().collect();
+        let fives: Vec<&SummaryItem> = summary.summaries.iter().collect();
+        let mut cycle_fours: Vec<Vec<(&SummaryItem, i32)>> =
+            (0..fives.len()).map(|_| Vec::new()).collect();
+        let mut pending_fours: Vec<(&SummaryItem, i32)> = Vec::new();
         if show_four {
-            records.extend(summary.four_stars.iter());
+            // 四星归入「其后最近一个五星」所在的周期；同一周期内相同物品合并并记录数量。
+            for four in summary.four_stars.iter().rev() {
+                let target = fives.iter().rposition(|five| five.time >= four.time);
+                let bucket = match target {
+                    Some(index) => &mut cycle_fours[index],
+                    None => &mut pending_fours,
+                };
+                if let Some(entry) = bucket
+                    .iter_mut()
+                    .find(|(existing, _)| existing.item_id == four.item_id)
+                {
+                    entry.1 += 1;
+                } else {
+                    bucket.push((four, 1));
+                }
+            }
         }
-        records.sort_by(|a, b| b.time.cmp(&a.time));
-        let total_records = records.len();
+        let total_records = fives.len();
 
         let legend = |label: &'static str, tone: Rgba| -> AnyElement {
             h_flex()
@@ -505,7 +520,29 @@ impl AppView {
                 ),
         );
 
-        if records.is_empty() {
+        if show_four && !pending_fours.is_empty() {
+            let mut pending_row = h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(6.))
+                .flex_wrap()
+                .child(
+                    div()
+                        .px(px(6.))
+                        .py(px(2.))
+                        .rounded(px(6.))
+                        .bg(p.chip_bg)
+                        .text_size(px(10.5))
+                        .text_color(p.muted)
+                        .child("当前垫抽四星"),
+                );
+            for (four, count) in &pending_fours {
+                pending_row = pending_row.child(self.render_four_star_chip(four, *count, p));
+            }
+            body = body.child(pending_row);
+        }
+
+        if fives.is_empty() {
             body = body.child(
                 h_flex()
                     .w_full()
@@ -516,13 +553,13 @@ impl AppView {
             return body.into_any_element();
         }
 
-        for item in records.iter().take(MAX_BAR_ROWS) {
-            body = body.child(self.render_bar_row(item, kind, p));
+        for (block_index, item) in fives.iter().take(MAX_BAR_ROWS).enumerate() {
+            body = body.child(self.render_bar_row(item, kind, &cycle_fours[block_index], p));
         }
         if total_records > MAX_BAR_ROWS {
             body = body.child(muted_text(
                 format!(
-                    "仅显示最近 {} 条，共 {} 条；关闭「展示四星」可只看五星。",
+                    "仅显示最近 {} 条五星记录，共 {} 条。",
                     MAX_BAR_ROWS, total_records
                 ),
                 p,
@@ -662,22 +699,19 @@ impl AppView {
         tile.into_any_element()
     }
 
-    fn render_bar_row(&self, item: &SummaryItem, kind: PoolKind, p: Palette) -> AnyElement {
-        let four = item.quality == 4;
+    fn render_bar_row(
+        &self,
+        item: &SummaryItem,
+        kind: PoolKind,
+        four_groups: &[(&SummaryItem, i32)],
+        p: Palette,
+    ) -> AnyElement {
         let pulls = item.last_pull;
-        let (c1, c2, badge) = if four {
-            (rgb(BAR_PURPLE), rgb(BAR_PURPLE_LIGHT), None)
-        } else {
-            let tier = luck_tier(pulls, kind.guarantee());
-            (tier.c1, tier.c2, tier.badge)
-        };
-        let ratio = if four {
-            (pulls as f32 / 10.0).clamp(0.12, 1.0)
-        } else {
-            (pulls as f32 / kind.guarantee() as f32).clamp(0.08, 1.0)
-        };
-        let show_wai = !four && kind.is_event() && !item.is_up;
-        let bar_height = if four { 24. } else { 28. };
+        let tier = luck_tier(pulls, kind.guarantee());
+        let (c1, c2, badge) = (tier.c1, tier.c2, tier.badge);
+        let ratio = (pulls as f32 / kind.guarantee() as f32).clamp(0.08, 1.0);
+        let show_wai = kind.is_event() && !item.is_up;
+        let date = local_time(item.time, "%m-%d");
 
         let bar = h_flex()
             .h_full()
@@ -729,30 +763,75 @@ impl AppView {
                     )
             });
 
+        let mut block = v_flex().w_full().gap(px(5.)).child(
+            h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(7.))
+                .child(
+                    v_flex()
+                        .w(px(38.))
+                        .flex_shrink_0()
+                        .items_center()
+                        .gap(px(2.))
+                        .child(self.render_item_tile(&item.name, &item.icon, item.quality, 36., p))
+                        .child(div().text_size(px(9.5)).text_color(p.faint).child(date)),
+                )
+                .child(
+                    div()
+                        .flex_1()
+                        .min_w(px(0.))
+                        .h(px(28.))
+                        .rounded(px(7.))
+                        .bg(p.card_alt)
+                        .border_1()
+                        .border_color(p.border)
+                        .overflow_hidden()
+                        .child(bar),
+                )
+                .when(kind.is_event(), |el| el.child(wai_slot)),
+        );
+
+        if !four_groups.is_empty() {
+            let mut fours_row = h_flex()
+                .w_full()
+                .items_center()
+                .gap(px(6.))
+                .flex_wrap()
+                .pl(px(45.));
+            for (four, count) in four_groups {
+                fours_row = fours_row.child(self.render_four_star_chip(four, *count, p));
+            }
+            block = block.child(fours_row);
+        }
+        block = block.child(div().w_full().h(px(1.)).bg(p.border));
+        block.into_any_element()
+    }
+
+    /// 四星以紧凑图标 + 数量角标展示在所属五星周期下方，不再单独占用一整行。
+    fn render_four_star_chip(&self, item: &SummaryItem, count: i32, p: Palette) -> AnyElement {
         h_flex()
-            .w_full()
-            .items_center()
-            .gap(px(7.))
-            .child(self.render_item_tile(
-                &item.name,
-                &item.icon,
-                item.quality,
-                if four { 30. } else { 34. },
-                p,
-            ))
+            .relative()
+            .size(px(26.))
+            .flex_shrink_0()
+            .child(self.render_item_tile(&item.name, &item.icon, item.quality, 26., p))
             .child(
-                div()
-                    .flex_1()
-                    .min_w(px(0.))
-                    .h(px(bar_height))
-                    .rounded(px(7.))
-                    .bg(p.card_alt)
-                    .border_1()
-                    .border_color(p.border)
-                    .overflow_hidden()
-                    .child(bar),
+                h_flex()
+                    .absolute()
+                    .top(px(-3.))
+                    .right(px(-3.))
+                    .min_w(px(14.))
+                    .h(px(14.))
+                    .px(px(3.))
+                    .items_center()
+                    .justify_center()
+                    .rounded(px(5.))
+                    .bg(rgb(0x2A2F3A))
+                    .text_size(px(9.))
+                    .font_weight(FontWeight::BOLD)
+                    .text_color(rgb(0xFFFFFF))
+                    .child(format!("{count}")),
             )
-            .when(kind.is_event(), |el| el.child(wai_slot))
             .into_any_element()
     }
 }
